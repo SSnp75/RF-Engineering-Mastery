@@ -1,18 +1,22 @@
-// Renders the RF Engineering roadmap from ROADMAP (roadmap-data.js).
-// Routes use the URL hash: #/ , #/level/1 ... #/level/6, #/supplementary, #/resources.
+// Renders the RF Engineering roadmap from ROADMAP (roadmap-data.js) and TOPIC_DETAILS (topic-details.js).
+// Routes use the URL hash:
+//   #/                      overview
+//   #/level/1 ... #/level/6 level pages
+//   #/supplementary         topics 55-79
+//   #/resources             specializations, projects, references
+//   #/topic/1.1             detail page for one topic ("section.index")
 (function () {
   "use strict";
 
   const view = document.getElementById("view");
   const nav = document.getElementById("nav");
 
-  // Create an element with text content. Text is set with textContent, never innerHTML.
+  // Create an element. Text is set with textContent, never innerHTML.
   function h(tag, attrs, children) {
     const el = document.createElement(tag);
     if (attrs) {
       for (const key of Object.keys(attrs)) {
         if (key === "class") el.className = attrs[key];
-        else if (key === "href") el.setAttribute("href", attrs[key]);
         else el.setAttribute(key, attrs[key]);
       }
     }
@@ -23,15 +27,57 @@
     return el;
   }
 
-  function levelLabel(level) {
-    return "Level " + level;
+  // Every section in both the main roadmap and the supplementary list.
+  function allSections() {
+    const main = [];
+    ROADMAP.levels.forEach(function (level) {
+      level.sections.forEach(function (section) {
+        main.push({ section: section, level: level.level });
+      });
+    });
+    ROADMAP.supplementary.forEach(function (section) {
+      main.push({ section: section, level: null });
+    });
+    return main;
+  }
+
+  // Flat, ordered list of every topic, used for prev/next navigation.
+  function allTopics() {
+    const topics = [];
+    allSections().forEach(function (entry) {
+      entry.section.items.forEach(function (text, index) {
+        topics.push({
+          id: entry.section.no + "." + (index + 1),
+          text: text,
+          section: entry.section,
+          level: entry.level
+        });
+      });
+    });
+    return topics;
+  }
+
+  function findTopic(id) {
+    return allTopics().find(function (t) { return t.id === id; }) || null;
+  }
+
+  function topicHref(id) {
+    return "#/topic/" + id;
+  }
+
+  function topicItem(section, text, index) {
+    const id = section.no + "." + (index + 1);
+    const hasDetail = Boolean(TOPIC_DETAILS[id]);
+    return h("li", null, [
+      h("a", { href: topicHref(id), class: hasDetail ? "topic-link" : "topic-link muted" }, [text])
+    ]);
   }
 
   function sectionCard(section) {
     return h("section", { class: "card", id: "section-" + section.no }, [
       h("h3", null, [section.no + ". " + section.title]),
-      h("ul", { class: "topics" }, section.items.map(function (item) {
-        return h("li", null, [item]);
+      h("ul", { class: "topics" }, section.items.map(function (item, index) {
+        return topicItem(section, item, index);
       }))
     ]);
   }
@@ -39,7 +85,7 @@
   function renderHome() {
     const rows = ROADMAP.levelOverview.map(function (row) {
       return h("tr", null, [
-        h("td", null, [h("a", { href: "#/level/" + row.level }, [levelLabel(row.level)])]),
+        h("td", null, [h("a", { href: "#/level/" + row.level }, ["Level " + row.level])]),
         h("td", null, [row.expertise]),
         h("td", null, [row.focus])
       ]);
@@ -59,7 +105,7 @@
       ]),
       h("h2", null, ["What is in the site"]),
       h("ul", null, [
-        h("li", null, [h("a", { href: "#/level/1" }, ["Levels 1–6: sections 1–54"]), ", organized by level with every subtopic listed."]),
+        h("li", null, [h("a", { href: "#/level/1" }, ["Levels 1–6: sections 1–54"]), ", organized by level. Click any topic for its detail page."]),
         h("li", null, [h("a", { href: "#/supplementary" }, ["Supplementary topics 55–79"]), ": DSP, SDR, radar, MEMS, packaging, OTA test, and other specialties."]),
         h("li", null, [h("a", { href: "#/resources" }, ["Specializations, projects, and references"]), ", plus final mastery targets."])
       ])
@@ -72,8 +118,8 @@
     const first = level.sections[0].no;
     const last = level.sections[level.sections.length - 1].no;
     return [
-      h("p", { class: "crumb" }, [h("a", { href: "#/" }, ["Home"]), " / " + levelLabel(levelNo)]),
-      h("h1", null, [levelLabel(levelNo) + ": " + level.name]),
+      h("p", { class: "crumb" }, [h("a", { href: "#/" }, ["Home"]), " / Level " + levelNo]),
+      h("h1", null, ["Level " + levelNo + ": " + level.name]),
       h("p", { class: "lead" }, [level.objective]),
       h("p", null, [h("strong", null, ["Focus: "]), level.focus + ". Sections " + first + "–" + last + "."]),
       h("div", { class: "card goal" }, [h("strong", null, ["Practical goal: "]), level.goal]),
@@ -106,13 +152,7 @@
           }))
         ])
       ])
-    ].concat(ROADMAP.supplementary.map(function (s) {
-      return h("section", { class: "card", id: "section-" + s.no }, [
-        h("h3", null, [s.no + ". " + s.title]),
-        h("p", { class: "meta" }, ["Recommended level: " + s.levels + " · Priority: " + s.priority]),
-        h("ul", { class: "topics" }, s.items.map(function (item) { return h("li", null, [item]); }))
-      ]);
-    }));
+    ].concat(ROADMAP.supplementary.map(sectionCard));
   }
 
   function table(headers, rows) {
@@ -120,9 +160,7 @@
       h("table", null, [
         h("thead", null, [h("tr", null, headers.map(function (t) { return h("th", null, [t]); }))]),
         h("tbody", null, rows.map(function (cells) {
-          return h("tr", null, cells.map(function (c) {
-            return h("td", null, [c]);
-          }));
+          return h("tr", null, cells.map(function (c) { return h("td", null, [c]); }));
         }))
       ])
     ]);
@@ -156,6 +194,59 @@
     ];
   }
 
+  function renderTopic(id) {
+    const topic = findTopic(id);
+    if (!topic) return renderNotFound();
+
+    const detail = TOPIC_DETAILS[id];
+    const sectionName = topic.section.no + ". " + topic.section.title;
+    const crumbParts = [h("a", { href: "#/" }, ["Home"]), " / "];
+    if (topic.level) {
+      crumbParts.push(h("a", { href: "#/level/" + topic.level }, ["Level " + topic.level]), " / ");
+    } else {
+      crumbParts.push(h("a", { href: "#/supplementary" }, ["Supplementary"]), " / ");
+    }
+    crumbParts.push(sectionName);
+
+    const body = [
+      h("p", { class: "crumb" }, crumbParts),
+      h("h1", null, [topic.text]),
+      h("p", { class: "meta" }, ["Topic " + id + " · " + sectionName])
+    ];
+
+    if (!detail) {
+      body.push(h("div", { class: "card note" }, [
+        "Detailed notes for this topic are not written yet. The outline entry above is the full roadmap text for now."
+      ]));
+    } else {
+      body.push(h("p", { class: "lead" }, [detail.summary]));
+      if (detail.points && detail.points.length) {
+        body.push(h("h2", null, ["Key points"]));
+        body.push(h("ul", null, detail.points.map(function (p) { return h("li", null, [p]); })));
+      }
+      if (detail.formula && detail.formula.length) {
+        body.push(h("h2", null, ["Equations"]));
+        body.push(h("pre", { class: "formula" }, [detail.formula.join("\n")]));
+      }
+      if (detail.example) {
+        body.push(h("h2", null, ["Example"]));
+        body.push(h("div", { class: "card" }, [detail.example]));
+      }
+    }
+
+    // Previous and next topic across the whole roadmap.
+    const all = allTopics();
+    const index = all.findIndex(function (t) { return t.id === id; });
+    const prev = index > 0 ? all[index - 1] : null;
+    const next = index < all.length - 1 ? all[index + 1] : null;
+    body.push(h("div", { class: "pager" }, [
+      prev ? h("a", { href: topicHref(prev.id) }, ["← " + prev.text]) : h("span"),
+      next ? h("a", { href: topicHref(next.id) }, [next.text + " →"]) : h("span")
+    ]));
+
+    return body;
+  }
+
   function renderNotFound() {
     return [h("h1", null, ["Page not found"]), h("p", null, [h("a", { href: "#/" }, ["Return to the roadmap"])])];
   }
@@ -169,6 +260,7 @@
     else if (parts[0] === "level" && /^[1-6]$/.test(parts[1] || "")) nodes = renderLevel(Number(parts[1]));
     else if (parts[0] === "supplementary") nodes = renderSupplementary();
     else if (parts[0] === "resources") nodes = renderResources();
+    else if (parts[0] === "topic" && parts[1]) nodes = renderTopic(parts[1]);
     else nodes = renderNotFound();
 
     view.replaceChildren.apply(view, nodes);
@@ -189,10 +281,18 @@
     }));
   }
 
+  // Highlights the sidebar entry for the current page. Topic pages highlight their level.
   function markActiveNav(parts) {
     let key = "home";
-    if (parts[0] === "level") key = "level-" + parts[1];
-    else if (parts[0]) key = parts[0];
+    if (parts[0] === "level") {
+      key = "level-" + parts[1];
+    } else if (parts[0] === "topic" && parts[1]) {
+      const topic = findTopic(parts[1]);
+      if (topic && topic.level) key = "level-" + topic.level;
+      else key = "supplementary";
+    } else if (parts[0]) {
+      key = parts[0];
+    }
     nav.querySelectorAll("a").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-key") === key);
     });

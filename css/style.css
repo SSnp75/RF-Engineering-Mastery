@@ -104,6 +104,20 @@ h3 { font-size: 1.08rem; margin: 0 0 0.5rem; color: #0f2740; }
   column-gap: 2rem;
 }
 .topics li { break-inside: avoid; padding: 0.1rem 0; }
+.topic-link { color: var(--accent); }
+.topic-link.muted { color: var(--text); }
+.topic-link:hover { text-decoration: underline; }
+
+.formula {
+  background: #eef3f9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
 
 .table-wrap { overflow-x: auto; margin: 1rem 0; }
 table {
