@@ -15,6 +15,11 @@ const TOPIC_DETAILS = {
       "Ordinary low-frequency circuit assumptions (ideal wires, lumped components) stop being accurate as frequency rises.",
       "The work spans circuit design, electromagnetics, measurement, and system design.",
     ],
+    useCases: [
+      "Deciding whether a 915 MHz sensor board needs controlled-impedance traces or can be laid out with lumped-element assumptions.",
+      "Scoping the disciplines and test equipment needed before building the first prototype of a wireless module.",
+      "Explaining to mechanical and firmware teams why enclosure placement and trace length change radio performance.",
+    ],
   },
   "1.2": {
     summary: "The RF spectrum is divided into named bands. Radio regulators allocate these bands to services, and engineering practice uses several different band naming schemes.",
@@ -24,12 +29,22 @@ const TOPIC_DETAILS = {
       "Common unlicensed bands: 2.4 GHz and 5 GHz (Wi-Fi, Bluetooth), and 900 MHz (ISM).",
       "Spectrum allocation is set by national regulators (FCC in the US) and the ITU Radio Regulations internationally.",
     ],
+    useCases: [
+      "Selecting the 2.4 GHz ISM band as the design target for a Bluetooth Low Energy device.",
+      "Checking which regulated band a new radio product must stay within before starting the front-end design.",
+      "Naming the correct band when specifying a VHF land-mobile radio or a UHF repeater for a customer.",
+    ],
   },
   "1.3": {
     summary: "RF and microwave engineering overlap. The boundary is a convention, not a physical change. Microwave work usually means frequencies high enough that waveguides, distributed elements, and full electromagnetic analysis are the normal tools.",
     points: [
       "Microwave is commonly taken as roughly 300 MHz to 300 GHz, although some texts start at 1 GHz.",
       "At microwave frequencies, lumped-element models break down, so designers rely on transmission lines, S-parameters, and EM simulation.",
+    ],
+    useCases: [
+      "Choosing between lumped-element matching and distributed microwave techniques for a 2 GHz amplifier stage.",
+      "Deciding which tools apply when a sub-6 GHz radio moves from a breadboard prototype to a controlled-layout board.",
+      "Selecting waveguide or coaxial test fixtures for characterizing a 10 GHz radar front end.",
     ],
   },
   "1.4": {
@@ -39,6 +54,11 @@ const TOPIC_DETAILS = {
       "Atmospheric absorption is significant in some bands, for example near 60 GHz from oxygen.",
       "Circuits and packages get very small. Antennas are often built into the package or onto the chip.",
       "Device limits, such as transit frequency, set the practical gain and noise of active circuits.",
+    ],
+    useCases: [
+      "Planning a 60 GHz short-range link that relies on high-gain antennas and beamforming to overcome path loss.",
+      "Specifying antenna-in-package construction for a 77 GHz automotive radar module.",
+      "Accounting for oxygen absorption near 60 GHz when choosing the operating band for an indoor wireless link.",
     ],
   },
   "1.5": {
@@ -50,6 +70,11 @@ const TOPIC_DETAILS = {
       "Industrial and consumer: RFID tags, microwave ovens (2.45 GHz), garage door openers, remote keyless entry.",
       "Medical and scientific: MRI front ends, microwave imaging, radio astronomy.",
     ],
+    useCases: [
+      "Setting the frequency, power, and linearity targets for a cellular base station receiver chain.",
+      "Comparing the range and interference requirements of a garage-door remote, a Wi-Fi router, and a satellite uplink.",
+      "Choosing a radar or navigation frequency based on the required range resolution and antenna size.",
+    ],
   },
   "1.6": {
     summary: "An analog RF system processes the signal continuously in amplifiers, mixers, and filters. A digital RF system converts the signal to digital form early, so more of the processing happens in software or logic.",
@@ -57,6 +82,11 @@ const TOPIC_DETAILS = {
       "Analog RF gives low power and high performance at high frequencies, and it is still the common choice for front ends.",
       "Digital RF gives flexibility, calibration, and reconfigurability, but it needs fast, accurate data converters.",
       "Most practical radios mix both: analog front end, with digital filtering, correction, and demodulation.",
+    ],
+    useCases: [
+      "Deciding whether to digitize a software-defined radio's input at an intermediate frequency or after downconversion to baseband.",
+      "Choosing an analog front end with tight linearity for a receiver that must handle strong nearby interferers.",
+      "Comparing power consumption of an all-digital transmitter against a conventional analog upconversion chain.",
     ],
   },
   "1.7": {
@@ -68,6 +98,11 @@ const TOPIC_DETAILS = {
     ],
     formula: ["Fractional bandwidth = BW / f_center"],
     example: "An 80 MHz wide channel centered at 2.4 GHz has a fractional bandwidth of 80 / 2400 = 3.3%, which is narrowband.",
+    useCases: [
+      "Classifying a 20 MHz Wi-Fi channel as narrowband or broadband relative to its center frequency when specifying amplifier bandwidth.",
+      "Deciding whether a single matching network can cover an ultra-wideband receiver's full fractional bandwidth.",
+      "Choosing a narrowband filter for a fixed-channel telemetry link to reject adjacent-channel energy.",
+    ],
   },
   "1.8": {
     summary: "Continuous-wave (CW) signals transmit constantly. Pulsed RF transmits short bursts, which lets radar measure range and lets some systems save average power.",
@@ -78,6 +113,11 @@ const TOPIC_DETAILS = {
     ],
     formula: ["Duty cycle D = tau x PRF", "Peak power = Average power / D"],
     example: "A radar with 1 microsecond pulses and a 1 kHz pulse repetition frequency has D = 0.001. A 1 W average power means a peak power of 1 kW.",
+    useCases: [
+      "Choosing pulsed operation for a pulse-Doppler radar that must measure range from echo delay.",
+      "Specifying a continuous-wave carrier for a laboratory signal generator used to test receiver sensitivity.",
+      "Deciding how duty cycle affects average power and thermal design in a pulsed transmitter.",
+    ],
   },
   "1.9": {
     summary: "RF signal generation creates a stable carrier at the target frequency, adds modulation, and raises the signal to the required output power.",
@@ -86,12 +126,22 @@ const TOPIC_DETAILS = {
       "The modulator imposes data on the carrier, and an upconverter moves it to the transmit frequency if needed.",
       "A power amplifier raises the power level. Filters after the amplifier suppress harmonics and spurs.",
     ],
+    useCases: [
+      "Designing a local oscillator chain that produces a stable carrier for a transmitter at the target channel frequency.",
+      "Adding a modulator and a power amplifier after the synthesizer in a digital radio transmitter.",
+      "Selecting an output stage that reaches the required transmit power for a point-to-point microwave link.",
+    ],
   },
   "1.10": {
     summary: "RF signal reception picks up a weak signal from the antenna, amplifies it with low added noise, selects the wanted channel, converts it to a lower frequency, and digitizes or demodulates it.",
     points: [
       "Typical chain: antenna, filter, low-noise amplifier (LNA), mixer with local oscillator, intermediate-frequency (IF) or baseband filter, then ADC or demodulator.",
       "The key receiver performance measures are sensitivity (weakest usable signal), selectivity (rejection of nearby channels), and dynamic range (strongest-to-weakest signal range handled).",
+    ],
+    useCases: [
+      "Sizing the low-noise amplifier and filter at the antenna input of a receiver to preserve sensitivity.",
+      "Planning channel selection and downconversion in a superheterodyne receiver for a wireless sensor network.",
+      "Checking how much gain a receiver needs before the analog-to-digital converter to recover a weak signal.",
     ],
   },
   "1.11": {
@@ -103,6 +153,11 @@ const TOPIC_DETAILS = {
     ],
     formula: ["lambda = v / f", "Free space: lambda = c / f, with c = 3 x 10^8 m/s", "Dielectric: v = c / sqrt(eps_r)"],
     example: "At 2.4 GHz in free space, lambda = 3e8 / 2.4e9 = 0.125 m (12.5 cm). On FR-4 PCB material (eps_r about 4.3), the wavelength is about 0.125 / sqrt(4.3), or 6 cm.",
+    useCases: [
+      "Calculating the quarter-wave length of a matching section on a printed circuit board at a chosen operating frequency.",
+      "Estimating how a cable's velocity factor changes the physical length of a phase-matched RF feed.",
+      "Converting a measured wavelength in a waveguide into an operating frequency during test setup.",
+    ],
   },
   "1.12": {
     summary: "A block diagram shows the main functional stages of a transmitter or receiver and how the signal flows between them. Designers use it to allocate gain, noise, and linearity across the chain.",
@@ -110,6 +165,11 @@ const TOPIC_DETAILS = {
       "Transmitter (typical): baseband DAC, upconverter with local oscillator, driver and power amplifier, filter, antenna.",
       "Receiver (typical superheterodyne): antenna, preselect filter, LNA, mixer, IF filter and amplifier, ADC or demodulator.",
       "Duplexers or T/R switches share one antenna between transmit and receive paths.",
+    ],
+    useCases: [
+      "Drawing the receive chain of a wireless transceiver to allocate gain, noise figure, and linearity budgets across stages.",
+      "Showing a customer where the transmit power amplifier, filters, and antenna switch sit in a product's signal path.",
+      "Identifying which stage to blame when a receiver shows higher noise than its component datasheets predict.",
     ],
   },
   "2.1": {
@@ -127,6 +187,11 @@ const TOPIC_DETAILS = {
       "a = r cos(theta), b = r sin(theta)",
     ],
     example: "z = 3 + j4. r = sqrt(9 + 16) = 5 and theta = atan(4/3) = 53.13 degrees, so z = 5 at 53.13 degrees.",
+    useCases: [
+      "Representing the output voltage of a 2.4 GHz oscillator as a complex amplitude when writing circuit equations.",
+      "Writing a load impedance as a complex number before designing a matching network.",
+      "Computing the complex gain of an amplifier stage that includes both magnitude and phase response.",
+    ],
   },
   "2.2": {
     summary: "A phasor is a complex number that stores the amplitude and phase of a sinusoid at one fixed frequency. Phasors turn sinusoidal steady-state analysis into algebra.",
@@ -142,6 +207,11 @@ const TOPIC_DETAILS = {
       "integral of dt maps to dividing by j omega",
     ],
     example: "v(t) = 10 cos(omega t + 30 degrees) maps to V = 10 at 30 degrees. At 1 kHz (omega = 6283 rad/s), the derivative has phasor j omega V = 62830 at 120 degrees.",
+    useCases: [
+      "Replacing time-domain sinusoid expressions with phasors to solve steady-state voltages in an RF filter.",
+      "Comparing the phase of two signals at a mixer input using phasor notation.",
+      "Summing the voltages from two combined signals at the same frequency in a combiner calculation.",
+    ],
   },
   "2.3": {
     summary: "Euler's formula states that e^(j theta) = cos(theta) + j sin(theta). It links exponentials to sinusoids and is the basis of complex phasor notation.",
@@ -157,6 +227,11 @@ const TOPIC_DETAILS = {
       "A cos(omega t + phi) = Re{A e^(j phi) e^(j omega t)}",
     ],
     example: "e^(j pi/2) = cos(90 degrees) + j sin(90 degrees) = j. Multiplying by j twice gives j^2 = -1, a 180 degree rotation.",
+    useCases: [
+      "Converting a sinusoidal signal expression into exponential form to simplify transmission-line calculations.",
+      "Deriving the cosine and sine components of a modulated carrier when analyzing IQ signals.",
+      "Converting an exponential transfer function into its magnitude and phase for a Bode-style plot.",
+    ],
   },
   "2.4": {
     summary: "Complex impedance Z = R + jX is the ratio of phasor voltage to phasor current in a circuit. The real part is resistance and the imaginary part is reactance.",
@@ -172,6 +247,11 @@ const TOPIC_DETAILS = {
       "|Z| = sqrt(R^2 + X^2), theta = atan(X/R)",
     ],
     example: "R = 50 ohm in series with L = 80 nH at 100 MHz. omega = 2 pi x 100e6 = 6.283e8 rad/s, so X_L = omega L = 50.27 ohm. Z = 50 + j50.27 ohm and |Z| = 70.9 ohm.",
+    useCases: [
+      "Finding the input impedance of a series resistor and inductor to check a matching network target.",
+      "Computing the reactance of a coupling capacitor at the operating frequency to judge its effect on a filter.",
+      "Converting a measured complex impedance from a vector network analyzer into resistance and reactance.",
+    ],
   },
   "2.5": {
     summary: "A differential equation relates a function to its derivatives. Circuits and structures that store energy, such as capacitors, inductors, and transmission lines, are described by them.",
@@ -186,6 +266,11 @@ const TOPIC_DETAILS = {
       "s^2 + (R/L) s + 1/(LC) = 0 (characteristic equation of the unforced circuit)",
     ],
     example: "R = 2 ohm, L = 1 H, C = 1 F gives s^2 + 2s + 1 = 0, with a repeated root s = -1. The natural response is critically damped.",
+    useCases: [
+      "Writing the loop equation for an RLC tank circuit to find its transient response after a step input.",
+      "Modeling the charging of a bias network capacitor during power-up of an amplifier.",
+      "Setting up the telegrapher's equations for a transmission line under a fast-edge signal.",
+    ],
   },
   "2.6": {
     summary: "Linear algebra solves systems of linear equations using vectors and matrices. In RF it solves nodal equations and handles multiport network parameters.",
@@ -200,6 +285,11 @@ const TOPIC_DETAILS = {
       "[ABCD total] = [ABCD 1] x [ABCD 2]",
     ],
     example: "Solve 2x + y = 5 and x - y = 1. Adding the equations gives 3x = 6, so x = 2 and y = 1. Check: 2(2) + 1 = 5 and 2 - 1 = 1.",
+    useCases: [
+      "Solving nodal equations for a multistage filter network with several coupled resonators.",
+      "Inverting a matrix of two-port parameters to cascade several networks in a system model.",
+      "Solving the linear equations that a circuit simulator builds for a small-signal amplifier.",
+    ],
   },
   "2.7": {
     summary: "Vector calculus describes fields that vary in space using the gradient, divergence, and curl. Maxwell's equations are written with these operators.",
@@ -216,6 +306,11 @@ const TOPIC_DETAILS = {
       "Integral over volume of div F dV = integral over surface of F . dA",
     ],
     example: "V = x^2 + 3y gives grad V = (2x, 3). At the point (1, 0), grad V = (2, 3), which points toward increasing V.",
+    useCases: [
+      "Computing the curl of the magnetic field to check how current density produces fields in a waveguide analysis.",
+      "Using the divergence of the electric field to confirm charge density in a field solver result.",
+      "Applying the gradient to find the direction of the strongest field change near a feed or probe.",
+    ],
   },
   "2.8": {
     summary: "A Fourier series expresses a periodic signal as a sum of sinusoids at integer multiples of the fundamental frequency. Each term has its own amplitude and phase.",
@@ -232,6 +327,11 @@ const TOPIC_DETAILS = {
       "Square wave from -A to +A: harmonic amplitude = 4A / (n pi) for odd n",
     ],
     example: "A square wave from -1 V to +1 V with T = 1 us has f0 = 1 MHz. Its 3rd harmonic has amplitude 4 / (3 pi) = 0.424 V at 3 MHz.",
+    useCases: [
+      "Expanding a distorted periodic waveform into harmonic amplitudes to estimate a power amplifier's harmonic output.",
+      "Modeling a square-wave clock as a sum of odd harmonics when checking spurious products in a mixer.",
+      "Representing a periodic pulse train as a spectrum of lines when sizing a pulsed radar filter.",
+    ],
   },
   "2.9": {
     summary: "The Fourier transform converts a non-periodic signal in time into its frequency spectrum. It is the main tool for moving between the time-domain and frequency-domain views of a signal.",
@@ -247,6 +347,11 @@ const TOPIC_DETAILS = {
       "Rectangular pulse of width T: X(f) = T sin(pi f T) / (pi f T)",
     ],
     example: "A rectangular pulse of width T = 1 us has its first spectral null at f = 1/T = 1 MHz.",
+    useCases: [
+      "Converting a captured time-domain burst into its spectrum to check occupied bandwidth against a spectral mask.",
+      "Computing the frequency response of a filter from its impulse response before fabrication.",
+      "Analyzing the spectrum of a modulated signal to see how sidebands spread across the channel.",
+    ],
   },
   "2.10": {
     summary: "The Laplace transform extends the Fourier transform to complex frequency s = sigma + j omega. It turns linear differential equations with initial conditions into algebra and is used for transient and stability analysis.",
@@ -262,6 +367,11 @@ const TOPIC_DETAILS = {
       "L{e^(-a t)} = 1/(s + a)",
     ],
     example: "H(s) = 1/(s + 2) has a pole at s = -2. Its impulse response h(t) = e^(-2t) decays with a time constant of 0.5 s.",
+    useCases: [
+      "Building the transfer function of an analog RF filter from its differential equations to check stability.",
+      "Finding the step response of a matching network with initial stored energy in its reactive elements.",
+      "Locating the poles of an amplifier's feedback loop to judge its stability margin.",
+    ],
   },
   "2.11": {
     summary: "The Z-transform is the discrete-time counterpart of the Laplace transform. It describes sampled signals and digital filters.",
@@ -277,6 +387,11 @@ const TOPIC_DETAILS = {
       "A pole at z = a is stable when |a| < 1",
     ],
     example: "y[n] = x[n] + 0.5 y[n-1] has H(z) = 1 / (1 - 0.5 z^(-1)). The pole is at z = 0.5, inside the unit circle, so the filter is stable.",
+    useCases: [
+      "Designing a digital filter that processes samples from an IF digitizer in a software-defined receiver.",
+      "Checking the stability of a discrete-time digital predistortion block in a transmitter.",
+      "Converting a sampled loop filter from continuous to discrete form for a digital PLL.",
+    ],
   },
   "2.12": {
     summary: "Convolution gives the output of a linear time-invariant system from its input and its impulse response. It is how filtering and channel effects are computed in the time domain.",
@@ -291,6 +406,11 @@ const TOPIC_DETAILS = {
       "Y(f) = X(f) H(f)",
     ],
     example: "x = [1, 2] convolved with h = [1, 1, 1] gives y = [1, 3, 3, 2]. Check: y[1] = 1 x 1 + 2 x 1 = 3 and y[2] = 1 x 1 + 2 x 1 = 3.",
+    useCases: [
+      "Predicting the filtered output of a receiver front end by convolving the input waveform with the filter impulse response.",
+      "Modeling a multipath radio channel as the convolution of the transmitted signal with the channel's impulse response.",
+      "Computing the output of a matched filter that correlates a received pulse with its known template.",
+    ],
   },
   "2.13": {
     summary: "A random process is a signal whose value at each time is a random variable. Noise models and receiver performance analysis use probability and statistics to describe these signals.",
@@ -307,6 +427,11 @@ const TOPIC_DETAILS = {
       "Wiener-Khinchin: S(f) = integral of R(tau) e^(-j 2 pi f tau) d tau",
     ],
     example: "A zero-mean voltage with an RMS value of 2 V has a variance of 4 V^2 and a standard deviation of 2 V.",
+    useCases: [
+      "Modeling receiver noise as a random process to estimate the bit error rate of a link.",
+      "Computing the statistical spread of a measured noise floor for a spectrum analyzer reading.",
+      "Analyzing the random amplitude of interference that hits a wireless receiver in a dense deployment.",
+    ],
   },
   "2.14": {
     summary: "Gaussian noise has amplitude that follows a normal (bell-shaped) distribution. Thermal and shot noise are commonly modeled as Gaussian because the sum of many independent random effects tends toward a Gaussian distribution (central limit theorem).",
@@ -321,6 +446,11 @@ const TOPIC_DETAILS = {
       "Thermal noise power in bandwidth B: P = k T B, with k = 1.38e-23 J/K",
     ],
     example: "At T = 290 K, kT is about -174 dBm/Hz. Over a 1 MHz bandwidth, the thermal noise power is -174 + 10 log10(1e6) = -114 dBm.",
+    useCases: [
+      "Modeling the thermal noise of a resistor in a front end as a Gaussian source when estimating sensitivity.",
+      "Estimating bit error rate in an additive white Gaussian noise channel for a digital modem link budget.",
+      "Setting the simulated noise level for a Monte Carlo run of a receiver demodulator.",
+    ],
   },
   "2.15": {
     summary: "Numerical methods solve equations and integrals that have no closed-form answer. RF engineers use them for root finding, optimization, matrix solving, and field simulation.",
@@ -335,6 +465,11 @@ const TOPIC_DETAILS = {
       "f'(x) is approximated by (f(x + h) - f(x)) / h for a small step h",
     ],
     example: "Solve x^2 - 2 = 0 starting at x0 = 1. x1 = 1 - (1 - 2)/2 = 1.5, and x2 = 1.5 - (2.25 - 2)/3 = 1.4167. The exact root is sqrt(2) = 1.41421.",
+    useCases: [
+      "Using root finding to solve for the component value that produces a target resonance in a filter design.",
+      "Running a numerical optimizer to tune the element values of a broadband matching network.",
+      "Solving a finite-difference field problem when a closed-form solution does not exist for a waveguide structure.",
+    ],
   },
   "3.1": {
     summary: "Ohm's law states that the voltage across a resistor equals its current times its resistance: V = I R. It is the basic relation for resistive circuits and the starting point for impedance.",
@@ -349,6 +484,11 @@ const TOPIC_DETAILS = {
       "P = V I = I^2 R = V^2 / R",
     ],
     example: "A 50 ohm load carrying 2 A has V = 2 x 50 = 100 V across it, so P = 100 x 2 = 200 W.",
+    useCases: [
+      "Calculating the bias voltage across a resistor in a transistor base network during amplifier setup.",
+      "Checking the current through a termination resistor when sizing a test load for a power amplifier.",
+      "Estimating the voltage drop along a resistive supply feed to an RF power stage.",
+    ],
   },
   "3.2": {
     summary: "Kirchhoff's current law (KCL) states that the currents entering a node sum to zero, and Kirchhoff's voltage law (KVL) states that the voltages around any closed loop sum to zero. Together they solve any lumped circuit.",
@@ -363,6 +503,11 @@ const TOPIC_DETAILS = {
       "Sum of voltage drops around a closed loop = 0",
     ],
     example: "A 100 ohm and a 200 ohm resistor in series across 9 V carry I = 9 / 300 = 0.03 A. The drops are 3 V and 6 V, and they sum to 9 V.",
+    useCases: [
+      "Writing node equations at a bias tee to find the current split between an RF choke and a DC supply.",
+      "Applying loop equations to a series LC filter when checking voltages across its components.",
+      "Verifying the current balance at a splitter junction in a power distribution network.",
+    ],
   },
   "3.3": {
     summary: "Resistance, capacitance, and inductance are the three passive lumped elements. Resistance dissipates energy, capacitance stores energy in an electric field, and inductance stores energy in a magnetic field.",
@@ -380,6 +525,11 @@ const TOPIC_DETAILS = {
       "E_L = 0.5 L I^2",
     ],
     example: "A 10 nF capacitor charged to 1 V stores 0.5 x 10e-9 x 1^2 = 5 nJ.",
+    useCases: [
+      "Choosing a capacitor value to set the corner frequency of an RF bypass network on a bias line.",
+      "Selecting an inductor to present a high impedance to RF while passing DC through a supply line.",
+      "Modeling a resistor's dissipation when sizing the termination of a high-power RF load.",
+    ],
   },
   "3.4": {
     summary: "AC circuit analysis finds the steady-state voltages and currents in a circuit driven by a sinusoid. Phasors and complex impedances make it follow the same algebra as DC analysis.",
@@ -394,6 +544,11 @@ const TOPIC_DETAILS = {
       "V_out = V_in x Z2 / (Z1 + Z2)",
     ],
     example: "R = 1 kohm in series with C = 159 nF at 1 kHz. Z_C = -j 1000 ohm, so V_out / V_in = Z_C / (R + Z_C) = (-j 1000) / (1000 - j 1000) = 0.5 - j0.5. The magnitude is 0.707 and the phase is -45 degrees.",
+    useCases: [
+      "Finding the steady-state output voltage of a tuned amplifier stage driven by a sinusoid at its operating frequency.",
+      "Computing the phase shift across an RC network at the carrier frequency in a phase detector.",
+      "Predicting the response of an input network to a swept sinusoid during a filter bench test.",
+    ],
   },
   "3.5": {
     summary: "A resonant circuit has a reactance that cancels at one frequency, so its impedance is purely resistive there. Resonance is the basis of filters, oscillators, and matching networks.",
@@ -408,6 +563,11 @@ const TOPIC_DETAILS = {
       "omega0 = 1 / sqrt(L C)",
     ],
     example: "L = 100 nH and C = 10 pF give LC = 1e-18 s^2, so sqrt(LC) = 1e-9 s. f0 = 1 / (2 pi x 1e-9) = 159 MHz.",
+    useCases: [
+      "Tuning an LC tank to resonate at the carrier frequency of a voltage-controlled oscillator.",
+      "Using a series resonant trap to reject an interfering frequency at a receiver input.",
+      "Placing a parallel resonator in an amplifier output network to set the operating band.",
+    ],
   },
   "3.6": {
     summary: "An RLC network combines resistance, inductance, and capacitance. Its response sets the bandwidth and damping of filters and matching circuits.",
@@ -424,6 +584,11 @@ const TOPIC_DETAILS = {
       "B (Hz) = R / (2 pi L) for a series RLC",
     ],
     example: "Series RLC with R = 10 ohm, L = 1 uH, and C = 1 nF. f0 = 1 / (2 pi sqrt(1e-15)) = 5.03 MHz, and zeta = 5 x sqrt(1e-9 / 1e-6) = 0.158.",
+    useCases: [
+      "Designing a third-order lowpass ladder network to reject harmonics at the output of a transmitter.",
+      "Modeling the damping of a matching network to check how much its bandwidth changes with component tolerances.",
+      "Estimating the response of a coupled RLC input network ahead of a mixer.",
+    ],
   },
   "3.7": {
     summary: "Quality factor Q is the ratio of energy stored to energy lost per cycle in a resonant circuit. A high Q means low loss and a narrow resonance.",
@@ -439,6 +604,11 @@ const TOPIC_DETAILS = {
       "B = f0 / Q",
     ],
     example: "f0 = 100 MHz and Q = 50 give B = 100 / 50 = 2 MHz.",
+    useCases: [
+      "Choosing high-Q inductors for a narrowband filter in a receiver where insertion loss must be low.",
+      "Comparing the loss of a ceramic resonator against an air-core coil when selecting a tank circuit for an oscillator.",
+      "Using Q to predict the selectivity of a preselect filter before full simulation.",
+    ],
   },
   "3.8": {
     summary: "Bandwidth is the range of frequencies over which a circuit passes power above a set level, usually measured between the half-power (-3 dB) points. Signal bandwidth is the width of the occupied spectrum.",
@@ -453,6 +623,11 @@ const TOPIC_DETAILS = {
       "Fractional bandwidth = B / f0",
     ],
     example: "A filter with -3 dB points at 980 MHz and 1020 MHz has B = 40 MHz and a fractional bandwidth of 40 / 1000 = 4 percent.",
+    useCases: [
+      "Defining the passband of a channel filter for a narrowband receiver using its half-power points.",
+      "Estimating the signal bandwidth a matching network must pass for a modulated carrier.",
+      "Checking whether a tuned amplifier has enough bandwidth to cover the full channel plan of a wireless standard.",
+    ],
   },
   "3.9": {
     summary: "A filter passes some frequencies and attenuates others. RF filters are built from LC, distributed, acoustic, or cavity elements and are classified as lowpass, highpass, bandpass, or bandstop.",
@@ -467,6 +642,11 @@ const TOPIC_DETAILS = {
       "First-order roll-off above f_c: -20 dB per decade",
     ],
     example: "R = 1 kohm and C = 100 nF give f_c = 1 / (2 pi x 1000 x 100e-9) = 1.59 kHz.",
+    useCases: [
+      "Selecting a bandpass filter to reject image and out-of-band signals ahead of a low-noise amplifier.",
+      "Using a lowpass filter after a power amplifier to suppress second and third harmonics.",
+      "Choosing an acoustic or cavity filter for the duplexer of a cellular front end.",
+    ],
   },
   "3.10": {
     summary: "An impedance transformation changes a load impedance into a different value as seen from the source. Matching networks and transmission-line sections do this.",
@@ -481,6 +661,11 @@ const TOPIC_DETAILS = {
       "Length lambda/2 line: Z_in = Z_load",
     ],
     example: "To match a 100 ohm load to a 50 ohm line, Z_T = sqrt(50 x 100) = 70.7 ohm.",
+    useCases: [
+      "Transforming a 50 ohm antenna load to the optimum impedance of a power amplifier output device.",
+      "Using a quarter-wave line to match a low-impedance mixer port to a 50 ohm system.",
+      "Designing a matching network that presents the right source impedance to a low-noise amplifier.",
+    ],
   },
   "3.11": {
     summary: "Maximum power transfer occurs when the load impedance is the complex conjugate of the source impedance. For purely resistive source and load, this means equal resistances.",
@@ -496,6 +681,11 @@ const TOPIC_DETAILS = {
       "P_delivered = P_available x (1 - |Gamma|^2)",
     ],
     example: "A 10 V peak source with Rs = 50 ohm delivers Pmax = 100 / 400 = 0.25 W into a matched 50 ohm load.",
+    useCases: [
+      "Designing an input match for a low-noise amplifier that delivers the maximum available gain from the source.",
+      "Setting the conjugate match on a power amplifier output to deliver the most power into the antenna.",
+      "Checking source and load impedances in a transmitter to confirm where maximum power transfer applies.",
+    ],
   },
   "3.12": {
     summary: "Network theorems simplify linear circuits: Thevenin and Norton equivalents replace any linear two-terminal network with one source and one impedance. Superposition applies to linear networks, and reciprocity applies to passive, bilateral networks.",
@@ -510,6 +700,11 @@ const TOPIC_DETAILS = {
       "Maximum power to a complex load: Z_L = Z_th*",
     ],
     example: "An open-circuit voltage of 6 V and Z_th = 100 ohm give a Norton current of 6 / 100 = 60 mA.",
+    useCases: [
+      "Replacing a complicated biasing network with a Thevenin equivalent to compute the base bias of a transistor.",
+      "Using superposition to find the output of an amplifier when both RF and DC sources are present.",
+      "Reducing a multi-source feed network to a Norton equivalent when analyzing the load response of a mixer.",
+    ],
   },
   "4.1": {
     summary: "RF power measurement finds the power delivered to or from a port. It uses a power meter with a sensor, a spectrum analyzer, or a calibrated detector, and the result depends on the method.",
@@ -523,6 +718,11 @@ const TOPIC_DETAILS = {
       "P = V_rms^2 / R, for power in a resistive load",
     ],
     example: "A 50 ohm load with 7.07 V RMS across it absorbs P = 7.07^2 / 50 = 1.0 W.",
+    useCases: [
+      "Measuring the output power of a transmitter with a calibrated power sensor to verify a product specification.",
+      "Checking the power delivered to an antenna feed during a field test with a spectrum analyzer.",
+      "Using a diode detector to monitor transmit power during production test of a radio module.",
+    ],
   },
   "4.2": {
     summary: "The watt is the SI unit of power. The milliwatt (mW) is one thousandth of a watt and is common in RF measurement, where levels are often small.",
@@ -537,6 +737,11 @@ const TOPIC_DETAILS = {
       "P (dBm) = 10 log10(P in mW)",
     ],
     example: "0.25 W = 250 mW. In dBm, 10 log10(250) = 23.98 dBm, or about 24 dBm.",
+    useCases: [
+      "Stating the output power of a low-level oscillator in milliwatts on a test report.",
+      "Converting a small receiver input power into milliwatts when logging sensitivity measurements.",
+      "Reading a power meter display set to milliwatts during a bench calibration.",
+    ],
   },
   "4.3": {
     summary: "A decibel (dB) is a logarithmic ratio of two quantities. It turns multiplication into addition, which simplifies gain, loss, and cascaded system calculations.",
@@ -551,6 +756,11 @@ const TOPIC_DETAILS = {
       "dB = 20 log10(V2 / V1) (equal impedances)",
     ],
     example: "A power ratio of 2 gives 10 log10(2) = 3.01 dB. A voltage ratio of 2 across the same impedance gives 20 log10(2) = 6.02 dB.",
+    useCases: [
+      "Adding the gains of a filter, amplifier, and mixer in dB to get the total gain of a receiver chain.",
+      "Expressing the ratio between transmitter output and a reference level in dB for a spec sheet.",
+      "Converting a noise ratio to dB when comparing two low-noise amplifiers.",
+    ],
   },
   "4.4": {
     summary: "dBm is a power level in decibels relative to 1 milliwatt. It is the standard unit for RF power in system design, measurement, and specifications.",
@@ -566,6 +776,11 @@ const TOPIC_DETAILS = {
       "P_out(dBm) = P_in(dBm) + gain (dB)",
     ],
     example: "A +13 dBm signal through a 20 dB amplifier and a 3 dB filter has an output of 13 + 20 - 3 = 30 dBm, which is 1 W.",
+    useCases: [
+      "Stating a receiver sensitivity as a power level in dBm on a product datasheet.",
+      "Converting a transmit power into dBm to compare against an output power limit set by a regulator.",
+      "Reading a spectrum analyzer trace in dBm when checking the level of a spur.",
+    ],
   },
   "4.5": {
     summary: "dBW is a power level in decibels relative to 1 watt. It is used for high-power systems such as transmitters and radar.",
@@ -579,6 +794,11 @@ const TOPIC_DETAILS = {
       "P(dBW) = P(dBm) - 30",
     ],
     example: "A 50 W amplifier output is 10 log10(50) = 16.99 dBW, or about 47 dBm.",
+    useCases: [
+      "Specifying the output power of a high-power radar transmitter in dBW.",
+      "Expressing the power of a broadcast transmitter in dBW on a station license.",
+      "Comparing the output of a high-power amplifier against a system requirement stated in dBW.",
+    ],
   },
   "4.6": {
     summary: "dBc is a level in decibels relative to the carrier power. It expresses spurious emissions, harmonics, and intermodulation products relative to the wanted signal.",
@@ -592,6 +812,11 @@ const TOPIC_DETAILS = {
       "Absolute spur (dBm) = P_carrier(dBm) + level (dBc)",
     ],
     example: "A carrier at +20 dBm with a 2nd harmonic at -35 dBc puts the harmonic at 20 - 35 = -15 dBm.",
+    useCases: [
+      "Stating the level of a second harmonic relative to the carrier in dBc on a transmitter compliance report.",
+      "Describing the level of a spurious output of a synthesizer in dBc against the wanted carrier.",
+      "Reporting the intermodulation products of a two-tone test in dBc for a linearity specification.",
+    ],
   },
   "4.7": {
     summary: "Voltage gain is the ratio of a circuit's output voltage to its input voltage. In dB it is 20 log10 of that ratio.",
@@ -606,6 +831,11 @@ const TOPIC_DETAILS = {
       "A_v (dB) = 20 log10(V_out / V_in)",
     ],
     example: "V_in = 0.1 V and V_out = 2 V give A_v = 20, or 26.02 dB.",
+    useCases: [
+      "Computing the voltage gain of a buffer stage when matching an amplifier output to an analog-to-digital converter input.",
+      "Calculating the voltage ratio of a transformer to set the signal level at a mixer input.",
+      "Estimating the output amplitude of an IF amplifier from its voltage gain.",
+    ],
   },
   "4.8": {
     summary: "Power gain is the ratio of output power to input power of a device or stage. In RF it is often defined as transducer gain, which includes the effect of source and load mismatch.",
@@ -621,6 +851,11 @@ const TOPIC_DETAILS = {
       "P_out / P_in = A_v^2 (Rin / RL)",
     ],
     example: "An input of 1 mW and an output of 100 mW give G = 100, or 20 dB.",
+    useCases: [
+      "Calculating the transducer gain of a low-noise amplifier including mismatch at its input and output.",
+      "Comparing the power gain of two power amplifier devices at the target operating frequency.",
+      "Setting the gain of a driver stage to reach the saturated output of a final amplifier.",
+    ],
   },
   "4.9": {
     summary: "Insertion loss is the power lost when a device is placed between a source and a load, compared with a direct connection. It is always stated as a positive number of dB.",
@@ -635,6 +870,11 @@ const TOPIC_DETAILS = {
       "IL (dB) = -20 log10(|S21|) for a matched two-port",
     ],
     example: "A device that passes 0.8 W from a 1 W input has IL = 10 log10(1 / 0.8) = 0.97 dB.",
+    useCases: [
+      "Estimating the loss of an RF switch or duplexer placed in the transmit path.",
+      "Budgeting the loss of a bandpass filter inserted ahead of a receiver to check its noise figure.",
+      "Comparing the insertion loss of two coaxial connectors in a test fixture.",
+    ],
   },
   "4.10": {
     summary: "Return loss is the ratio in dB of incident power to reflected power at a port. A larger return loss means a better match.",
@@ -650,6 +890,11 @@ const TOPIC_DETAILS = {
       "VSWR = (1 + |Gamma|) / (1 - |Gamma|)",
     ],
     example: "A 75 ohm load on a 50 ohm line gives Gamma = 25 / 125 = 0.2, so RL = -20 log10(0.2) = 13.98 dB.",
+    useCases: [
+      "Checking the return loss of an antenna at its feed point to confirm it matches the transmitter.",
+      "Verifying the input match of a filter during incoming inspection with a network analyzer.",
+      "Setting a return loss limit for a transmitter output to protect the power amplifier from mismatch.",
+    ],
   },
   "4.11": {
     summary: "Attenuation is the reduction of signal level as a signal passes through a medium, cable, or circuit. It is usually expressed as a positive number of dB of loss.",
@@ -664,6 +909,11 @@ const TOPIC_DETAILS = {
       "Power ratio = 10^(-dB / 10)",
     ],
     example: "A 20 dB attenuator with 1 W input gives an output of 10^(-2) W = 10 mW.",
+    useCases: [
+      "Estimating the loss of a coaxial feed line between the antenna and the radio at the operating frequency.",
+      "Calculating the attenuation of a signal through a building wall for an indoor coverage plan.",
+      "Specifying a fixed attenuator to lower a signal level before a sensitive receiver input.",
+    ],
   },
   "4.12": {
     summary: "Cascaded gain calculations find the total gain of a chain of stages. Because dB values add, the total gain is the sum of the stage gains in dB.",
@@ -678,6 +928,11 @@ const TOPIC_DETAILS = {
       "P_out (dBm) = P_in (dBm) + G_total (dB)",
     ],
     example: "An input of -20 dBm passes through gains of +15 dB and +12 dB, then a -3 dB filter. The total gain is 24 dB and the output is -20 + 24 = +4 dBm.",
+    useCases: [
+      "Summing the gains and losses of each stage in a transmitter to confirm the final output power.",
+      "Computing the total receiver gain from antenna to ADC input during link design.",
+      "Checking that the gain distribution of a cascade leaves enough headroom before the first compression point.",
+    ],
   },
   "4.13": {
     summary: "Power spectral density (PSD) gives power per unit bandwidth as a function of frequency. It shows how signal or noise power is spread across frequency.",
@@ -692,6 +947,11 @@ const TOPIC_DETAILS = {
       "S (dBm/Hz) = P (dBm) - 10 log10(B in Hz)",
     ],
     example: "A 1 MHz band with a total power of -60 dBm has an average PSD of -60 - 60 = -120 dBm/Hz.",
+    useCases: [
+      "Plotting the spectral density of a transmitted signal to compare it against an emission mask.",
+      "Computing the noise power density of a receiver in dBm per hertz to set its noise floor.",
+      "Comparing the spectral density of two modulation formats that share a channel.",
+    ],
   },
   "4.14": {
     summary: "Peak power is the highest instantaneous power of a signal, and average power is its time-averaged value. The ratio between them, the peak-to-average power ratio (PAPR), affects amplifier sizing and linearity.",
@@ -705,6 +965,11 @@ const TOPIC_DETAILS = {
       "Sine wave: PAPR = 3.01 dB",
     ],
     example: "A signal with a peak power of 10 W and an average power of 1 W has a PAPR of 10 dB.",
+    useCases: [
+      "Computing the peak-to-average power ratio of an OFDM waveform to size a power amplifier's backoff.",
+      "Checking the peak power of a radar pulse against the breakdown limit of a transmit switch.",
+      "Setting the average power rating of a transmitter that handles bursty traffic.",
+    ],
   },
   "4.15": {
     summary: "RMS (root mean square) power is the power of a signal referenced to its RMS voltage or current. For a sine wave, the RMS value is the peak value divided by sqrt(2), and the average power is half the peak power.",
@@ -719,6 +984,11 @@ const TOPIC_DETAILS = {
       "P = V_rms^2 / R",
     ],
     example: "V_peak = 10 V into 50 ohm gives V_rms = 7.07 V and P = 7.07^2 / 50 = 1.0 W.",
+    useCases: [
+      "Measuring the RMS power of a signal with a thermal power sensor to verify a continuous-wave output.",
+      "Converting a measured RMS voltage at a 50 ohm load into delivered power during a bench test.",
+      "Reporting the average power of a continuous transmitter in its specification sheet.",
+    ],
   },
   "5.1": {
     summary: "An electric field is a force field around electric charges. Its strength E is the force per unit charge, and it drives current and sets the voltage between two points.",
@@ -735,6 +1005,11 @@ const TOPIC_DETAILS = {
       "eps0 = 8.854e-12 F/m",
     ],
     example: "Plates 1 mm apart with 10 V across them have E = 10 / 0.001 = 10,000 V/m, or 10 kV/m.",
+    useCases: [
+      "Estimating the field strength between two antenna elements to judge coupling in a compact array.",
+      "Modeling the electric field around a microstrip trace when predicting crosstalk to a neighboring line.",
+      "Determining the voltage stress across a gap in an RF switch or varactor.",
+    ],
   },
   "5.2": {
     summary: "A magnetic field B is produced by moving charges, currents, and magnetic materials. It exerts a force on moving charges and links with the electric field in electromagnetic waves.",
@@ -751,6 +1026,11 @@ const TOPIC_DETAILS = {
       "mu0 = 4 pi x 1e-7 H/m",
     ],
     example: "A 1 A current at r = 1 cm gives B = 4 pi x 1e-7 x 1 / (2 pi x 0.01) = 2e-5 T, or 20 uT.",
+    useCases: [
+      "Modeling the magnetic field around a loop antenna to predict its near-field coupling.",
+      "Predicting the magnetic flux coupling between two inductors on a printed circuit board.",
+      "Checking the field pattern around a current-carrying trace when estimating EMI from a switching regulator.",
+    ],
   },
   "5.3": {
     summary: "Maxwell's equations are four laws that describe how electric and magnetic fields are produced by charges and currents, and by each other. Together they predict electromagnetic waves.",
@@ -767,6 +1047,11 @@ const TOPIC_DETAILS = {
       "curl H = J + dD/dt",
     ],
     example: "With no charge or current (rho = 0, J = 0), the equations give a wave speed c = 1 / sqrt(mu0 eps0) = 3.0 x 10^8 m/s.",
+    useCases: [
+      "Deriving the wave equation that governs propagation in a waveguide or coaxial feed.",
+      "Checking the boundary conditions that an electromagnetic solver applies at a conductor surface.",
+      "Using the curl equations to explain why a changing magnetic field induces an electric field in a coil.",
+    ],
   },
   "5.4": {
     summary: "An electromagnetic wave is a self-sustaining oscillation of electric and magnetic fields that travels through space. Radio, microwave, visible light, and X-rays are all electromagnetic waves at different frequencies.",
@@ -782,6 +1067,11 @@ const TOPIC_DETAILS = {
       "v = c / sqrt(eps_r mu_r)",
     ],
     example: "At 2.4 GHz in free space, lambda = 3e8 / 2.4e9 = 0.125 m, or 12.5 cm.",
+    useCases: [
+      "Explaining to a customer why a 5 GHz link radiates energy that travels through air and building walls.",
+      "Identifying the propagation mode of a signal launched from a feed into free space.",
+      "Choosing the operating band where a radiated wave penetrates a specific material best.",
+    ],
   },
   "5.5": {
     summary: "A plane wave has electric and magnetic fields that are uniform over planes perpendicular to the direction of travel. It is the usual model for a wave far from its source.",
@@ -797,6 +1087,11 @@ const TOPIC_DETAILS = {
       "E = eta H",
     ],
     example: "An E_rms of 1 V/m in free space gives S = 1 / 377 = 2.65 mW/m^2.",
+    useCases: [
+      "Using a plane wave model to estimate the field strength at a receive antenna several wavelengths from a transmitter.",
+      "Predicting how a plane wave reflects from a flat building wall during a propagation study.",
+      "Approximating a distant radar return as a plane wave when computing the received field.",
+    ],
   },
   "5.6": {
     summary: "Polarization describes the direction and pattern traced by the electric field vector as a wave travels. Antennas must have matching polarization for maximum power transfer.",
@@ -811,6 +1106,11 @@ const TOPIC_DETAILS = {
       "A linear antenna and a circular antenna together give a 3 dB loss",
     ],
     example: "Two linear antennas misaligned by 45 degrees have a loss of -10 log10(cos^2 45 degrees) = -10 log10(0.5) = 3.01 dB.",
+    useCases: [
+      "Choosing a circularly polarized antenna for a satellite link where the receiver orientation is unknown.",
+      "Matching the polarization of a base station and a mobile antenna to avoid polarization loss.",
+      "Specifying a cross-polarized antenna pair to isolate two links in the same band.",
+    ],
   },
   "5.7": {
     summary: "Phase velocity is the speed at which a point of constant phase moves along a wave. In a dispersive medium it can differ from the speed at which energy travels.",
@@ -826,6 +1126,11 @@ const TOPIC_DETAILS = {
       "v_p = c / sqrt(eps_r) (nonmagnetic dielectric)",
     ],
     example: "A coax with eps_r = 2.25 at 1 GHz has v_p = 3e8 / 1.5 = 2e8 m/s and a wavelength of 0.2 m.",
+    useCases: [
+      "Calculating the phase change along a line of known electrical length when designing a phased array feed.",
+      "Computing the phase constant of a waveguide mode when sizing its cutoff and guided wavelength.",
+      "Estimating the wavelength of a signal in a dielectric substrate for a microstrip layout.",
+    ],
   },
   "5.8": {
     summary: "Group velocity is the speed at which the energy or envelope of a wave packet travels. For a narrowband signal, it is the speed at which information moves.",
@@ -840,6 +1145,11 @@ const TOPIC_DETAILS = {
       "v_p x v_g = c^2 (ideal waveguide mode)",
     ],
     example: "An ideal waveguide mode with v_p = 1.25 c has v_g = c^2 / v_p = 0.8 c.",
+    useCases: [
+      "Estimating the delay of a modulated envelope through a dispersive cable for a timing budget.",
+      "Computing the speed of a narrowband pulse through a waveguide to predict arrival time.",
+      "Relating the group delay of a filter to the information delay in a digital link.",
+    ],
   },
   "5.9": {
     summary: "Wave impedance is the ratio of the electric field to the magnetic field in a wave, E / H. It depends on the medium and on the type of wave.",
@@ -854,6 +1164,11 @@ const TOPIC_DETAILS = {
       "eta = eta0 / sqrt(eps_r) (nonmagnetic dielectric)",
     ],
     example: "In a material with eps_r = 4, eta = 377 / 2 = 188.5 ohm.",
+    useCases: [
+      "Computing the wave impedance of a plane wave in air to compare with a 377 ohm free-space reference.",
+      "Matching the wave impedance of a TE mode in a waveguide to a feed network.",
+      "Estimating the ratio of electric to magnetic field at a point near a small antenna.",
+    ],
   },
   "5.10": {
     summary: "Reflection occurs when a wave meets a boundary between media with different impedances. Part of the wave returns, and its amplitude depends on the impedance mismatch.",
@@ -868,6 +1183,11 @@ const TOPIC_DETAILS = {
       "Reflected power fraction = |Gamma|^2",
     ],
     example: "Air (377 ohm) meeting a medium with eta = 188.5 ohm gives Gamma = (188.5 - 377) / (188.5 + 377) = -1/3. The reflected power is 1/9, or 11.1 percent.",
+    useCases: [
+      "Estimating the reflected energy from a building facade when predicting multipath in a link.",
+      "Computing how much signal a mismatched load returns at a connector interface.",
+      "Explaining the ghost echoes seen on a time-domain reflectometer trace at an impedance step.",
+    ],
   },
   "5.11": {
     summary: "Refraction is the bending of a wave when it passes into a medium with a different phase velocity. Snell's law gives the bend angle.",
@@ -883,6 +1203,11 @@ const TOPIC_DETAILS = {
       "Critical angle: sin(theta_c) = n2 / n1 (n1 > n2)",
     ],
     example: "A wave in air (n = 1) enters a dielectric with eps_r = 4 (n = 2) at 30 degrees. sin(theta2) = 0.5 / 2 = 0.25, so theta2 = 14.48 degrees.",
+    useCases: [
+      "Predicting the bend angle of a beam entering a dielectric radome for a radar installation.",
+      "Estimating how an ionospheric layer shifts the apparent direction of a long-range HF signal.",
+      "Using refraction in a lens antenna design to focus energy toward a feed.",
+    ],
   },
   "5.12": {
     summary: "Diffraction is the bending of waves around edges and through openings. It lets radio waves reach places that are outside the direct line of sight.",
@@ -896,6 +1221,11 @@ const TOPIC_DETAILS = {
       "First Fresnel zone radius at a point between two ends: r1 = sqrt(lambda d1 d2 / (d1 + d2))",
     ],
     example: "At 2.4 GHz (lambda = 0.125 m), with d1 = d2 = 500 m, r1 = sqrt(0.125 x 500 x 500 / 1000) = sqrt(31.25) = 5.59 m.",
+    useCases: [
+      "Estimating the signal strength over a hill or building edge when planning coverage.",
+      "Predicting how a waveguide opening spreads energy into a cavity during an EMC assessment.",
+      "Checking whether a receiver behind an obstruction can still pick up a signal by edge diffraction.",
+    ],
   },
   "5.13": {
     summary: "Interference is the combination of two or more waves that adds or cancels their fields. The result at each point depends on the relative phase and amplitude of the waves.",
@@ -910,6 +1240,11 @@ const TOPIC_DETAILS = {
       "delta phi = 2 pi delta d / lambda",
     ],
     example: "At 1 GHz (lambda = 0.3 m), a path difference of 7.5 cm gives delta phi = 90 degrees. The combined amplitude is 2A |cos 45 degrees| = 1.41 A.",
+    useCases: [
+      "Predicting the nulls in coverage caused by a direct path and a reflected path meeting at a receiver.",
+      "Designing a two-element array so that its elements add in the forward direction and cancel behind.",
+      "Explaining fading in a mobile link caused by multipath components combining out of phase.",
+    ],
   },
   "5.14": {
     summary: "Skin effect is the tendency of alternating current to flow near the surface of a conductor at high frequency. It reduces the effective cross-section and raises the resistance.",
@@ -924,6 +1259,11 @@ const TOPIC_DETAILS = {
       "Copper: delta = 66 um at 1 MHz, scaling as 1 / sqrt(f)",
     ],
     example: "Copper at 1 GHz has delta = 66 um x sqrt(1e6 / 1e9) = 66 um / 31.6 = 2.1 um.",
+    useCases: [
+      "Choosing silver plating for a waveguide or coaxial connector to reduce conductor loss at microwave frequencies.",
+      "Estimating the added resistance of a thin trace at the carrier frequency for an insertion loss budget.",
+      "Selecting a thicker conductor for a high-power feed line to limit heating at high frequency.",
+    ],
   },
   "5.15": {
     summary: "The Poynting vector S = E x H gives the power flow per unit area of an electromagnetic field. Its direction is the direction of energy flow.",
@@ -938,6 +1278,11 @@ const TOPIC_DETAILS = {
       "S_avg = 0.5 Re(E x H*) (phasor fields)",
     ],
     example: "A plane wave with E_peak = 10 V/m in free space has S_avg = E_peak^2 / (2 eta0) = 100 / 754 = 0.133 W/m^2.",
+    useCases: [
+      "Computing the power carried by a waveguide mode to check a transmitter's delivered power.",
+      "Finding the direction of energy flow between a transmitter and an antenna in a radiation study.",
+      "Checking the power density at a distance from a high-power antenna for an exposure assessment.",
+    ],
   },
   "5.16": {
     summary: "Electromagnetic energy transfer moves power from a source to a load through space or a guided structure. The energy travels in the fields around the conductors and dielectrics, not inside the conductors.",
@@ -951,6 +1296,11 @@ const TOPIC_DETAILS = {
       "Friis transmission: P_r / P_t = G_t G_r (lambda / (4 pi d))^2",
     ],
     example: "With G_t = G_r = 1 (0 dBi), lambda = 0.125 m (2.4 GHz), and d = 100 m, P_r / P_t = (0.125 / (4 pi x 100))^2 = 9.9e-9, which is about -80 dB.",
+    useCases: [
+      "Calculating how much power a coaxial cable carries from the transmitter to the antenna.",
+      "Estimating the power reaching a receiver through a free-space link over a known distance.",
+      "Comparing energy transfer through a guided waveguide with transfer through a free-space radiated path.",
+    ],
   },
   "6.1": {
     summary: "A sinusoidal signal is a sine or cosine waveform described by its amplitude, frequency, and phase. It is the basic building block of RF signals and the starting point of Fourier analysis.",
@@ -965,6 +1315,11 @@ const TOPIC_DETAILS = {
       "omega = 2 pi f",
     ],
     example: "A = 1 V, f = 1 GHz, and phi = 0. At t = 0.25 ns, the phase is 2 pi x 1e9 x 0.25e-9 = pi/2, so v = cos(pi/2) = 0.",
+    useCases: [
+      "Modeling a 2.4 GHz carrier as a pure sinusoid when checking single-tone power in a link budget.",
+      "Using a single tone from a signal generator to measure an amplifier's gain before testing it with modulated signals.",
+      "Working out the phase relationship between two tones when combining signals in a power combiner.",
+    ],
   },
   "6.2": {
     summary: "Frequency is the number of complete cycles per second of a periodic signal, measured in hertz (Hz). In RF it sets the band, the wavelength, and the propagation behavior.",
@@ -980,6 +1335,11 @@ const TOPIC_DETAILS = {
       "lambda = c / f",
     ],
     example: "A 2.4 GHz signal has T = 1 / 2.4e9 = 0.417 ns and lambda = 3e8 / 2.4e9 = 0.125 m.",
+    useCases: [
+      "Converting a 915 MHz target frequency to its free-space wavelength to size a quarter-wave monopole.",
+      "Choosing the operating frequency of a sensor radio so it falls inside an allocated ISM band.",
+      "Checking that an oscillator's output stays inside a receiver's filter passband across the operating temperature range.",
+    ],
   },
   "6.3": {
     summary: "Amplitude is the size of a sinusoid's variation. It is given as peak, peak-to-peak, or RMS value, and the choice must be stated.",
@@ -994,6 +1354,11 @@ const TOPIC_DETAILS = {
       "V_rms = V_peak / sqrt(2)",
     ],
     example: "A signal with 2 V peak-to-peak has V_peak = 1 V and V_rms = 0.707 V. Into 50 ohm, P = 0.707^2 / 50 = 10 mW, or 10 dBm.",
+    useCases: [
+      "Converting a signal generator's output from dBm to a peak or RMS voltage when setting up a test into 50 ohms.",
+      "Setting the peak-to-peak swing of an RF signal at an ADC input so it stays within the converter's full-scale range.",
+      "Confirming that a mixer's local oscillator drive is high enough to switch its diodes as the datasheet requires.",
+    ],
   },
   "6.4": {
     summary: "Phase is the position of a sinusoid within its cycle at a given time, measured in degrees or radians. The phase difference between two signals determines whether they add constructively or destructively.",
@@ -1008,6 +1373,11 @@ const TOPIC_DETAILS = {
       "delta phi (degrees) = -360 f dt",
     ],
     example: "A 1 GHz signal delayed by 0.25 ns has a phase lag of 360 x 1e9 x 0.25e-9 = 90 degrees.",
+    useCases: [
+      "Aligning the phase of two antenna feed paths so a phased array beam points where it should.",
+      "Estimating the phase lag added by a coaxial cable run when matching the electrical length of two RF paths.",
+      "Checking that the two branches of a balanced amplifier recombine in phase at the output coupler.",
+    ],
   },
   "6.5": {
     summary: "The period T is the time taken by one complete cycle of a periodic signal. It is the reciprocal of the frequency.",
@@ -1022,6 +1392,10 @@ const TOPIC_DETAILS = {
       "f = 1 / T",
     ],
     example: "A 100 MHz signal has T = 1 / 100e6 = 10 ns.",
+    useCases: [
+      "Setting an oscilloscope time base so one cycle of a local oscillator output is visible on screen.",
+      "Setting the timing window for a pulsed radar transmitter when checking its pulse repetition period.",
+    ],
   },
   "6.6": {
     summary: "Harmonics are integer multiples of a fundamental frequency. Nonlinear circuits generate them, and they can cause spurious emissions and interference.",
@@ -1036,6 +1410,11 @@ const TOPIC_DETAILS = {
       "Harmonic level (dBc) = P_n (dBm) - P_carrier (dBm)",
     ],
     example: "A 900 MHz carrier produces a 2nd harmonic at 1.8 GHz and a 3rd harmonic at 2.7 GHz.",
+    useCases: [
+      "Choosing a low-pass filter after a power amplifier to suppress its second and third harmonics before the antenna.",
+      "Verifying that a transmitter meets the regulatory limits on harmonic emissions before product certification.",
+      "Predicting whether a harmonic of a 433 MHz transmitter will land in a nearby receive band and cause interference.",
+    ],
   },
   "6.7": {
     summary: "Spectral content is the set of frequencies and their amplitudes that make up a signal. It is shown as a spectrum, which reveals bandwidth, harmonics, spurs, and noise.",
@@ -1046,6 +1425,11 @@ const TOPIC_DETAILS = {
       "A spectrum analyzer shows spectral content. An oscilloscope shows the time-domain waveform.",
     ],
     example: "A 2.4 GHz carrier with a 20 MHz bandwidth occupies roughly 2.39 GHz to 2.41 GHz.",
+    useCases: [
+      "Using a spectrum analyzer to confirm that a transmitter's emissions stay inside its allocated channel.",
+      "Identifying spurs on a synthesizer output that appear as narrow lines away from the carrier.",
+      "Checking the occupied bandwidth of a modulated signal before choosing a receive filter.",
+    ],
   },
   "6.8": {
     summary: "Modulation varies a carrier's amplitude, frequency, or phase in step with an information signal. It lets low-frequency information travel efficiently at RF.",
@@ -1059,6 +1443,11 @@ const TOPIC_DETAILS = {
       "s(t) = A(t) cos(2 pi f_c t + phi(t))",
     ],
     example: "AM with a 1 MHz carrier and a 10 kHz tone has sidebands at 990 kHz and 1010 kHz.",
+    useCases: [
+      "Selecting QPSK or 16QAM for a link based on the data rate and the SNR available at the receiver.",
+      "Choosing FSK for a low-power sensor link where a simple transmitter and receiver are needed.",
+      "Comparing FM and AM for a narrowband voice radio that has to work in a noisy environment.",
+    ],
   },
   "6.9": {
     summary: "A carrier is a high-frequency sinusoid that carries information after modulation. Its frequency sets the channel and the band the signal occupies.",
@@ -1072,6 +1461,11 @@ const TOPIC_DETAILS = {
       "Unmodulated carrier: v(t) = A cos(2 pi f_c t)",
     ],
     example: "A 2.4 GHz Wi-Fi channel is centered on its carrier frequency, and the signal spreads over about 20 MHz.",
+    useCases: [
+      "Setting a synthesizer to a specific channel center frequency so a transmitter stays inside its assigned channel.",
+      "Checking how much a crystal-controlled transmitter's carrier drifts over temperature.",
+      "Choosing a suppressed-carrier scheme to save transmit power when the carrier itself carries no information.",
+    ],
   },
   "6.10": {
     summary: "Sidebands are the frequency components on either side of a carrier, created by modulation. Their spacing and content depend on the modulating signal.",
@@ -1086,6 +1480,11 @@ const TOPIC_DETAILS = {
       "AM occupied bandwidth = 2 f_m",
     ],
     example: "A 100 MHz carrier modulated by a 1 MHz tone has sidebands at 99 MHz and 101 MHz, and an occupied bandwidth of 2 MHz.",
+    useCases: [
+      "Checking that the sidebands of an AM transmitter fall inside the channel mask after adding a modulating tone.",
+      "Selecting single-sideband modulation for a narrowband HF voice link to reduce occupied bandwidth.",
+      "Predicting where the sidebands of a tone-modulated carrier land relative to a neighboring channel.",
+    ],
   },
   "6.11": {
     summary: "Frequency mixing multiplies two signals to produce their sum and difference frequencies. Mixers use it to translate frequency in receivers and transmitters.",
@@ -1100,6 +1499,11 @@ const TOPIC_DETAILS = {
       "f_image = 2 f_LO - f_RF",
     ],
     example: "RF = 2.45 GHz and LO = 2.0 GHz give IF = 450 MHz. The image is at 2 x 2.0 - 2.45 = 1.55 GHz.",
+    useCases: [
+      "Choosing the intermediate and local oscillator frequencies for a superheterodyne receiver, then checking the image frequency.",
+      "Predicting spur locations from the harmonics of the RF and LO inputs of a double-balanced mixer during receiver design.",
+      "Designing an upconverter that shifts a baseband signal onto a 2.4 GHz carrier using a local oscillator.",
+    ],
   },
   "6.12": {
     summary: "Noise is random, unwanted variation in a signal. In RF, thermal noise sets the floor that limits the smallest signal a receiver can detect.",
@@ -1115,6 +1519,11 @@ const TOPIC_DETAILS = {
       "At 290 K, kT is about -174 dBm/Hz",
     ],
     example: "Over 10 MHz at 290 K, the thermal noise power is -174 + 10 log10(1e7) = -174 + 70 = -104 dBm.",
+    useCases: [
+      "Calculating the thermal noise floor in a receiver's channel bandwidth to find its minimum detectable signal.",
+      "Comparing shot noise and thermal noise contributions when choosing the bias point of a low-noise amplifier.",
+      "Setting a receiver's sensitivity target by adding the required SNR to the thermal noise floor of the channel.",
+    ],
   },
   "6.13": {
     summary: "Signal-to-noise ratio (SNR) is the ratio of signal power to noise power. It sets the limit on how well a system can detect or decode a signal.",
@@ -1129,6 +1538,11 @@ const TOPIC_DETAILS = {
       "SNR (dB) = P_signal (dBm) - N (dBm)",
     ],
     example: "A signal at -80 dBm and noise at -100 dBm in the same bandwidth give an SNR of 20 dB.",
+    useCases: [
+      "Estimating the bit error rate of a link by checking whether the received SNR meets the modulation's requirement.",
+      "Checking the SNR margin in a link budget before committing to a modulation scheme.",
+      "Computing the noise figure of an LNA from the input and output SNR measured on the bench.",
+    ],
   },
   "6.14": {
     summary: "Signal bandwidth is the width of the frequency band a signal occupies. It sets the minimum channel width and affects the amount of noise collected and the data rate.",
@@ -1143,6 +1557,11 @@ const TOPIC_DETAILS = {
       "Passband bandwidth = (1 + alpha) x symbol rate",
     ],
     example: "A symbol rate of 1 Msym/s with a roll-off of 0.25 gives a passband bandwidth of 1.25 MHz.",
+    useCases: [
+      "Choosing a receive filter wide enough to pass the occupied bandwidth of a 20 MHz Wi-Fi channel.",
+      "Estimating the maximum data rate a link can reach in a given channel from the Shannon capacity formula.",
+      "Setting the symbol rate and roll-off of a pulse-shaping filter so the signal fits its channel allocation.",
+    ],
   },
   "6.15": {
     summary: "Time-domain analysis shows how a signal changes with time, and frequency-domain analysis shows which frequencies make up the signal. Both views describe the same signal, and each reveals different problems.",
@@ -1156,6 +1575,11 @@ const TOPIC_DETAILS = {
       "X(f) = integral of x(t) e^(-j 2 pi f t) dt",
     ],
     example: "A 1 MHz tone appears as one spectral line at 1 MHz on a spectrum analyzer. On an oscilloscope, it is a repeating sine wave with a period of 1 us.",
+    useCases: [
+      "Using a spectrum analyzer to find a spur and an oscilloscope to check the envelope of a burst from the same transmitter.",
+      "Diagnosing a transient at the output of a power amplifier by viewing its waveform in the time domain.",
+      "Analyzing a filter's response in the frequency domain before checking its pulse response in the time domain.",
+    ],
   },
   "7.1": {
     summary: "A lumped circuit treats each element as a single point with one voltage and one current at its terminals. A distributed circuit spreads the behavior along the length, so voltage and current change with position.",
@@ -1165,6 +1589,11 @@ const TOPIC_DETAILS = {
       "Transmission-line models are the standard distributed model in RF design.",
     ],
     example: "At 1 GHz the free-space wavelength is 0.3 m, so one tenth is 3 cm. A 10 cm PCB trace is well above that limit and must be treated as distributed. The guided wavelength on a PCB is shorter than 0.3 m, so the limit is even tighter.",
+    useCases: [
+      "Deciding whether a 10 cm trace on a 2.4 GHz board must be modeled as a transmission line or as lumped elements.",
+      "Choosing lumped LC elements for a low-frequency bias network while modeling the RF path on the same board as distributed.",
+      "Explaining to a layout engineer why a short ground stitch can be treated as lumped while a long feed line cannot.",
+    ],
   },
   "7.2": {
     summary: "The transmission line equations give voltage and current at any position along a line. The general solution is a sum of a forward wave, traveling toward the load, and a backward wave, traveling toward the source.",
@@ -1177,6 +1606,10 @@ const TOPIC_DETAILS = {
       "V(z) = V+ x e^(-gamma z) + V- x e^(+gamma z)",
       "I(z) = (V+ x e^(-gamma z) - V- x e^(+gamma z)) / Z0",
     ],
+    useCases: [
+      "Calculating the voltage and current at a point along a feed line to check for standing-wave hot spots.",
+      "Predicting the forward and reflected wave amplitudes on a feed cable when its load is mismatched.",
+    ],
   },
   "7.3": {
     summary: "The telegrapher's equations are two coupled first-order differential equations that relate voltage and current along a line. They follow from Kirchhoff's laws applied to a short section of line of length dz.",
@@ -1188,6 +1621,10 @@ const TOPIC_DETAILS = {
     formula: [
       "dV/dz = -(R + j omega L) x I",
       "dI/dz = -(G + j omega C) x V",
+    ],
+    useCases: [
+      "Deriving per-unit-length line parameters for a new PCB stackup before building a model in a circuit simulator.",
+      "Building a distributed model of a lossy interconnect from measured R, L, G, and C values.",
     ],
   },
   "7.4": {
@@ -1203,6 +1640,11 @@ const TOPIC_DETAILS = {
       "Lossless: Z0 = sqrt(L / C)",
     ],
     example: "A line with L = 250 nH/m and C = 100 pF/m has Z0 = sqrt(250e-9 / 100e-12) = sqrt(2500) = 50 ohms.",
+    useCases: [
+      "Setting the trace width of a microstrip feed so its characteristic impedance matches a 50 ohm connector and amplifier.",
+      "Selecting 50 ohm coax for an antenna feed line to match the transmitter output.",
+      "Specifying a 75 ohm cable for a video or cable TV RF distribution path.",
+    ],
   },
   "7.5": {
     summary: "The propagation constant gamma describes how a wave changes with distance along a line. Its real part is attenuation and its imaginary part is phase shift per unit length.",
@@ -1214,6 +1656,10 @@ const TOPIC_DETAILS = {
     formula: [
       "gamma = sqrt((R + j omega L) x (G + j omega C))",
       "gamma = alpha + j beta",
+    ],
+    useCases: [
+      "Comparing the attenuation of two cable types for a long feed run using their propagation constants.",
+      "Modeling a delay line where the phase shift and loss per unit length set the total delay and loss.",
     ],
   },
   "7.6": {
@@ -1229,6 +1675,11 @@ const TOPIC_DETAILS = {
       "alpha_dB (dB/m) = 8.686 x alpha (Np/m)",
     ],
     example: "A line with alpha = 0.1 Np/m loses 8.686 x 0.1 x 10 = 8.7 dB over 10 m.",
+    useCases: [
+      "Estimating the total loss of a coax feed run from its attenuation per meter before choosing the transmitter power.",
+      "Deciding whether conductor or dielectric loss dominates a PCB trace when choosing a substrate for a 5 GHz design.",
+      "Calculating how much a long sensor cable reduces the received signal level.",
+    ],
   },
   "7.7": {
     summary: "The phase constant beta is the phase change per unit length along a line. It sets the guided wavelength, which is the distance over which the phase changes by 2 pi radians.",
@@ -1243,6 +1694,11 @@ const TOPIC_DETAILS = {
       "Lossless: beta = omega x sqrt(LC)",
     ],
     example: "A line with v_p = 2 x 10^8 m/s has lambda_g = 2e8 / 1e9 = 0.2 m at 1 GHz.",
+    useCases: [
+      "Computing the guided wavelength on a PCB trace to set the length of a quarter-wave matching section.",
+      "Setting the electrical length of a phase-matched feed line in a balanced amplifier.",
+      "Matching the electrical length of the cables feeding two elements in a phased antenna array.",
+    ],
   },
   "7.8": {
     summary: "A lossless line has R = 0 and G = 0. It has no attenuation, its characteristic impedance is real, and it only shifts phase and reflects waves.",
@@ -1256,6 +1712,11 @@ const TOPIC_DETAILS = {
       "Zin = Z0 x (ZL + j Z0 tan(beta l)) / (Z0 + j ZL tan(beta l))",
     ],
     example: "A 50 ohm lossless line, a quarter wavelength long, terminated in 25 ohms has Zin = 50^2 / 25 = 100 ohms.",
+    useCases: [
+      "Treating a short, low-loss feed line as lossless when estimating its input impedance in a first-pass design.",
+      "Using the half-wavelength repeat property of a lossless line to move a measured impedance to a different reference plane.",
+      "Checking how a mismatched load on a lossless feed creates standing waves at a fixed frequency.",
+    ],
   },
   "7.9": {
     summary: "A lossy line has R greater than zero, G greater than zero, or both. Power decays along the line, and the characteristic impedance becomes complex.",
@@ -1265,6 +1726,11 @@ const TOPIC_DETAILS = {
       "Loss reduces the amplitude of reflected waves, so the input impedance changes less with load mismatch on a long lossy line.",
     ],
     example: "A cable rated at 0.5 dB/m loses 5 dB over 10 m. Only 10^(-0.5) = 0.316, or 31.6 percent, of the input power reaches the far end.",
+    useCases: [
+      "Estimating how much transmit power reaches an antenna at the end of a long coax run.",
+      "Judging whether a lossy cable run hides the effect of load mismatch on the impedance seen at the transmitter end.",
+      "Choosing a low-loss cable for a long antenna feed to keep more transmit power at the antenna.",
+    ],
   },
   "7.10": {
     summary: "A reflection occurs when a wave meets a change in impedance, such as a mismatched load or a discontinuity. Part of the wave reflects back toward the source, and the reflected fraction is set by the reflection coefficient.",
@@ -1277,6 +1743,11 @@ const TOPIC_DETAILS = {
       "Gamma_L = (ZL - Z0) / (ZL + Z0)",
     ],
     example: "A 75 ohm load on a 50 ohm line gives Gamma = 25 / 125 = 0.2. The reflected power is 0.2^2 = 4 percent, and the return loss is 14 dB.",
+    useCases: [
+      "Finding how much reflected power returns to the transmitter when an antenna connector is mismatched.",
+      "Using time-domain reflectometry to locate a damaged section of a coax feed.",
+      "Checking how much of a transmitter's output is reflected by a filter input that is mismatched.",
+    ],
   },
   "7.11": {
     summary: "A standing wave pattern forms when a forward wave and a reflected wave add on a mismatched line. Voltage maxima and minima stay fixed in place along the line.",
@@ -1290,6 +1761,11 @@ const TOPIC_DETAILS = {
       "|V|min = |V+| x (1 - |Gamma|)",
     ],
     example: "With |Gamma| = 0.2 and |V+| = 1 V, the maximum is 1.2 V and the minimum is 0.8 V. Their ratio is 1.5, which is the VSWR.",
+    useCases: [
+      "Measuring the standing wave pattern on a slotted line to find the position and size of a mismatch.",
+      "Using a vector network analyzer to find where along a feed line an impedance mismatch sits.",
+      "Explaining to a technician why a mismatched antenna creates voltage peaks along its feed cable.",
+    ],
   },
   "7.12": {
     summary: "VSWR, the voltage standing wave ratio, is the ratio of the maximum to the minimum voltage magnitude on a line. It is a single number that describes the mismatch.",
@@ -1304,6 +1780,11 @@ const TOPIC_DETAILS = {
       "Return loss (dB) = -20 x log10(|Gamma|)",
     ],
     example: "A VSWR of 1.5 gives |Gamma| = 0.5 / 2.5 = 0.2, which is a return loss of 14 dB.",
+    useCases: [
+      "Stating the mismatch limit of an antenna as a VSWR value on its datasheet.",
+      "Converting a measured VSWR into return loss when reporting a filter's match to a customer.",
+      "Checking that a transmitter sees an acceptable VSWR at its antenna port.",
+    ],
   },
   "7.13": {
     summary: "The reflection coefficient Gamma is the complex ratio of the reflected voltage to the incident voltage at a point on the line. It gives the magnitude and phase of the mismatch.",
@@ -1317,6 +1798,11 @@ const TOPIC_DETAILS = {
       "Gamma = (Z - Z0) / (Z + Z0)",
     ],
     example: "With Gamma_L = 0.2 at angle 0 degrees, moving a distance lambda/8 toward the generator gives Gamma = 0.2 at -90 degrees, which is -j0.2.",
+    useCases: [
+      "Converting a measured load impedance into its reflection coefficient before plotting it on a Smith chart.",
+      "Calculating how much reflected power returns to a source from a mismatched load as a first design check.",
+      "Tracking the phase of the reflection coefficient when moving a reference plane along a feed line during calibration.",
+    ],
   },
   "7.14": {
     summary: "Input impedance is the impedance seen looking into a line of length l that is terminated by a load. It depends on Z0, the load impedance, and the electrical length of the line.",
@@ -1330,6 +1816,11 @@ const TOPIC_DETAILS = {
       "Open-circuit load: Zin = -j Z0 / tan(beta l)",
     ],
     example: "A 50 ohm line that is lambda/8 long and open at the far end has beta l = pi/4, so Zin = -j50 ohms. That is a capacitive reactance.",
+    useCases: [
+      "Computing the input impedance of a feed line terminated in an antenna to see what the transmitter sees.",
+      "Designing an open-ended line section that acts as a capacitive reactance in a matching network.",
+      "Checking that the input impedance of a matching network equals 50 ohms at the operating frequency.",
+    ],
   },
   "7.15": {
     summary: "A quarter-wave transformer is a line section one quarter wavelength long with impedance Z1. It transforms a real load into a different real impedance at one design frequency.",
@@ -1343,6 +1834,11 @@ const TOPIC_DETAILS = {
       "Section length = lambda / 4 at the design frequency",
     ],
     example: "To match a 100 ohm load to a 50 ohm line, Z1 = sqrt(50 x 100) = 70.7 ohms.",
+    useCases: [
+      "Matching a 100 ohm antenna to a 50 ohm feed with a single quarter-wave section in a narrowband product.",
+      "Designing a quarter-wave impedance step on a microstrip line to match an amplifier input to a 50 ohm feed.",
+      "Choosing a multisection transformer when a single quarter-wave section's bandwidth is too narrow.",
+    ],
   },
   "7.16": {
     summary: "A half-wave line is a section one half wavelength long. At its design frequency, its input impedance equals its load impedance, so it repeats the load without transforming it there.",
@@ -1355,6 +1851,11 @@ const TOPIC_DETAILS = {
       "Zin = ZL when l = lambda/2",
     ],
     example: "On a coax with velocity factor 0.66, lambda_g at 1 GHz is 0.66 x 0.3 m = 0.198 m. A half-wave section is 9.9 cm long.",
+    useCases: [
+      "Using a half-wave section as a phase-preserving connection between two stages at a fixed frequency.",
+      "Checking that a half-wave line at the design frequency repeats the load impedance unchanged.",
+      "Building a half-wave line as a delay element in a balanced or phased circuit.",
+    ],
   },
   "7.17": {
     summary: "A stub is a short open or shorted line section connected in parallel with the main line. A stub placed at the right distance cancels the reactive part of a load and brings the admittance to match Z0.",
@@ -1367,6 +1868,11 @@ const TOPIC_DETAILS = {
     formula: [
       "Shorted stub: Zs = j Z0 tan(beta l_s)",
       "Open stub: Zs = -j Z0 / tan(beta l_s)",
+    ],
+    useCases: [
+      "Adding a shorted microstrip stub near an amplifier input to cancel its reactive part at the design frequency.",
+      "Placing a stub at the right distance from the load when a narrowband match is the goal in a transmitter output stage.",
+      "Tuning a fixed-frequency RF prototype with a stub when the final component values are not yet known.",
     ],
   },
   "7.18": {
@@ -1382,6 +1888,11 @@ const TOPIC_DETAILS = {
       "Quarter-wave resonance: f_n = (2n - 1) x c / (4 l sqrt(eps_eff)), n = 1, 2, 3",
     ],
     example: "A microstrip half-wave resonator with l = 30 mm and eps_eff = 4 resonates at f1 = 3e8 / (2 x 0.03 x 2) = 2.5 GHz.",
+    useCases: [
+      "Designing a half-wave microstrip resonator for a filter or oscillator at a chosen center frequency.",
+      "Estimating the resonant frequency of a printed line section in a planar filter before running a full simulation.",
+      "Choosing open-short quarter-wave resonators for a compact 2.4 GHz filter layout.",
+    ],
   },
   "8.1": {
     summary: "Coaxial line has a center conductor inside a dielectric and a cylindrical outer shield. The fields stay inside the cable, so it is shielded and usable from DC to tens of GHz.",
@@ -1394,6 +1905,11 @@ const TOPIC_DETAILS = {
       "Z0 = (60 / sqrt(eps_r)) x ln(D / d)",
     ],
     example: "An air-filled coax with D/d = 2.3 has Z0 = 60 x ln(2.3) = 60 x 0.833 = 50 ohms.",
+    useCases: [
+      "Choosing 50 ohm coax with SMA connectors for a bench cable between a signal generator and a device under test.",
+      "Selecting a coaxial cable for an outdoor antenna feed where shielding against interference is needed.",
+      "Using coax with N connectors for a high-power base station feed.",
+    ],
   },
   "8.2": {
     summary: "Microstrip is a conductor trace on top of a dielectric substrate, with a ground plane underneath. It is the most common planar RF transmission line.",
@@ -1407,6 +1923,11 @@ const TOPIC_DETAILS = {
       "Z0 = 120 pi / (sqrt(eps_eff) x (W/h + 1.393 + 0.667 x ln(W/h + 1.444))), for W/h >= 1",
     ],
     example: "For eps_r = 4.3, h = 1.6 mm, and W = 3 mm, eps_eff = 3.26 and Z0 = 51 ohms.",
+    useCases: [
+      "Laying out a 50 ohm microstrip feed from a PCB connector to an amplifier input.",
+      "Designing a microstrip filter or matching network on an FR-4 board.",
+      "Checking how closely spaced microstrip traces couple when routing a dual-band RF board.",
+    ],
   },
   "8.3": {
     summary: "Stripline is a conductor centered between two ground planes inside a dielectric. It is fully enclosed, so it radiates less and disperses less than microstrip.",
@@ -1416,6 +1937,11 @@ const TOPIC_DETAILS = {
       "The conductor is buried in the board, so probing and tuning after fabrication are harder.",
       "Ground-plane vias are used to stitch the planes together and suppress unwanted modes.",
     ],
+    useCases: [
+      "Routing a high-isolation RF trace on an inner layer of a multilayer board between two ground planes.",
+      "Choosing stripline for a sensitive receiver feed that must not radiate into adjacent circuits.",
+      "Planning ground-plane vias that stitch the reference planes of a stripline layer stack together.",
+    ],
   },
   "8.4": {
     summary: "Coplanar waveguide (CPW) is a center strip with ground conductors on both sides, all on the same surface of the substrate, separated by narrow gaps.",
@@ -1424,12 +1950,22 @@ const TOPIC_DETAILS = {
       "Shunt components can connect the strip to ground directly on the same layer.",
       "The slotline mode is an odd mode in which the two coplanar grounds sit at unequal potential. Air bridges or ground-to-ground connections suppress it. With a bottom ground plane, the parallel-plate mode can also occur, and vias from the coplanar grounds to that plane suppress it.",
     ],
+    useCases: [
+      "Designing a CPW feed for an on-wafer measurement that connects to a ground-signal-ground probe.",
+      "Routing a coplanar feed on a single-sided board where a bottom ground plane is not available.",
+      "Placing shunt components such as grounded stubs in a CPW circuit without using vias.",
+    ],
   },
   "8.5": {
     summary: "Grounded coplanar waveguide (GCPW) is a CPW with a ground plane added on the bottom of the substrate. The bottom plane gives more control over impedance and suppresses unwanted substrate modes.",
     points: [
       "The bottom plane adds a second return path, so the impedance depends on both the gap and the substrate height.",
       "Ground vias along the coplanar grounds keep both ground planes at the same potential.",
+    ],
+    useCases: [
+      "Using grounded CPW for a millimeter-wave feed on a thin substrate where the bottom ground adds impedance control.",
+      "Placing ground vias along a GCPW feed to keep both ground planes at the same potential in a high-frequency layout.",
+      "Choosing GCPW over microstrip for a PCB feed that must be shielded from nearby components.",
     ],
   },
   "8.6": {
@@ -1443,6 +1979,11 @@ const TOPIC_DETAILS = {
       "Z0 = (120 / sqrt(eps_r)) x arccosh(D / (2a))",
     ],
     example: "With D = 10 mm, a = 1 mm, and air dielectric, Z0 = 120 x arccosh(5) = 120 x 2.292 = 275 ohms.",
+    useCases: [
+      "Feeding a balanced dipole with ladder line to reduce radiation from the feed line.",
+      "Choosing twisted-pair or ladder line for a balanced antenna feed where low loss matters.",
+      "Using parallel-wire line between a transmitter and a balanced antenna tuner.",
+    ],
   },
   "8.7": {
     summary: "A slotline is a slot cut in the ground plane of a substrate. The two sides of the slot act as the conductors of a balanced line.",
@@ -1450,6 +1991,11 @@ const TOPIC_DETAILS = {
       "Slotline is a balanced line, so it suits balanced mixers, balanced amplifiers, and some antennas.",
       "Its fields lie mostly inside the slot, so the impedance is usually higher than microstrip of the same size.",
       "Slotline must be fed with a transition from microstrip or CPW, which adds a small discontinuity.",
+    ],
+    useCases: [
+      "Designing a slotline balanced mixer or balanced amplifier input on a ground-plane board.",
+      "Feeding a slot antenna through a transition from a microstrip line.",
+      "Choosing slotline when a balanced RF port is needed without adding a separate balun.",
     ],
   },
   "8.8": {
@@ -1464,6 +2010,11 @@ const TOPIC_DETAILS = {
       "c = 3 x 10^8 m/s",
     ],
     example: "For WR-90, fc = 3e8 / (2 x 0.02286) = 6.56 GHz, so the 8.2 to 12.4 GHz band is above cutoff.",
+    useCases: [
+      "Selecting WR-90 waveguide for an X-band radar front end that must handle high transmit power.",
+      "Checking the cutoff frequency of a rectangular waveguide before specifying it for a 10 GHz system.",
+      "Building a test waveguide section for microwave measurements of a high-power component.",
+    ],
   },
   "8.9": {
     summary: "A substrate integrated waveguide (SIW) is a waveguide built inside a dielectric board. Two rows of metal vias connect the top and bottom ground planes to form the side walls.",
@@ -1471,6 +2022,11 @@ const TOPIC_DETAILS = {
       "SIW has lower loss than microstrip and can be made with standard PCB processes.",
       "Its behavior is close to that of a rectangular waveguide, with a cutoff set by the spacing between the via rows.",
       "Via spacing and diameter must be small enough to prevent leakage between vias, which limits the design.",
+    ],
+    useCases: [
+      "Building a filter or antenna feed in a PCB with via walls instead of a machined waveguide.",
+      "Designing a low-cost millimeter-wave waveguide-like feed that fits a standard PCB process.",
+      "Checking via spacing in an SIW design to prevent leakage between the vias.",
     ],
   },
   "8.10": {
@@ -1485,6 +2041,11 @@ const TOPIC_DETAILS = {
       "Z_diff = 2 x Z_odd (approximate, loosely coupled pair)",
     ],
     example: "A pair with Z_odd = 50 ohms has Z_diff = 100 ohms, the differential impedance specified for Ethernet.",
+    useCases: [
+      "Routing a differential pair for a balanced RF input to reject common-mode noise on the board.",
+      "Matching the differential impedance of a high-speed pair to the value required by a transceiver interface.",
+      "Choosing coupled stripline or microstrip for a differential clock line on a mixed-signal RF board.",
+    ],
   },
   "8.11": {
     summary: "Flexible RF cables are coaxial cables with a flexible dielectric and a braided or foil shield. They connect instruments, antennas, and modules.",
@@ -1493,6 +2054,11 @@ const TOPIC_DETAILS = {
       "Bending changes the impedance and phase. Each cable has a minimum bend radius, which should not be exceeded.",
       "Semi-rigid cables have a solid outer conductor. They give more stable phase when flexed than flexible cables.",
       "Connectors are crimped or soldered to the cable.",
+    ],
+    useCases: [
+      "Choosing a flexible cable assembly to connect a moving antenna mast to a transceiver in a test rig.",
+      "Specifying a minimum bend radius for a cable routed inside an enclosure so its phase stays stable.",
+      "Selecting semi-rigid cable for a lab setup where a repeatable phase is needed after the cable is flexed.",
     ],
   },
   "8.12": {
@@ -1506,6 +2072,11 @@ const TOPIC_DETAILS = {
       "Gamma_step = (Z2 - Z1) / (Z2 + Z1)",
     ],
     example: "A step from 50 ohms to 25 ohms reflects Gamma = (25 - 50) / 75 = -1/3, or about 33 percent of the amplitude.",
+    useCases: [
+      "Finding the source of a reflection in a feed path by locating a via, connector, or width step.",
+      "Adding mitred bends or tapers to a PCB trace to reduce the reflection at a right-angle bend.",
+      "De-embedding the fixture discontinuities before measuring the S-parameters of a filter.",
+    ],
   },
   "9.1": {
     summary: "The Smith chart is a polar plot of the reflection coefficient. It maps the impedance plane so that impedance, reflection, and line transformations can be read directly on one chart.",
@@ -1520,6 +2091,10 @@ const TOPIC_DETAILS = {
       "Gamma = (z - 1) / (z + 1)",
       "z = (1 + Gamma) / (1 - Gamma)",
     ],
+    useCases: [
+      "Plotting a measured antenna impedance on a Smith chart to see how far it sits from the 50 ohm center.",
+      "Reading the rotation toward the generator on a chart when moving a reference plane along a feed line.",
+    ],
   },
   "9.2": {
     summary: "Normalized impedance z is the impedance divided by the reference impedance Z0. Normalizing lets one Smith chart serve any Z0.",
@@ -1533,6 +2108,10 @@ const TOPIC_DETAILS = {
       "y = 1 / z",
     ],
     example: "A load of 75 + j50 ohms on a 50 ohm line has z = 1.5 + j1.0.",
+    useCases: [
+      "Normalizing a measured load impedance to 50 ohms before plotting it on a Smith chart.",
+      "Comparing a 75 ohm cable system with a 50 ohm system by normalizing each to its own reference impedance.",
+    ],
   },
   "9.3": {
     summary: "Each normalized impedance maps to one point on the Smith chart, and each point corresponds to one complex reflection coefficient.",
@@ -1545,6 +2124,10 @@ const TOPIC_DETAILS = {
       "Gamma = (z - 1) / (z + 1)",
     ],
     example: "A real normalized impedance z = 0.5 gives Gamma = -0.5 / 1.5 = -1/3. The point sits on the real axis, one third of the way from the center to the left edge.",
+    useCases: [
+      "Reading the magnitude of a mismatch from the distance of a plotted point from the chart center.",
+      "Converting a point on a chart to its reflection coefficient when reporting a match in a test report.",
+    ],
   },
   "9.4": {
     summary: "A resistance circle is the set of points with one fixed normalized resistance r. On the Smith chart, each resistance circle is a circle with its center on the real axis.",
@@ -1557,6 +2140,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Center = r / (r + 1)",
       "Radius = 1 / (r + 1)",
+    ],
+    useCases: [
+      "Finding the circle of constant normalized resistance on which an amplifier input impedance falls.",
+      "Tracing how a load's resistance stays fixed when a series reactance is added during a matching design.",
     ],
   },
   "9.5": {
@@ -1571,6 +2158,10 @@ const TOPIC_DETAILS = {
       "Center = (1, 1/x)",
       "Radius = |1/x|",
     ],
+    useCases: [
+      "Identifying which reactance arc a series inductance moves a point along during an L-network design.",
+      "Reading the reactance of a load from the arc it lies on to estimate which element would cancel it.",
+    ],
   },
   "9.6": {
     summary: "Moving along a lossless line toward the generator rotates the impedance around the chart center. The rotation depends only on the electrical distance moved.",
@@ -1583,6 +2174,10 @@ const TOPIC_DETAILS = {
       "Rotation angle (degrees) = 720 x d / lambda, clockwise toward the generator",
     ],
     example: "A load with z = 0.5 has Gamma = -1/3. Moving lambda/8 toward the generator rotates Gamma by 90 degrees clockwise, to j/3, which corresponds to z = 0.8 + j0.6.",
+    useCases: [
+      "Moving a measured impedance toward the generator by a set line length to find the input impedance at a feed point.",
+      "Using the chart rotation to find the feed line length that brings an impedance onto the resistance circle needed for matching.",
+    ],
   },
   "9.7": {
     summary: "The admittance Smith chart is the impedance Smith chart rotated by 180 degrees. It lets you read normalized admittances directly.",
@@ -1596,6 +2191,10 @@ const TOPIC_DETAILS = {
       "Gamma_y = -Gamma_z",
     ],
     example: "The impedance z = 0.5 + j0.5 corresponds to y = 1 - j1.",
+    useCases: [
+      "Placing shunt capacitors or inductors on the admittance chart in a matching network design.",
+      "Reading the admittance of a parallel-connected load directly instead of converting impedance values by hand.",
+    ],
   },
   "9.8": {
     summary: "Smith chart moves represent impedance transformations. Each element or line section moves the impedance point along a predictable path on the chart.",
@@ -1605,6 +2204,10 @@ const TOPIC_DETAILS = {
       "A line section moves the point along a circle of constant |Gamma|, which is a clockwise rotation.",
     ],
     example: "The point z = 0.5 - j1.0 moves to z = 0.5 + j0 after a series reactance of +j1.0. The move follows the r = 0.5 resistance circle.",
+    useCases: [
+      "Planning the sequence of series and shunt elements that moves an amplifier input impedance to 50 ohms on the chart.",
+      "Checking a proposed matching network by tracing its steps on the chart and confirming the final point sits at the center.",
+    ],
   },
   "9.9": {
     summary: "A series element, an inductor or a capacitor, adds reactance to the load. On the Smith chart, its effect is a move along a constant-resistance circle.",
@@ -1618,6 +2221,10 @@ const TOPIC_DETAILS = {
       "Series capacitor: X = -1 / (omega C)",
     ],
     example: "At 1 GHz, a 3.18 nH inductor has X = 2 pi x 1e9 x 3.18e-9 = 20.0 ohms.",
+    useCases: [
+      "Sizing a series inductor in an L-network to cancel the capacitive reactance of a transistor input at the design frequency.",
+      "Selecting a series capacitor to remove the inductive reactance in a load's matching path.",
+    ],
   },
   "9.10": {
     summary: "A shunt element, placed across the line, adds susceptance. On the admittance Smith chart, its effect is a move along a constant-conductance circle.",
@@ -1631,6 +2238,10 @@ const TOPIC_DETAILS = {
       "Shunt inductor: B = -1 / (omega L)",
     ],
     example: "At 1 GHz, a 1.59 pF shunt capacitor adds B = 2 pi x 1e9 x 1.59e-12 = 0.010 siemens, or 100 ohms of reactance.",
+    useCases: [
+      "Adding a shunt capacitor to an L-network to move the admittance onto the conductance circle at the design frequency.",
+      "Placing a shunt inductor in a pi-network to set the shunt leg of a matching design.",
+    ],
   },
   "9.11": {
     summary: "A single-stub match adds one open or shorted line section at a fixed distance from the load. The stub cancels the leftover susceptance, so the line sees a match at one frequency.",
@@ -1638,6 +2249,10 @@ const TOPIC_DETAILS = {
       "The stub distance is set so the real part of the admittance equals the normalized conductance of 1.",
       "The stub length is set to cancel the remaining imaginary part of the admittance.",
       "A single stub gives a narrow match, because its distance and length are fixed at one frequency.",
+    ],
+    useCases: [
+      "Designing a single-stub match on a microstrip line for a fixed-frequency power amplifier output.",
+      "Choosing stub position and length for a lab prototype where a tunable match is not practical.",
     ],
   },
   "9.12": {
@@ -1647,6 +2262,10 @@ const TOPIC_DETAILS = {
       "Fixed spacing often uses lambda/8 or 3 lambda/8. The spacing limits which loads can be matched.",
       "Double-stub matching is narrowband, like a single stub.",
     ],
+    useCases: [
+      "Matching a load at a fixed frequency when the required stub position cannot be placed at a single point on the line.",
+      "Using two stubs with fixed spacing to match a load whose single-stub position is not physically available.",
+    ],
   },
   "9.13": {
     summary: "Broadband matching keeps the reflection low over a range of frequencies, not just one frequency. It uses multisection transformers, tapered lines, or resistive loading.",
@@ -1654,6 +2273,11 @@ const TOPIC_DETAILS = {
       "A single section matches well at only one frequency. Adding sections widens the match.",
       "The Smith chart shows a frequency sweep as a curve, and a good broadband match keeps the curve near the center.",
       "The bandwidth limit depends on the load's Q, which is set by its reactance and resistance.",
+    ],
+    useCases: [
+      "Designing a matching network for a wideband amplifier that must cover several bands with low reflection.",
+      "Choosing a multisection transformer for a broadband receiver front end where a single match is too narrow.",
+      "Using resistive loading to lower the Q of a load and widen the match in a broadband design.",
     ],
   },
   "9.14": {
@@ -1668,6 +2292,10 @@ const TOPIC_DETAILS = {
       "Bandwidth is roughly f0 / Q",
     ],
     example: "A match with Q = 10 at 1 GHz has a bandwidth of roughly 1 GHz / 10 = 100 MHz.",
+    useCases: [
+      "Estimating whether a candidate matching network is narrow enough to need tuning in production.",
+      "Comparing the bandwidth of two candidate matching topologies before choosing one for the layout.",
+    ],
   },
   "9.15": {
     summary: "Stability circles show which source or load reflection coefficients make a two-port network unstable, so it can oscillate. The circles come from the S-parameters.",
@@ -1681,6 +2309,11 @@ const TOPIC_DETAILS = {
       "K = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 |S12 x S21|)",
     ],
     example: "With S11 = 0.5, S22 = 0.6, S12 = 0.05, and S21 = 2, Delta = 0.2 and K = 2.15. Both tests pass, so the two-port is unconditionally stable.",
+    useCases: [
+      "Checking whether a transistor amplifier can oscillate with a poor load and planning its source and load terminations to avoid it.",
+      "Plotting stability circles to find which source impedances keep a low-noise amplifier stable.",
+      "Screening a new RF transistor with K and Delta before committing to a layout.",
+    ],
   },
   "10.1": {
     summary: "A two-port network has two pairs of terminals, an input port and an output port. Examples include amplifiers, filters, attenuators, and transmission lines.",
@@ -1688,6 +2321,10 @@ const TOPIC_DETAILS = {
       "Each port carries one signal in and one signal out.",
       "A two-port is fully described by a 2 x 2 matrix. Z, Y, ABCD, and S are the common forms.",
       "S-parameters are the usual form for RF work, because they use waves that can be measured directly.",
+    ],
+    useCases: [
+      "Modeling an RF filter or attenuator as a two-port when characterizing its insertion loss.",
+      "Describing an amplifier as a two-port with an input and an output when writing its test plan.",
     ],
   },
   "10.2": {
@@ -1702,6 +2339,10 @@ const TOPIC_DETAILS = {
       "b2 = S21 x a1 + S22 x a2",
     ],
     example: "With a1 = 1 and a2 = 0, if S21 = 0.5 then b2 = 0.5. The transmitted power is |S21|^2 = 25 percent of the incident power.",
+    useCases: [
+      "Characterizing a packaged amplifier on a vector network analyzer by measuring its scattering parameters.",
+      "Comparing a measured wave-based response with a simulated S-parameter model before release.",
+    ],
   },
   "10.3": {
     summary: "S11 is the reflection coefficient at port 1 when port 2 is terminated in the reference impedance.",
@@ -1714,6 +2355,10 @@ const TOPIC_DETAILS = {
       "S11 = b1 / a1, with a2 = 0",
     ],
     example: "S11 = 0.2 gives VSWR = 1.5, which matches the example in 7.12.",
+    useCases: [
+      "Checking the input match of an antenna feed or LNA input using S11 on a vector network analyzer.",
+      "Reading the input return loss of a filter from S11 in a test report.",
+    ],
   },
   "10.4": {
     summary: "S21 is the forward transmission coefficient from port 1 to port 2, measured with port 2 terminated in the reference impedance.",
@@ -1727,6 +2372,10 @@ const TOPIC_DETAILS = {
       "Gain (dB) = 20 x log10(|S21|)",
     ],
     example: "|S21| = 0.5 gives 20 x log10(0.5) = -6.0 dB, so 25 percent of the power is transmitted.",
+    useCases: [
+      "Reading the gain of an amplifier from S21 at its operating frequency.",
+      "Measuring the insertion loss of a filter from S21 to confirm its passband performance.",
+    ],
   },
   "10.5": {
     summary: "S12 is the reverse transmission coefficient from port 2 to port 1, measured with port 1 terminated in the reference impedance.",
@@ -1739,6 +2388,10 @@ const TOPIC_DETAILS = {
       "S12 = b1 / a2, with a1 = 0",
     ],
     example: "|S12| = 0.0316 gives an isolation of 30 dB.",
+    useCases: [
+      "Checking an amplifier's reverse isolation from S12 to confirm its output does not disturb its input.",
+      "Measuring the reverse isolation of a mixer or switch from S12 during acceptance testing.",
+    ],
   },
   "10.6": {
     summary: "S22 is the reflection coefficient at port 2 when port 1 is terminated in the reference impedance. It describes the output match.",
@@ -1750,6 +2403,10 @@ const TOPIC_DETAILS = {
       "S22 = b2 / a2, with a1 = 0",
     ],
     example: "|S22| = 0.1 gives VSWR = 1.1 / 0.9 = 1.22.",
+    useCases: [
+      "Checking the output match of a power amplifier from S22 before connecting it to the antenna.",
+      "Using S22 together with S11 in a stability check of a two-port amplifier design.",
+    ],
   },
   "10.7": {
     summary: "Reflection parameters are the diagonal S-parameters of a network. For a two-port, they are S11 and S22.",
@@ -1758,6 +2415,10 @@ const TOPIC_DETAILS = {
       "They describe the input and output matches separately.",
       "Reflection parameters depend on the test fixture, so calibration matters when measuring them.",
     ],
+    useCases: [
+      "Quoting input and output return loss in a datasheet from the diagonal S-parameters.",
+      "Calibrating a vector network analyzer before measuring the reflection parameters of a test fixture.",
+    ],
   },
   "10.8": {
     summary: "Transmission parameters are the off-diagonal S-parameters of a network. For a two-port, they are S21 and S12, which describe the wave transfer in each direction.",
@@ -1765,6 +2426,10 @@ const TOPIC_DETAILS = {
       "S21 gives forward gain or loss.",
       "S12 gives reverse transfer. For a reciprocal network, S12 equals S21.",
       "Insertion loss and isolation are usually quoted in dB.",
+    ],
+    useCases: [
+      "Comparing the forward gain and reverse transfer of a bidirectional RF switch in a design review.",
+      "Checking the insertion loss of a cable assembly from its transmission parameters.",
     ],
   },
   "10.9": {
@@ -1776,6 +2441,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "S_ij = b_i / a_j, with a_k = 0 for all k not equal to j",
+    ],
+    useCases: [
+      "Characterizing a three-port circulator or a four-port directional coupler with an N-port S-matrix.",
+      "Measuring all S-parameters of a four-port balanced amplifier on a multiport analyzer.",
     ],
   },
   "10.10": {
@@ -1789,6 +2458,10 @@ const TOPIC_DETAILS = {
       "[b] = [S] x [a]",
       "Lossless: S^H x S = I",
     ],
+    useCases: [
+      "Using the S-matrix to predict output waves from a measured set of input waves in a system simulation.",
+      "Checking that the S-matrix of a measured lossless network satisfies the lossless condition.",
+    ],
   },
   "10.11": {
     summary: "A reciprocal network has the same transfer in both directions, so S_ij equals S_ji. Passive networks without magnetized materials are reciprocal.",
@@ -1798,6 +2471,10 @@ const TOPIC_DETAILS = {
       "Reciprocity lets a measurement fix two S-parameters with one test.",
     ],
     example: "A passive attenuator with S21 = 0.5 also has S12 = 0.5.",
+    useCases: [
+      "Deciding whether a measurement in one transmission direction is enough to describe a passive filter.",
+      "Recognizing that a ferrite isolator is nonreciprocal, so its S12 and S21 must be measured separately.",
+    ],
   },
   "10.12": {
     summary: "A passive network cannot deliver more power than it receives. Its S-parameters therefore satisfy magnitude limits.",
@@ -1810,6 +2487,10 @@ const TOPIC_DETAILS = {
       "Lossless two-port: |S11|^2 + |S21|^2 = 1",
     ],
     example: "With |S11| = 0.6 on a lossless two-port, |S21| = sqrt(1 - 0.36) = 0.8.",
+    useCases: [
+      "Checking a measured filter's data for physically impossible gain that points to a calibration error.",
+      "Validating a filter model's S-parameters against the passivity limits before using the model in a circuit simulation.",
+    ],
   },
   "10.13": {
     summary: "A network is stable if it does not oscillate with any passive source or load. Stability is checked with the K factor and Delta from the S-parameters.",
@@ -1823,6 +2504,10 @@ const TOPIC_DETAILS = {
       "K = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 |S12 x S21|)",
     ],
     example: "With S11 = 0.8, S22 = 0.9, S12 = 0.1, and S21 = 3, Delta = 0.42 and K = -0.456. K is below 1, so the device is not unconditionally stable.",
+    useCases: [
+      "Testing whether a transistor two-port is unconditionally stable before adding feedback or a matching network.",
+      "Screening a new amplifier design for oscillation risk using K and Delta from its measured S-parameters.",
+    ],
   },
   "10.14": {
     summary: "Cascading two-ports means connecting one network's output to the next network's input. S-parameters do not multiply directly for this, so designers convert to a form that does, such as ABCD parameters.",
@@ -1833,6 +2518,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "[ABCD]total = [ABCD]1 x [ABCD]2",
+    ],
+    useCases: [
+      "Predicting the overall response of a chain of amplifier, filter, and attenuator blocks in a receiver lineup.",
+      "Combining separately measured two-port blocks in a system simulation without re-measuring the full chain.",
     ],
   },
   "10.15": {
@@ -1846,6 +2535,10 @@ const TOPIC_DETAILS = {
       "V1 = A x V2 + B x I2",
       "I1 = C x V2 + D x I2",
     ],
+    useCases: [
+      "Cascading transmission line sections and lumped elements in a filter design using ABCD matrix multiplication.",
+      "Modeling a series impedance and a shunt element in a ladder network with their ABCD matrices.",
+    ],
   },
   "10.16": {
     summary: "Z parameters, the open-circuit impedance parameters, relate port voltages to port currents. They are defined with the other port left open.",
@@ -1857,6 +2550,10 @@ const TOPIC_DETAILS = {
     formula: [
       "V1 = Z11 x I1 + Z12 x I2",
       "V2 = Z21 x I1 + Z22 x I2",
+    ],
+    useCases: [
+      "Modeling a series-connected network, such as a series element between two stages, with its Z parameters.",
+      "Converting a transistor's open-circuit impedance data to S-parameters for a design check.",
     ],
   },
   "10.17": {
@@ -1870,6 +2567,10 @@ const TOPIC_DETAILS = {
       "I1 = Y11 x V1 + Y12 x V2",
       "I2 = Y21 x V1 + Y22 x V2",
     ],
+    useCases: [
+      "Using Y parameters to model a shunt-connected device in a low-frequency transistor bias analysis.",
+      "Converting a device's Y parameters to S-parameters when its model is supplied in admittance form.",
+    ],
   },
   "10.18": {
     summary: "A Touchstone file is a text file that stores S-parameters versus frequency for an N-port device. Its extension is .sNp, for example .s2p for a two-port.",
@@ -1879,6 +2580,10 @@ const TOPIC_DETAILS = {
       "Each row starts with a frequency value followed by the S-parameter values.",
     ],
     example: "The option line '# GHz S MA R 50' means frequency in GHz, magnitude and angle data, and a 50 ohm reference.",
+    useCases: [
+      "Exchanging a measured filter's S-parameters with a colleague as a .s2p file for use in a simulator.",
+      "Importing a vendor's amplifier S-parameter file into a circuit simulator for a linear analysis.",
+    ],
   },
   "10.19": {
     summary: "Mixed-mode S-parameters describe the differential and common-mode behavior of a balanced four-port network. They are derived from the single-ended four-port S-matrix.",
@@ -1886,6 +2591,10 @@ const TOPIC_DETAILS = {
       "The modes are differential (d) and common (c). Sdd21 is the differential transmission, and Scc21 is the common-mode transmission.",
       "Common-mode rejection is the differential-mode gain relative to the common-mode gain, CMRR = |Sdd21 / Scc21|. Sdc21 is common-to-differential conversion, a separate term that does not give the CMRR. Scd21 is differential-to-common conversion, which relates to emissions.",
       "Unverified: the exact transformation matrix and port ordering vary between tools. Confirm the convention in the tool's documentation before comparing results.",
+    ],
+    useCases: [
+      "Checking the common-mode rejection of a differential amplifier or balun using mixed-mode S-parameters.",
+      "Evaluating how much a differential high-speed link converts differential signals to common mode for an EMI review.",
     ],
   },
   "10.20": {
@@ -1900,6 +2609,10 @@ const TOPIC_DETAILS = {
       "Gamma_new = (Gamma_old - r) / (1 - r x Gamma_old)",
     ],
     example: "A device that is perfectly matched to 50 ohms (Gamma_old = 0) has Gamma_new = -0.2 when referred to 75 ohms, since r = 25 / 125 = 0.2.",
+    useCases: [
+      "Converting S-parameters measured in a 50 ohm system to a 75 ohm system reference before integrating the device into a cable TV design.",
+      "Renormalizing a vendor's S-parameter file to the reference impedance used in a simulation.",
+    ],
   },
   "11.1": {
     summary: "A source delivers maximum power to a load when the load resistance equals the source resistance, with the reactances cancelled. This is the maximum power transfer condition.",
@@ -1912,6 +2625,11 @@ const TOPIC_DETAILS = {
       "P_max = Vs^2 / (8 Rs), with Vs the peak open-circuit source voltage and RL = Rs",
     ],
     example: "A source with Vs = 1 V peak and Rs = 50 ohms delivers 1 / (8 x 50) = 2.5 mW, which is 4.0 dBm.",
+    useCases: [
+      "Estimating how much power a 50 ohm transmitter can deliver into a mismatched antenna feed.",
+      "Checking whether a source and load impedance pair gives maximum power transfer at the design frequency before adding a matching network.",
+      "Explaining to a test engineer why a 50 ohm source and load give the best power delivery at a single frequency.",
+    ],
   },
   "11.2": {
     summary: "Conjugate matching sets the load impedance equal to the complex conjugate of the source impedance. This gives maximum power transfer for any source impedance, real or complex.",
@@ -1924,6 +2642,11 @@ const TOPIC_DETAILS = {
       "ZL = Zs*, where Zs = Rs + j Xs and ZL = Rs - j Xs",
     ],
     example: "A source of 50 + j20 ohms needs a load of 50 - j20 ohms for conjugate matching.",
+    useCases: [
+      "Matching a transistor's complex input impedance to a 50 ohm source for maximum gain in a narrowband LNA stage.",
+      "Designing the output network of a small-signal amplifier so the device sees the conjugate of its own output impedance.",
+      "Setting the source and load impedances of a narrowband oscillator output stage for maximum delivered power.",
+    ],
   },
   "11.3": {
     summary: "An L-network uses one series element and one shunt element to match a higher resistance to a lower resistance.",
@@ -1938,6 +2661,11 @@ const TOPIC_DETAILS = {
       "Shunt reactance = Rhigh / Q",
     ],
     example: "To match 100 ohms to 50 ohms, Q = 1. A shunt inductor with reactance +j100 across the 100 ohm side gives 50 + j50. A series capacitor with reactance -j50 cancels the imaginary part and leaves 50 ohms.",
+    useCases: [
+      "Matching a low-impedance PA output up to a 50 ohm antenna port with two reactive elements.",
+      "Building a quick narrowband match for a 2.4 GHz chip antenna feed using one series and one shunt element.",
+      "Choosing the L-network orientation that steps impedance up or down in the correct direction for a given load.",
+    ],
   },
   "11.4": {
     summary: "A pi-network has a shunt element at each end and a series element between them. Its intermediate resistance sets the network's Q independently of the resistance ratio, which an L-network cannot do.",
@@ -1946,6 +2674,11 @@ const TOPIC_DETAILS = {
       "The intermediate resistance is lower than both end resistances. That sets the network's Q.",
       "Pi-networks are common in power amplifier output matching and in antenna tuners.",
     ],
+    useCases: [
+      "Designing a high-Q output filter for a transmitter that also transforms a PA's low load resistance to 50 ohms.",
+      "Suppressing harmonics from a class-C power stage with a pi-network output section.",
+      "Choosing a pi-network when the matching network must set the loaded Q of a narrowband HF transmitter.",
+    ],
   },
   "11.5": {
     summary: "A T-network has two series elements and one shunt element. It is the dual of the pi-network and matches resistances in the opposite direction.",
@@ -1953,6 +2686,11 @@ const TOPIC_DETAILS = {
       "The T-network is two L-networks joined at an intermediate resistance.",
       "The intermediate resistance is higher than both end resistances.",
       "T-networks are common in filter and tuning designs.",
+    ],
+    useCases: [
+      "Matching a high-impedance node to 50 ohms in a design where the two series elements must stay small.",
+      "Building a matching section for a transmitter whose tuning must be adjusted with two series components.",
+      "Selecting a T-network for a high-impedance-to-50-ohm transform in an antenna coupler or tuner.",
     ],
   },
   "11.6": {
@@ -1967,6 +2705,11 @@ const TOPIC_DETAILS = {
       "n = N1 / N2",
     ],
     example: "A 2:1 turns ratio transforms a 50 ohm load to 4 x 50 = 200 ohms at the primary.",
+    useCases: [
+      "Stepping a 50 ohm line down to a lower device input impedance with an RF transformer.",
+      "Matching an antenna to a 50 ohm coax feed with a broadband transformer on an HF receiver front end.",
+      "Coupling a single-ended source into a balanced amplifier input through a transformer-based match.",
+    ],
   },
   "11.7": {
     summary: "Transmission-line matching uses a line section, usually a quarter wave, to transform impedance without lumped components.",
@@ -1974,6 +2717,11 @@ const TOPIC_DETAILS = {
       "The quarter-wave transformer in 7.15 is the simplest form, with Z1 = sqrt(Z0 x ZL).",
       "Stubs in 9.11 are a second form of transmission-line matching.",
       "A single line section, such as one quarter-wave or stub match, is narrowband, because it is a fixed electrical length at one frequency. Multisection line transformers in 11.11 widen the band.",
+    ],
+    useCases: [
+      "Transforming a load impedance at 2 GHz to 50 ohms with a quarter-wave line section on a PCB.",
+      "Using a length of microstrip as the impedance transformer between a PA output and a filter input.",
+      "Choosing the line length and impedance for a distributed match on a 5 GHz radio board.",
     ],
   },
   "11.8": {
@@ -1983,6 +2731,11 @@ const TOPIC_DETAILS = {
       "The stub is placed where the admittance real part equals the reference conductance.",
       "A single stub gives a narrowband match.",
     ],
+    useCases: [
+      "Tuning a fixed-length open or shorted stub on a microstrip feed to cancel the reactance at a 10 GHz radar input.",
+      "Adjusting stub position and length to match a VHF antenna whose impedance was measured on a VNA.",
+      "Building an adjustable match for a transmission-line test fixture where one tuning element is enough.",
+    ],
   },
   "11.9": {
     summary: "A double-stub match uses two stubs at a fixed spacing, which lets two stub lengths match the load.",
@@ -1990,6 +2743,11 @@ const TOPIC_DETAILS = {
       "The first stub is placed at a fixed distance from the load, and the second stub is placed at the fixed spacing.",
       "The two stub lengths are chosen to cancel the susceptance that remains.",
       "The spacing limits which loads can be matched. Check the Smith chart for each design.",
+    ],
+    useCases: [
+      "Matching a waveguide or coax test setup where the stub spacing is fixed and two stubs give full tuning.",
+      "Designing a tuner for a fixed-frequency microwave load where two tuning stubs can reach any impedance.",
+      "Replacing a single stub when the load reactance varies and the match needs two independent adjustments.",
     ],
   },
   "11.10": {
@@ -1999,6 +2757,11 @@ const TOPIC_DETAILS = {
       "The Bode-Fano theory sets the best achievable match for a load with a given Q.",
       "Wider bandwidth costs more length, more components, or more loss.",
     ],
+    useCases: [
+      "Covering a wide receiver band with one input match instead of switching matching networks per channel.",
+      "Designing the match for a wideband power amplifier that must meet its VSWR limit across the full operating band.",
+      "Choosing between a resistive loading network and a tapered line for a band-spanning antenna feed.",
+    ],
   },
   "11.11": {
     summary: "A multisection transformer is a cascade of quarter-wave sections with stepped impedances. Its design gives a flat response over a wider band than a single section.",
@@ -2006,6 +2769,11 @@ const TOPIC_DETAILS = {
       "Binomial designs give a maximally flat response. Chebyshev designs give equal ripple across the band.",
       "More sections give a wider band or a lower ripple, but the total length grows with the number of sections.",
       "Each section is a quarter wave at the center frequency.",
+    ],
+    useCases: [
+      "Matching a 50 ohm line to a low-impedance device across an octave with a stepped quarter-wave cascade.",
+      "Designing a wideband transition between two line impedances on a filter or balun board.",
+      "Trading section count against passband ripple when a match must stay flat across an instrument's band.",
     ],
   },
   "11.12": {
@@ -2019,6 +2787,11 @@ const TOPIC_DETAILS = {
       "Series resistance = X / Q_component",
     ],
     example: "A 10 nH inductor at 1 GHz has X = 2 pi x 1e9 x 10e-9 = 62.8 ohms. With Q = 30, its series resistance is 62.8 / 30 = 2.1 ohms.",
+    useCases: [
+      "Budgeting how much of a PA's output power is lost in the matching network before it reaches the antenna.",
+      "Comparing inductor and capacitor choices in an LNA input match, where matching-network loss adds to the noise figure.",
+      "Deciding whether a lossy ferrite or a high-Q chip inductor is acceptable in a transmitter output match.",
+    ],
   },
   "11.13": {
     summary: "Matching bandwidth is the frequency range over which the reflection stays below a set limit, such as a VSWR of 2:1.",
@@ -2031,6 +2804,11 @@ const TOPIC_DETAILS = {
       "Bandwidth is roughly f0 / Q",
     ],
     example: "A match with Q = 5 at 2 GHz has a bandwidth of roughly 2 GHz / 5 = 400 MHz.",
+    useCases: [
+      "Checking that a VSWR of 2:1 holds across the full channel of a cellular or Wi-Fi front end.",
+      "Deciding whether a narrowband match is enough for a fixed-frequency telemetry link.",
+      "Specifying the reflection limit and frequency range a customer needs from an antenna tuner.",
+    ],
   },
   "11.14": {
     summary: "Noise matching chooses the source impedance that gives the lowest noise figure. That impedance is usually not the same as the impedance for maximum power transfer.",
@@ -2042,6 +2820,11 @@ const TOPIC_DETAILS = {
     formula: [
       "F = Fmin + (Rn / Gs) x |Ys - Yopt|^2, where Gs = Re(Ys)",
     ],
+    useCases: [
+      "Choosing the source impedance an LNA input should see for the lowest noise figure, which may differ from the 50 ohm port match.",
+      "Designing a receiver front end where the noise-optimum source impedance is set by a tuner or input network.",
+      "Trading a small gain loss for a better noise figure when matching an LNA to its optimum source impedance.",
+    ],
   },
   "11.15": {
     summary: "Load matching makes a source, such as a power amplifier, see the load impedance it needs for its best power, efficiency, or linearity. A matching network between the amplifier and the antenna sets this impedance.",
@@ -2049,6 +2832,11 @@ const TOPIC_DETAILS = {
       "The required load impedance is set by the device, not by the reference impedance alone.",
       "Load-pull measurements find the best load for power, efficiency, or linearity.",
       "A load that is off target reduces output power and can change linearity.",
+    ],
+    useCases: [
+      "Matching a power amplifier's load so it sees the optimum impedance for efficiency and output power.",
+      "Setting the load line for a class-AB PA driving a 50 ohm antenna through an output network.",
+      "Adjusting a load-pull tuner to find the load impedance that maximizes linearity for a transmitter.",
     ],
   },
   "12.1": {
@@ -2062,6 +2850,11 @@ const TOPIC_DETAILS = {
       "|Z| approx. sqrt(R^2 + (2 pi f L)^2), for a resistor R with series inductance L",
     ],
     example: "A 50 ohm resistor with 1 nH of series inductance at 1 GHz: 2 pi x 1e9 x 1e-9 = 6.28 ohm, so |Z| = sqrt(50^2 + 6.28^2) = 50.39 ohm.",
+    useCases: [
+      "Choosing thin-film chip resistors for a 50 ohm termination on a 5 GHz transmitter board.",
+      "Selecting a resistor for an attenuator pad or a feedback network at microwave frequencies.",
+      "Replacing wirewound resistors with chip resistors where lead inductance would distort the impedance of an RF circuit.",
+    ],
   },
   "12.2": {
     summary: "High-frequency capacitors are usually multilayer ceramic (MLCC) chips used to block DC or bypass RF to ground. Their useful range ends at the self-resonant frequency, where lead and electrode inductance take over.",
@@ -2074,6 +2867,11 @@ const TOPIC_DETAILS = {
       "X_C = 1 / (2 pi f C)",
     ],
     example: "100 pF at 1 GHz: X_C = 1 / (2 pi x 1e9 x 100e-12) = 1.59 ohm.",
+    useCases: [
+      "Picking MLCC bypass capacitors for the supply pins of a PA so RF is shunted to ground.",
+      "Choosing a DC-blocking capacitor for an RF signal path, checking that its self-resonant frequency is above the band.",
+      "Selecting a coupling capacitor for a 900 MHz matching network with low equivalent series resistance.",
+    ],
   },
   "12.3": {
     summary: "RF inductors are air-core, wirewound, multilayer chip, or on-chip spiral parts. They store energy in a magnetic field, and their quality factor and self-resonant frequency limit their RF performance.",
@@ -2086,6 +2884,11 @@ const TOPIC_DETAILS = {
       "X_L = 2 pi f L",
     ],
     example: "10 nH at 2.4 GHz: X_L = 2 pi x 2.4e9 x 10e-9 = 150.8 ohm.",
+    useCases: [
+      "Choosing a chip or air-core inductor for the series element of a 2.4 GHz input match.",
+      "Selecting an on-chip spiral inductor for a monolithic VCO tank circuit.",
+      "Using a high-Q air-core inductor in a narrowband filter where insertion loss matters.",
+    ],
   },
   "12.4": {
     summary: "Parasitic resistance is unwanted series resistance in conductors, leads, and component bodies. At RF it adds loss and thermal noise, and it lowers the Q of reactive parts.",
@@ -2099,6 +2902,11 @@ const TOPIC_DETAILS = {
       "mu0 = 4 pi x 1e-7 H/m",
     ],
     example: "Copper (sigma = 5.8e7 S/m) at 1 GHz: delta = 1 / sqrt(pi x 1e9 x 4 pi x 1e-7 x 5.8e7) = 2.1 micrometers.",
+    useCases: [
+      "Estimating how much series loss a thin trace and a component lead add to an LNA input network.",
+      "Explaining why a measured resonator has lower Q than its datasheet value because of lead resistance.",
+      "Deciding to use a wider trace or a shorter lead to reduce loss in a power path.",
+    ],
   },
   "12.5": {
     summary: "Parasitic inductance is unwanted series inductance from leads, pads, vias, and bond wires. At RF, these short paths add enough reactance to change circuit behavior.",
@@ -2111,6 +2919,11 @@ const TOPIC_DETAILS = {
       "X_Lpar = 2 pi f L_par",
     ],
     example: "A 1 nH lead at 2 GHz: X = 2 pi x 2e9 x 1e-9 = 12.57 ohm, which is large compared with a 50 ohm system.",
+    useCases: [
+      "Accounting for via and pad inductance when a bypass capacitor fails to short RF at a PA supply pin.",
+      "Shortening ground return paths on a 5 GHz board to reduce unwanted inductance in a matching network.",
+      "Modeling bond-wire inductance when simulating a packaged RF transistor.",
+    ],
   },
   "12.6": {
     summary: "Parasitic capacitance is unwanted capacitance between conductors, between leads, or across a device body. It loads RF nodes and combines with inductance to set resonances.",
@@ -2123,6 +2936,11 @@ const TOPIC_DETAILS = {
       "f = 1 / (2 pi sqrt(L C))",
     ],
     example: "A 5 pF stray capacitance across a 10 nH inductor: f = 1 / (2 pi sqrt(10e-9 x 5e-12)) = 712 MHz.",
+    useCases: [
+      "Correcting a filter's cutoff frequency after a layout change adds capacitance from nearby pads.",
+      "Modeling pad-to-ground capacitance when designing a matching network on a 2.4 GHz board.",
+      "Explaining why a component on a breadboard shifts its resonance compared with the simulated value.",
+    ],
   },
   "12.7": {
     summary: "Self-resonant frequency (SRF) is the frequency where a component's reactance is zero and it behaves as a pure resistance. Above SRF, an inductor acts as a capacitor and a capacitor acts as an inductor.",
@@ -2135,6 +2953,11 @@ const TOPIC_DETAILS = {
       "f_SRF = 1 / (2 pi sqrt(L C_par))",
     ],
     example: "A 10 nH inductor with 0.1 pF of parasitic capacitance: f_SRF = 1 / (2 pi sqrt(10e-9 x 0.1e-12)) = 5.03 GHz.",
+    useCases: [
+      "Confirming that a chosen inductor's self-resonant frequency is well above the operating band before using it in a match.",
+      "Checking that a bypass capacitor's self-resonant frequency is near the frequency of the noise it must suppress.",
+      "Selecting a replacement part with a higher self-resonant frequency after a filter fails at the upper end of its band.",
+    ],
   },
   "12.8": {
     summary: "Component quality factor (Q) is the ratio of reactance to series resistance for an inductor or capacitor. Higher Q means lower loss and sharper resonance.",
@@ -2147,6 +2970,11 @@ const TOPIC_DETAILS = {
       "Q = X / R = 2 pi f L / R (inductor, series loss R)",
     ],
     example: "A 10 nH inductor at 2.4 GHz with 2.5 ohm of series resistance: Q = 150.8 / 2.5 = 60.3.",
+    useCases: [
+      "Comparing inductor Q values when choosing parts for a low-loss narrowband filter.",
+      "Estimating the insertion loss of a resonant circuit from the Q of its inductor and capacitor.",
+      "Selecting a high-Q capacitor for an oscillator tank to reduce phase noise.",
+    ],
   },
   "12.9": {
     summary: "An RF transformer couples energy between windings or lines to change impedance, provide isolation, or convert between balanced and unbalanced signals. Its bandwidth is limited by magnetizing inductance at low frequency and by leakage and winding capacitance at high frequency.",
@@ -2159,6 +2987,11 @@ const TOPIC_DETAILS = {
       "Z_in = n^2 x Z_load, where n = N1 / N2 (turns ratio)",
     ],
     example: "A 4:1 impedance transformer (n = 2) loaded with 50 ohm presents Z_in = 4 x 50 = 200 ohm to its primary.",
+    useCases: [
+      "Using a transformer to convert a 50 ohm single-ended output to a balanced input on a differential receiver.",
+      "Coupling a DC-isolated signal between two RF stages on a board with separate ground domains.",
+      "Selecting an RF transformer whose bandwidth covers the channel range of a cellular radio.",
+    ],
   },
   "12.10": {
     summary: "A balun converts between a single-ended (unbalanced) line, such as coaxial cable, and a balanced line, such as a two-wire feed. The name comes from balanced-unbalanced.",
@@ -2166,6 +2999,11 @@ const TOPIC_DETAILS = {
       "Used to feed balanced antennas such as dipoles and to drive push-pull amplifiers.",
       "Common types are transformer baluns, coaxial choke baluns, and lumped-element or Marchand baluns.",
       "A coaxial choke balun also suppresses common-mode current on the cable shield.",
+    ],
+    useCases: [
+      "Connecting a coaxial feed to a dipole or other balanced antenna through a balun.",
+      "Converting a single-ended LNA output into a differential input for a mixer or ADC driver.",
+      "Choosing a balun for a push-pull power amplifier where phase balance limits even-order distortion.",
     ],
   },
   "12.11": {
@@ -2179,6 +3017,11 @@ const TOPIC_DETAILS = {
       "X_L = 2 pi f L",
     ],
     example: "A 1 uH choke at 100 MHz: X_L = 2 pi x 1e8 x 1e-6 = 628 ohm.",
+    useCases: [
+      "Feeding DC bias to a PA collector through an RF choke so the RF current stays out of the supply.",
+      "Placing a choke on a bias line to stop LO leakage from reaching a DC power rail.",
+      "Selecting a choke with high impedance across the operating band for a bias network.",
+    ],
   },
   "12.12": {
     summary: "Ferrite components are beads, cores, and sleeves made of magnetic ferrite material. They add lossy impedance over a set frequency range, which suppresses EMI and common-mode noise.",
@@ -2186,6 +3029,11 @@ const TOPIC_DETAILS = {
       "A ferrite bead acts as a resistive loss at high frequency, which damps resonances and attenuates noise.",
       "Impedance depends on material and geometry, and it peaks over a band rather than staying constant.",
       "Ferrite cores are used in transformers, baluns, and cable chokes on power and signal lines.",
+    ],
+    useCases: [
+      "Placing a ferrite bead on a supply line to suppress RF noise from a switching regulator near a radio.",
+      "Adding a ferrite sleeve on a coaxial cable to reduce common-mode current from an antenna feed.",
+      "Suppressing EMI from a digital clock line that couples into an RF receiver.",
     ],
   },
   "12.13": {
@@ -2199,6 +3047,11 @@ const TOPIC_DETAILS = {
       "A_dB = 10 log10(P_in / P_out)",
     ],
     example: "A 20 dB attenuator with 1 W input delivers 10 mW: 10 log10(1 / 0.01) = 20 dB.",
+    useCases: [
+      "Padding down the output of a signal generator so a receiver input is not overdriven during a test.",
+      "Setting the level of a test signal with a fixed attenuator in a bench setup.",
+      "Adding a fixed pad between amplifier stages to improve the match and reduce reflection to the next stage.",
+    ],
   },
   "12.14": {
     summary: "A directional coupler is a four-port device that samples a known fraction of the power traveling in one direction. It lets an instrument read forward power without interrupting the main line.",
@@ -2212,6 +3065,11 @@ const TOPIC_DETAILS = {
       "Directivity (dB) = 10 log10(P_coupled / P_isolated)",
     ],
     example: "A 20 dB coupler with 1 W input gives 10 mW at the coupled port: 10 log10(1 / 0.01) = 20 dB.",
+    useCases: [
+      "Sampling forward power in a transmitter output with a coupler to monitor the output level during operation.",
+      "Building a reflectometer that measures return loss from the forward and reflected coupled ports.",
+      "Feeding a power detector from a coupled port for automatic level control of a PA.",
+    ],
   },
   "12.15": {
     summary: "A power splitter divides one input into two or more outputs. An ideal N-way split gives each output 1/N of the input power.",
@@ -2225,6 +3083,11 @@ const TOPIC_DETAILS = {
       "Ideal split loss (dB) = 10 log10(N)",
     ],
     example: "A 4-way ideal split of 1 W gives 0.25 W per port, a loss of 10 log10(4) = 6.02 dB.",
+    useCases: [
+      "Driving two antenna elements in a phased array from one transmitter output with a power splitter.",
+      "Splitting a local oscillator signal to feed two mixers in a receiver.",
+      "Distributing a reference signal to several receiver channels in a multichannel system.",
+    ],
   },
   "12.16": {
     summary: "A power combiner merges several input signals into one output. For in-phase inputs of unequal power, the output is set by the voltage sum, not the power sum.",
@@ -2238,6 +3101,11 @@ const TOPIC_DETAILS = {
       "Equal inputs (P1 = P2 = P): P_out = 2P",
     ],
     example: "Two 10 W amplifiers feeding an ideal lossless Wilkinson combiner in phase give (sqrt(10) + sqrt(10))^2 / 2 = 20 W at the output. With 10 W and 2.5 W in phase, the output is (3.162 + 1.581)^2 / 2 = 11.25 W.",
+    useCases: [
+      "Summing the outputs of two or more PAs into one antenna feed in a high-power transmitter.",
+      "Combining signals from multiple antenna elements into a single receiver input.",
+      "Checking that a combiner's output level matches the voltage sum of in-phase inputs of different levels.",
+    ],
   },
   "13.1": {
     summary: "A spectrum analyzer displays signal amplitude against frequency. It is the main tool for checking spectral purity, harmonics, spurs, and occupied bandwidth.",
@@ -2250,6 +3118,11 @@ const TOPIC_DETAILS = {
       "Change in displayed noise (dB) = 10 log10(RBW_new / RBW_old)",
     ],
     example: "Reducing RBW from 1 MHz to 10 kHz (a factor of 100) lowers the displayed noise by 10 log10(100) = 20 dB.",
+    useCases: [
+      "Checking a transmitter's harmonic and spurious emissions against a regulatory limit.",
+      "Measuring occupied bandwidth and adjacent channel power of a modulated signal on a test bench.",
+      "Finding an interference source in a receiver band by viewing the spectrum near the channel.",
+    ],
   },
   "13.2": {
     summary: "A vector network analyzer (VNA) measures the complex S-parameters of a device, giving magnitude and phase across frequency. It is the standard instrument for characterizing RF components and amplifiers.",
@@ -2262,6 +3135,11 @@ const TOPIC_DETAILS = {
       "S21 = b2 / a1 (with port 2 terminated in a matched load)",
     ],
     example: "If a1 = 1 and b2 = 0.5, then S21 = 0.5, which is 20 log10(0.5) = -6.02 dB.",
+    useCases: [
+      "Measuring S-parameters of a filter or amplifier across its band to verify the design before production.",
+      "Characterizing an antenna's input impedance and return loss for a matching network design.",
+      "Extracting a device model from S-parameter measurements for circuit simulation.",
+    ],
   },
   "13.3": {
     summary: "A scalar network analyzer measures only the magnitude of transmission or reflection, without phase. It is simpler and cheaper than a VNA, and it suits gain and return-loss sweeps.",
@@ -2269,6 +3147,11 @@ const TOPIC_DETAILS = {
       "It uses a detector and a directional coupler at each port.",
       "Without phase, it cannot give complex impedance or group delay.",
       "It is enough for many production tests where only magnitude limits apply.",
+    ],
+    useCases: [
+      "Measuring insertion loss of a cable assembly on a production line where phase is not needed.",
+      "Checking the gain flatness of a filter or amplifier with a low-cost sweep instrument.",
+      "Sweeping the return loss of an antenna when the phase response is not needed.",
     ],
   },
   "13.4": {
@@ -2282,6 +3165,11 @@ const TOPIC_DETAILS = {
       "P_dBm = 10 log10(P_mW)",
     ],
     example: "0 dBm = 1 mW, and +10 dBm = 10 mW.",
+    useCases: [
+      "Providing a controlled stimulus at the receiver's channel frequency to measure sensitivity.",
+      "Driving a power amplifier under test with a modulated carrier during linearity measurements.",
+      "Supplying a clean LO reference for a mixer characterization setup.",
+    ],
   },
   "13.5": {
     summary: "An RF power meter measures average RF power using a thermal or diode sensor. It is the reference instrument for absolute power calibration.",
@@ -2294,6 +3182,11 @@ const TOPIC_DETAILS = {
       "P_dBm = 10 log10(P_mW)",
     ],
     example: "0.25 W = 250 mW, which is 10 log10(250) = 23.98 dBm.",
+    useCases: [
+      "Calibrating the output level of a transmitter against a reference power sensor.",
+      "Measuring the average power of a PA at its output port during final test.",
+      "Setting the reference level of a signal generator before a sensitivity measurement.",
+    ],
   },
   "13.6": {
     summary: "A frequency counter measures the frequency of a signal by counting its cycles during a set gate time. It gives the most accurate frequency reading of the common instruments.",
@@ -2306,6 +3199,11 @@ const TOPIC_DETAILS = {
       "Resolution = 1 / t_gate",
     ],
     example: "A 10 ms gate gives a resolution of 1 / 0.01 s = 100 Hz.",
+    useCases: [
+      "Verifying the carrier frequency of a transmitter against its channel allocation.",
+      "Checking the stability of an oscillator's output frequency over temperature in a lab test.",
+      "Measuring the frequency of a weak signal where a spectrum analyzer's resolution is too coarse.",
+    ],
   },
   "13.7": {
     summary: "An oscilloscope plots voltage against time, which shows waveform shape, timing, and rise and fall times. Its bandwidth limits the fastest edges it can measure accurately.",
@@ -2318,6 +3216,11 @@ const TOPIC_DETAILS = {
       "Rise time approx. 0.35 / BW",
     ],
     example: "A scope with 350 MHz bandwidth has a rise time of about 0.35 / 350e6 = 1 ns.",
+    useCases: [
+      "Measuring rise time and timing of a digital control signal that drives an RF switch.",
+      "Viewing the envelope of a pulsed radar transmission in the time domain.",
+      "Checking the PA supply ripple waveform during a burst transmission test.",
+    ],
   },
   "13.8": {
     summary: "A noise source is a calibrated broadband noise generator that switches between a hot and a cold state. It is used to measure noise figure by the Y-factor method.",
@@ -2330,6 +3233,11 @@ const TOPIC_DETAILS = {
       "ENR (dB) = 10 log10((T_hot - 290) / 290)",
     ],
     example: "An ENR of 0 dB means T_hot = 580 K, because (T_hot - 290) / 290 = 1.",
+    useCases: [
+      "Measuring the noise figure of an LNA using the Y-factor method with a noise source.",
+      "Calibrating a noise figure test setup before measuring a receiver front end.",
+      "Characterizing the excess noise of a mixer by switching a noise source on and off.",
+    ],
   },
   "13.9": {
     summary: "A tracking generator is a swept source that moves in step with a spectrum analyzer. Together they measure the scalar frequency response of a device.",
@@ -2337,6 +3245,11 @@ const TOPIC_DETAILS = {
       "The generator and analyzer tune together, so the analyzer shows the device response at each frequency.",
       "This gives transmission and reflection plots without a VNA.",
       "A through-connection normalization removes the response of the generator and cables.",
+    ],
+    useCases: [
+      "Sweeping a filter's frequency response with a spectrum analyzer and a tracking generator.",
+      "Measuring the scalar transmission of a cable or antenna on a spectrum analyzer bench.",
+      "Finding the passband edges of an IF filter in a receiver lab setup.",
     ],
   },
   "13.10": {
@@ -2352,6 +3265,11 @@ const TOPIC_DETAILS = {
       "VSWR = (1 + |Gamma|) / (1 - |Gamma|)",
     ],
     example: "If P_r / P_i = 0.01, then |Gamma| = 0.1, RL = 20 dB, and VSWR = 1.1 / 0.9 = 1.22.",
+    useCases: [
+      "Separating forward and reflected waves in a reflection measurement setup so return loss can be computed.",
+      "Building a reflectometer to measure the VSWR of an antenna at a fixed frequency.",
+      "Sampling the test signal for power monitoring during a frequency sweep.",
+    ],
   },
   "13.11": {
     summary: "Measurement calibration removes known systematic errors from the test setup by measuring standards with known responses. Random noise and drift after calibration are not corrected.",
@@ -2360,6 +3278,11 @@ const TOPIC_DETAILS = {
       "SOLT is the standard method for coaxial measurements. TRL is used for fixtures and when standards are not ideal.",
       "Set the calibration reference plane at the device connector, and recalibrate after changing cables or after large temperature changes.",
     ],
+    useCases: [
+      "Removing cable and fixture errors from a VNA measurement of a device in a test fixture.",
+      "Performing a SOLT or TRL calibration before measuring a filter to a reference plane at the connector.",
+      "Setting the reference plane at the DUT connector so measured S-parameters reflect the device alone.",
+    ],
   },
   "13.12": {
     summary: "Connector type sets the usable frequency range and the repeatability of a measurement. Cable handling controls loss and phase stability.",
@@ -2367,6 +3290,11 @@ const TOPIC_DETAILS = {
       "Check the manufacturer datasheet for the upper frequency limit of each connector type before use.",
       "Tighten SMA connectors to about 0.9 N.m (8 in-lb) with a torque wrench. Overtightening damages the threads.",
       "Sharp bends and repeated flexing change cable phase and loss. Use phase-stable test cables and keep them in place during calibration.",
+    ],
+    useCases: [
+      "Choosing SMA or N-type connectors for a test setup based on the highest frequency it must cover.",
+      "Preventing connector damage and phase drift by using torque wrenches and careful cable routing during tests.",
+      "Specifying the connector family and cable assembly for an outdoor antenna feed.",
     ],
   },
   "14.1": {
@@ -2381,6 +3309,11 @@ const TOPIC_DETAILS = {
       "Vt = kT / q = 25.9 mV at 300 K",
     ],
     example: "With Is = 1e-12 A, n = 1, and V = 0.6 V: I = 1e-12 x exp(0.6 / 0.02585) = 1e-12 x 1.2e10 = 12 mA.",
+    useCases: [
+      "Choosing a diode for a detector stage in a power sensor that converts the RF envelope to DC.",
+      "Using a diode in a single-diode or ring mixer for frequency conversion.",
+      "Selecting a limiter diode to protect an LNA input from high-power transients.",
+    ],
   },
   "14.2": {
     summary: "A PIN diode has a lightly doped intrinsic layer between its p and n regions. Its RF resistance is set by the DC bias current, which makes it useful as a switch or attenuator.",
@@ -2389,6 +3322,11 @@ const TOPIC_DETAILS = {
       "RF resistance falls as forward DC current rises.",
       "Because the DC current sets RF attenuation, PIN diodes make voltage-controlled attenuators and switches.",
     ],
+    useCases: [
+      "Designing a transmit/receive RF switch with PIN diodes biased by DC current.",
+      "Building a variable attenuator where a PIN diode's RF resistance is set by bias current.",
+      "Selecting a PIN diode for a band-switching filter in a multi-band radio.",
+    ],
   },
   "14.3": {
     summary: "A Schottky diode is a metal-semiconductor junction with a lower forward voltage and faster switching than a silicon PN junction. It is widely used in RF mixers and detectors.",
@@ -2396,6 +3334,11 @@ const TOPIC_DETAILS = {
       "Its forward voltage is lower than that of a silicon PN diode, which helps small-signal detection.",
       "It stores little minority charge, so it switches quickly.",
       "Low junction capacitance makes it useful in high-frequency mixers.",
+    ],
+    useCases: [
+      "Choosing a Schottky diode for a low-level detector or mixer because of its low forward voltage.",
+      "Using a Schottky diode in a sampling mixer where fast switching is required.",
+      "Picking a Schottky diode for an envelope detector in a power monitor.",
     ],
   },
   "14.4": {
@@ -2409,6 +3352,11 @@ const TOPIC_DETAILS = {
       "C(V_R) = C0 / (1 + V_R / V_bi)^m, with m about 0.5 for an abrupt junction",
     ],
     example: "With C0 = 10 pF, V_bi = 0.7 V, m = 0.5, and V_R = 3.3 V: C = 10 / sqrt(1 + 3.3 / 0.7) = 10 / 2.39 = 4.18 pF. These are illustrative values.",
+    useCases: [
+      "Tuning the resonant frequency of a VCO tank with a varactor controlled by a voltage.",
+      "Using a varactor in a voltage-tuned filter to shift the center frequency.",
+      "Selecting a varactor with the right capacitance range for the VCO in a PLL.",
+    ],
   },
   "14.5": {
     summary: "A bipolar junction transistor (BJT) is a current-controlled device with high transconductance and good linearity at moderate RF frequencies. It is widely used in RF amplifiers and oscillators.",
@@ -2422,6 +3370,11 @@ const TOPIC_DETAILS = {
       "gm = I_C / V_T, with V_T = 25.9 mV at 300 K",
     ],
     example: "At I_C = 10 mA: gm = 0.01 / 0.02585 = 0.387 S.",
+    useCases: [
+      "Using a silicon BJT as the gain stage of a low-cost RF driver amplifier at VHF or UHF.",
+      "Designing an oscillator around a BJT with a tuned collector or emitter network.",
+      "Choosing a BJT for a moderate-frequency transmitter stage where linearity and cost matter.",
+    ],
   },
   "14.6": {
     summary: "RF MOSFETs are metal-oxide-semiconductor transistors used in RF power and low-power circuits. The gate is insulated, so the input draws almost no DC current.",
@@ -2434,6 +3387,11 @@ const TOPIC_DETAILS = {
       "gm = 2 I_D / (V_GS - V_TH)  (square-law model)",
     ],
     example: "With I_D = 20 mA and V_GS - V_TH = 0.2 V: gm = 2 x 0.02 / 0.2 = 0.2 S.",
+    useCases: [
+      "Designing a CMOS LNA or PA where the gate draws almost no DC current.",
+      "Using an LDMOS transistor in a base station PA stage for high power at cellular frequencies.",
+      "Selecting an RF MOSFET for a power stage that must stay linear across a modulated signal.",
+    ],
   },
   "14.7": {
     summary: "A high electron mobility transistor (HEMT) uses a heterojunction between two semiconductors to form a two-dimensional electron gas (2DEG) channel. The channel gives high electron mobility and low noise.",
@@ -2441,6 +3399,11 @@ const TOPIC_DETAILS = {
       "The 2DEG forms at the interface between a wide-bandgap layer and a narrow-bandgap layer.",
       "HEMTs give low noise figures at high frequencies, so they are common in LNAs.",
       "Pseudomorphic (pHEMT) and metamorphic (mHEMT) variants improve performance further.",
+    ],
+    useCases: [
+      "Choosing a HEMT for a low-noise front end where the 2DEG channel gives high electron mobility.",
+      "Designing a microwave LNA for a satellite receiver using HEMT devices.",
+      "Selecting a pHEMT for a low-noise stage in a microwave receiver.",
     ],
   },
   "14.8": {
@@ -2450,6 +3413,11 @@ const TOPIC_DETAILS = {
       "GaAs is common in handset power amplifiers and low-noise front ends.",
       "Its breakdown voltage is lower than GaN's, so its power density is lower.",
     ],
+    useCases: [
+      "Using GaAs FET or HBT devices in a power amplifier MMIC for a handset front end.",
+      "Choosing a GaAs device for a low-noise stage in a microwave receiver.",
+      "Specifying a semi-insulating GaAs substrate for a monolithic microwave circuit.",
+    ],
   },
   "14.9": {
     summary: "GaN transistors are wide-bandgap devices with high breakdown voltage and high power density. They are used for high-power RF at microwave frequencies.",
@@ -2458,6 +3426,11 @@ const TOPIC_DETAILS = {
       "High power density allows compact PAs for radar, base stations, and satellite links.",
       "GaN needs higher drain voltage and careful thermal design.",
     ],
+    useCases: [
+      "Designing a high-power transmitter PA with GaN devices for radar or base station service.",
+      "Selecting a GaN part for an amplifier that must handle high drain voltage and high power density.",
+      "Trading the cost of GaN against the efficiency gain in a high-power broadband PA.",
+    ],
   },
   "14.10": {
     summary: "SiGe HBTs are silicon-germanium heterojunction bipolar transistors. The germanium in the base layer gives high transit frequency while keeping the silicon process.",
@@ -2465,6 +3438,11 @@ const TOPIC_DETAILS = {
       "A SiGe base layer lowers base resistance and raises fT and fmax.",
       "SiGe can be integrated with CMOS on one chip (BiCMOS), which lowers the cost of RF ICs.",
       "SiGe is used in many millimeter-wave ICs, including 77 GHz automotive radar front ends.",
+    ],
+    useCases: [
+      "Building a mmWave transceiver or radar chip in a SiGe BiCMOS process.",
+      "Choosing a SiGe HBT for a high-frequency oscillator or mixer that must share a die with digital logic.",
+      "Designing a low-noise amplifier in a SiGe process where the transit frequency is high enough for the band.",
     ],
   },
   "14.11": {
@@ -2479,6 +3457,11 @@ const TOPIC_DETAILS = {
       "k = 1.381e-23 J/K, T = 290 K",
     ],
     example: "A 50 ohm resistor at 290 K over 1 MHz: v_n = sqrt(4 x 1.381e-23 x 290 x 50 x 1e6) = 0.895 microvolts rms.",
+    useCases: [
+      "Estimating the noise floor of an LNA's input device for a noise-figure budget.",
+      "Choosing a device with lower flicker noise for an oscillator's phase noise requirement.",
+      "Explaining why a transistor's noise figure rises above its minimum when the input is mismatched.",
+    ],
   },
   "14.12": {
     summary: "A high-frequency transistor model is an equivalent circuit that represents the device at RF. The hybrid-pi model is the common small-signal form used for BJTs and FETs.",
@@ -2491,6 +3474,11 @@ const TOPIC_DETAILS = {
       "fT approx. gm / (2 pi (C_pi + C_mu)) for a BJT",
     ],
     example: "With gm = 0.387 S (from the 14.5 example) and C_pi + C_mu = 1 pF: fT = 0.387 / (2 pi x 1e-12) = 61.6 GHz.",
+    useCases: [
+      "Building a small-signal hybrid-pi model of a BJT to simulate gain and input impedance at RF.",
+      "Using an extracted device model in a circuit simulator before board layout.",
+      "Choosing a model level that captures parasitic capacitance for a design operating near fT.",
+    ],
   },
   "14.13": {
     summary: "Parasitic effects are unwanted package, bond-wire, pad, and layout elements that degrade RF performance. At high frequency they can limit gain, shift matching, and cause instability.",
@@ -2498,6 +3486,11 @@ const TOPIC_DETAILS = {
       "Bond wires and package leads add series inductance. Pads and substrate add shunt capacitance.",
       "Feedback through the gate-drain or base-collector capacitance can make an amplifier unstable.",
       "Short bond wires, ground vias, and careful layout reduce parasitic effects.",
+    ],
+    useCases: [
+      "Finding why a matched amplifier is off-frequency after adding bond wires and package leads.",
+      "Modeling package and pad parasitics when the operating band is near the device's upper frequency limit.",
+      "Redesigning the pad layout of an RF transistor to reduce lead inductance and improve gain.",
     ],
   },
   "14.14": {
@@ -2511,6 +3504,11 @@ const TOPIC_DETAILS = {
       "fT = gm / (2 pi C_gs) for a FET",
     ],
     example: "With gm = 0.1 S and C_gs = 0.5 pF: fT = 0.1 / (2 pi x 0.5e-12) = 31.8 GHz.",
+    useCases: [
+      "Checking that a transistor's fT is well above the operating frequency before choosing it for a design.",
+      "Comparing candidate processes such as SiGe, GaAs, and silicon for a given band by their transit frequencies.",
+      "Setting a minimum fT requirement in a device selection spec for a microwave amplifier.",
+    ],
   },
   "14.15": {
     summary: "Maximum oscillation frequency (fmax) is the frequency where the unilateral power gain of a device falls to unity. It is the upper limit for a device to provide power gain with a passive matched network.",
@@ -2523,6 +3521,11 @@ const TOPIC_DETAILS = {
       "fmax approx. sqrt(fT / (8 pi R_g C_gd))",
     ],
     example: "With fT = 30 GHz, R_g = 2 ohm, and C_gd = 0.1 pF: fmax approx. sqrt(30e9 / (8 pi x 2 x 0.1e-12)) = 77 GHz. This is an approximation and is illustrative only.",
+    useCases: [
+      "Confirming that a transistor's fmax is high enough to give useful power gain at the target band.",
+      "Comparing the power-gain limit of two devices for an oscillator or PA design near the top of the band.",
+      "Using fmax alongside fT to judge whether a device can support stable gain above a given frequency.",
+    ],
   },
   "15.1": {
     summary: "Amplifiers are grouped by their bias class, which sets the conduction angle and the trade-off between linearity and efficiency. They are also grouped by function, such as LNA, driver, or power amplifier.",
@@ -2535,6 +3538,11 @@ const TOPIC_DETAILS = {
     formula: [
       "Ideal maximum efficiency: class A 50% (transformer-coupled) or 25% (resistive load); class B pi/4 = 78.5%",
     ],
+    useCases: [
+      "Choosing between class A, AB, or C for a PA based on the efficiency and linearity the system needs.",
+      "Classifying a receiver chain stage as LNA, driver, or PA when writing a link budget.",
+      "Picking a bias class for a battery-powered transmitter where efficiency matters most.",
+    ],
   },
   "15.2": {
     summary: "A small-signal amplifier works with signals small enough that the device behaves linearly. Its performance is described by S-parameters, with S21 as the forward gain.",
@@ -2542,6 +3550,11 @@ const TOPIC_DETAILS = {
       "Bias is chosen for gain and stability at the operating point.",
       "Gain flatness across the band matters, since it sets the frequency response of the system.",
       "Analysis uses the device's linearized small-signal model.",
+    ],
+    useCases: [
+      "Designing a linear IF gain stage in a receiver where the signal stays well below compression.",
+      "Using S-parameters to set the gain and match of a small-signal amplifier in a test lab.",
+      "Building a preamplifier for a spectrum analyzer or other measurement front end.",
     ],
   },
   "15.3": {
@@ -2551,6 +3564,11 @@ const TOPIC_DETAILS = {
       "It is designed for noise match, which often differs from the power match, so gain and input return loss trade off against noise.",
       "The high gain of the first stage sets the linearity needed for the chain.",
     ],
+    useCases: [
+      "Designing the first stage of a 2.4 GHz receiver where the noise figure sets the sensitivity.",
+      "Selecting a device and bias for an LNA that must keep noise low across a GNSS band.",
+      "Trading gain against linearity in an LNA so the following mixer is not overdriven by strong interferers.",
+    ],
   },
   "15.4": {
     summary: "A driver amplifier raises the signal from an exciter or mixer to the level needed to drive the power amplifier to full output.",
@@ -2558,6 +3576,11 @@ const TOPIC_DETAILS = {
       "It provides the gain between the exciter and the PA.",
       "It must be linear and stable, since its distortion adds to the PA output.",
       "Its compression point sets the maximum drive level it can deliver to the PA.",
+    ],
+    useCases: [
+      "Raising the output of an exciter to the drive level needed by a PA in a transmitter chain.",
+      "Building the drive stage between a mixer and a final PA in a cellular transmitter.",
+      "Setting the driver's output power so the PA operates at its required compression point.",
     ],
   },
   "15.5": {
@@ -2571,6 +3594,11 @@ const TOPIC_DETAILS = {
       "PAE = (P_out - P_in) / P_DC",
     ],
     example: "With P_out = 10 W, P_in = 0.5 W, and P_DC = 40 W: PAE = (10 - 0.5) / 40 = 23.75%.",
+    useCases: [
+      "Designing the output stage of a 900 MHz transmitter that feeds an antenna at a specified output power.",
+      "Choosing a PA topology that meets efficiency and linearity requirements for a modulated signal.",
+      "Setting PA thermal and output-matching requirements before a board layout review.",
+    ],
   },
   "15.6": {
     summary: "Amplifier gain is the ratio of output power to input power, usually given in dB. Different gain definitions include the effect of source and load mismatch in different ways.",
@@ -2583,6 +3611,11 @@ const TOPIC_DETAILS = {
       "G_T = |S21|^2 (1 - |Gs|^2)(1 - |GL|^2) / |(1 - S11 Gs)(1 - S22 GL) - S12 S21 Gs GL|^2",
     ],
     example: "With |S21| = 2 (6.02 dB) and Gs = GL = 0, G_T = 2^2 = 4, which is 6.02 dB.",
+    useCases: [
+      "Computing the total gain and noise contribution of a receiver chain in a link budget.",
+      "Converting a measured output-to-input power ratio into dB for a datasheet comparison.",
+      "Checking whether an input mismatch reduces the effective transducer gain of an amplifier.",
+    ],
   },
   "15.7": {
     summary: "An input matching network transforms the amplifier input impedance into the source impedance Z0 seen from the source, which keeps reflections low.",
@@ -2595,6 +3628,11 @@ const TOPIC_DETAILS = {
       "Gamma_in = (Z_in - Z0) / (Z_in + Z0)",
     ],
     example: "With Z_in = 25 ohm into a 50 ohm system: Gamma = (25 - 50) / (25 + 50) = -0.333, so the return loss is -20 log10(0.333) = 9.5 dB.",
+    useCases: [
+      "Designing the input network of an LNA to transform the device input impedance to 50 ohms.",
+      "Matching a PA input to the driver output so reflections stay low between stages.",
+      "Adjusting the input match after a layout change shifts the device input impedance.",
+    ],
   },
   "15.8": {
     summary: "An output matching network transforms the device output impedance to the load, usually for maximum power or efficiency. The network also filters harmonics.",
@@ -2607,6 +3645,11 @@ const TOPIC_DETAILS = {
       "Approximate optimum load (ideal load line): R_opt = (V_DD - V_knee)^2 / (2 P_out)",
     ],
     example: "With V_DD = 28 V, V_knee = 2 V, and P_out = 50 W: R_opt = 26^2 / 100 = 6.76 ohm. This is an approximation for an ideal load line.",
+    useCases: [
+      "Designing the output network of a PA to deliver power to a 50 ohm antenna while filtering harmonics.",
+      "Tuning the output match of a power amplifier for maximum efficiency at the target output power.",
+      "Adding a harmonic trap to the output of a class-E PA during design.",
+    ],
   },
   "15.9": {
     summary: "Stability analysis checks whether an amplifier can oscillate with any passive source or load. An amplifier that is unstable can oscillate and fail in use.",
@@ -2618,6 +3661,11 @@ const TOPIC_DETAILS = {
     formula: [
       "Delta = S11 S22 - S12 S21",
       "K = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 |S12 S21|)",
+    ],
+    useCases: [
+      "Checking an LNA for stability across frequency before it is used in a receiver.",
+      "Identifying oscillation risk in a multistage amplifier by testing K and |Delta| in every band.",
+      "Adding a stabilization resistor or feedback network after a stability check shows potential oscillation.",
     ],
   },
   "15.10": {
@@ -2631,6 +3679,11 @@ const TOPIC_DETAILS = {
       "K = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 |S12 S21|)",
     ],
     example: "With S11 = 0.5, S22 = 0.4, S12 = 0.05, and S21 = 3 (real values): Delta = 0.2 - 0.15 = 0.05. K = (1 - 0.25 - 0.16 + 0.0025) / (2 x 0.15) = 1.98, so the amplifier is unconditionally stable.",
+    useCases: [
+      "Computing K and |Delta| from S-parameters to confirm an amplifier is unconditionally stable in its band.",
+      "Deciding whether a device needs feedback or a stabilizing resistor based on its Rollet factor.",
+      "Checking a candidate transistor's stability before committing to a layout.",
+    ],
   },
   "15.11": {
     summary: "Gain circles are loci on the Smith chart of source or load reflection coefficients that give a constant gain. They help the designer choose a matching point that gives the target gain.",
@@ -2638,6 +3691,11 @@ const TOPIC_DETAILS = {
       "Each circle corresponds to one gain value.",
       "Circle centers and radii are calculated from the S-parameters.",
       "Gain circles are used with noise circles to find a compromise between gain and noise.",
+    ],
+    useCases: [
+      "Choosing a source reflection coefficient on the Smith chart that hits a target gain while keeping the amplifier stable.",
+      "Designing a gain-controlled amplifier that trades gain for a better match using constant gain circles.",
+      "Plotting gain circles for a transistor to find matching points that satisfy a gain target.",
     ],
   },
   "15.12": {
@@ -2650,6 +3708,11 @@ const TOPIC_DETAILS = {
     formula: [
       "F = F_min + 4 (R_n / Z0) |Gamma_s - Gamma_opt|^2 / ((1 - |Gamma_s|^2) |1 + Gamma_opt|^2)",
     ],
+    useCases: [
+      "Choosing a source impedance for an LNA that meets a noise figure target on a noise circle.",
+      "Locating the optimum noise source reflection coefficient when designing a low-noise receiver front end.",
+      "Trading noise figure against gain by moving the match along the constant noise circles.",
+    ],
   },
   "15.13": {
     summary: "Gain and bandwidth trade against each other in amplifier design. Higher gain from a matching network usually narrows the bandwidth, and broadband designs give up some gain.",
@@ -2657,6 +3720,11 @@ const TOPIC_DETAILS = {
       "High-Q matching networks give high gain but a narrow bandwidth.",
       "Feedback and distributed techniques trade gain for bandwidth.",
       "The available gain-bandwidth product is set by the device fT and the circuit.",
+    ],
+    useCases: [
+      "Deciding whether a single-stage amplifier meets a gain target while covering the full channel bandwidth.",
+      "Choosing between a high-gain narrowband design and a flatter broadband design for a wireless product.",
+      "Estimating the bandwidth an amplifier can keep when the gain requirement is raised.",
     ],
   },
   "15.14": {
@@ -2670,6 +3738,11 @@ const TOPIC_DETAILS = {
       "P_out,1dB = P_in,1dB + G - 1 dB (G in dB)",
     ],
     example: "An input P1dB of -10 dBm with 20 dB of gain gives an output P1dB of -10 + 20 - 1 = +9 dBm.",
+    useCases: [
+      "Setting the maximum input level to a receiver so a nearby transmitter does not compress the LNA.",
+      "Specifying the P1dB of a PA so its output stays linear enough for a modulated signal.",
+      "Checking the output backoff required to keep a PA out of compression for an OFDM signal.",
+    ],
   },
   "15.15": {
     summary: "Harmonic distortion produces outputs at integer multiples of the input frequency, and intermodulation produces products between tones. Both come from nonlinearity in the amplifier.",
@@ -2682,6 +3755,11 @@ const TOPIC_DETAILS = {
       "OIP3 approx. OP1dB + 9.6 dB (rule of thumb)",
     ],
     example: "With OP1dB = 30 dBm, the estimated OIP3 is 30 + 9.6 = 39.6 dBm.",
+    useCases: [
+      "Checking the second and third harmonic levels from a PA against the spurious emission limit.",
+      "Predicting two-tone intermodulation products in a receiver front end from the device nonlinearity.",
+      "Adding a filter after a PA to reduce harmonics that would otherwise radiate through the antenna.",
+    ],
   },
   "15.16": {
     summary: "Biasing sets the DC operating point (current and voltage) so the device operates in its intended region. The bias point sets gain, linearity, noise, and efficiency.",
@@ -2689,6 +3767,11 @@ const TOPIC_DETAILS = {
       "A bias network must keep RF out of the DC supply. RF chokes and bypass capacitors do this job.",
       "Temperature and process variation shift the bias point. Active bias circuits correct for this shift.",
       "Bias current is a design trade-off between linearity and efficiency.",
+    ],
+    useCases: [
+      "Setting the drain or collector current of an LNA to balance noise figure against gain and current draw.",
+      "Designing a bias network for a PA that keeps the device in its intended class across temperature.",
+      "Choosing a bias resistor or active bias circuit to hold the operating point steady as temperature varies.",
     ],
   },
   "15.17": {
@@ -2702,6 +3785,11 @@ const TOPIC_DETAILS = {
       "Tj = Ta + P_diss x R_th(j-a)",
     ],
     example: "With Ta = 25 C, P_diss = 5 W, and R_th = 10 C/W: Tj = 25 + 5 x 10 = 75 C.",
+    useCases: [
+      "Adding heat sinking or thermal vias to a PA so the junction stays below its rated maximum temperature.",
+      "Estimating junction temperature in a high-power transmitter enclosure before a product is built.",
+      "Deciding on copper area and heatsink size for an amplifier that dissipates significant power.",
+    ],
   },
   "15.18": {
     summary: "A broadband amplifier covers a wide fractional bandwidth, often more than an octave. Designers use feedback, balanced structures, and wideband matching to achieve this.",
@@ -2710,6 +3798,11 @@ const TOPIC_DETAILS = {
       "Resistive feedback flattens the gain response, but it adds noise and reduces gain.",
       "Balanced amplifiers improve the match across the band.",
     ],
+    useCases: [
+      "Designing a wideband gain block for a test instrument that must cover more than an octave.",
+      "Choosing a balanced broadband amplifier topology for a cable or electronic warfare receiver front end.",
+      "Using feedback to flatten gain across a wide band in a general-purpose RF amplifier.",
+    ],
   },
   "15.19": {
     summary: "A distributed amplifier combines device capacitances with artificial transmission lines to give gain over a very wide band. Gain from many devices adds at the output.",
@@ -2717,6 +3810,11 @@ const TOPIC_DETAILS = {
       "Device capacitances are absorbed into artificial gate and drain lines.",
       "Each cell adds a small gain, and the cells together give a useful total gain over a wide bandwidth.",
       "Distributed amplifiers are used in test equipment and ultra-wideband systems.",
+    ],
+    useCases: [
+      "Building a wideband amplifier for an electronic warfare or test receiver that needs gain over many octaves.",
+      "Choosing a distributed amplifier for a measurement instrument where flat gain across a very wide band is needed.",
+      "Designing artificial transmission lines around device capacitances in a monolithic wideband MMIC.",
     ],
   },
   "15.20": {
@@ -2730,6 +3828,11 @@ const TOPIC_DETAILS = {
       "G_total (dB) = G1 + G2 + G3 + ...",
     ],
     example: "Three stages of 12 dB, 15 dB, and 10 dB give 37 dB total, which is a power ratio of 10^3.7 = 5,012.",
+    useCases: [
+      "Cascading an LNA, a driver, and a PA to meet a transmitter's total gain requirement.",
+      "Calculating the total gain and noise figure of a multistage receiver in dB before choosing stage gains.",
+      "Checking the stability of a cascade after each stage is matched to the next in a lab prototype.",
+    ],
   },
   "16.1": {
     summary: "Thermal noise is the random voltage across a resistor caused by thermal motion of electrons. Its power depends only on temperature and bandwidth, not on the resistance value.",
@@ -2743,6 +3846,11 @@ const TOPIC_DETAILS = {
       "v_n = sqrt(4 k T R B)",
     ],
     example: "kTB at 290 K over 1 MHz is 1.381e-23 x 290 x 1e6 = 4.0e-15 W, which is -114 dBm.",
+    useCases: [
+      "Estimating the noise floor at the input of a 50 ohm receiver front end from its resistive source and noise bandwidth.",
+      "Checking why a matched termination on a spectrum analyzer shows a noise floor that rises with measurement bandwidth.",
+      "Budgeting the thermal noise added by a lossy matching resistor or attenuator ahead of an LNA.",
+    ],
   },
   "16.2": {
     summary: "Shot noise comes from the discrete arrival of charge carriers across a junction. Its current noise rises with the DC current.",
@@ -2755,6 +3863,10 @@ const TOPIC_DETAILS = {
       "i_n = sqrt(2 q I B)",
     ],
     example: "With I = 1 mA and B = 1 MHz: i_n = sqrt(2 x 1.602e-19 x 1e-3 x 1e6) = 17.9 nA rms.",
+    useCases: [
+      "Estimating the noise current of a PIN diode attenuator or photodiode front end that carries DC bias current.",
+      "Explaining why the noise of a biased detector diode rises when its operating current is increased.",
+    ],
   },
   "16.3": {
     summary: "Flicker noise, or 1/f noise, has a power spectral density that rises as frequency falls. It dominates at low frequencies and matters most for oscillators and direct-conversion receivers.",
@@ -2766,6 +3878,10 @@ const TOPIC_DETAILS = {
     formula: [
       "S(f) = K / f (1/f noise, power spectral density)",
     ],
+    useCases: [
+      "Assessing whether 1/f noise from a MOSFET or BJT will corrupt the close-in phase noise of a direct-conversion receiver's baseband.",
+      "Choosing a larger input device or a different bias point to reduce low-frequency noise in a zero-IF front end.",
+    ],
   },
   "16.4": {
     summary: "Device noise is the total noise added by an active device, combining channel or base noise, shot noise, flicker noise, and gate noise. It is usually summarized by the minimum noise figure, the noise resistance, and the optimum source impedance.",
@@ -2773,6 +3889,10 @@ const TOPIC_DETAILS = {
       "The noise parameters are F_min, R_n, and Gamma_opt.",
       "Device noise models include the van der Ziel model for FETs and the hybrid models for BJTs.",
       "Device noise is referred to the input when calculating the noise figure.",
+    ],
+    useCases: [
+      "Building a noise model for a GaAs pHEMT or SiGe HBT LNA from its datasheet noise parameters before simulation.",
+      "Comparing candidate transistors for a 2.4 GHz LNA by the noise they add at the planned bias point.",
     ],
   },
   "16.5": {
@@ -2787,6 +3907,10 @@ const TOPIC_DETAILS = {
       "NF (dB) = 10 log10(F)",
     ],
     example: "If the input SNR is 20 dB and the output SNR is 17 dB, the NF is 20 - 17 = 3 dB, which is F = 2.",
+    useCases: [
+      "Specifying the maximum noise figure of a base-station receiver front end in the system requirements.",
+      "Checking the measured noise figure of a receiver prototype against its link budget target.",
+    ],
   },
   "16.6": {
     summary: "The noise factor F is the linear, unitless form of noise figure. It is always at least 1 for a real device.",
@@ -2799,6 +3923,10 @@ const TOPIC_DETAILS = {
       "F = 10^(NF_dB / 10)",
     ],
     example: "A 1 dB noise figure corresponds to F = 10^0.1 = 1.259.",
+    useCases: [
+      "Converting a datasheet noise figure into a linear noise factor before using it in a Friis cascade calculation.",
+      "Computing the total noise factor of an antenna feeding a filter and an LNA in a linear-domain spreadsheet.",
+    ],
   },
   "16.7": {
     summary: "Equivalent noise temperature is the temperature of a resistor that would give the same added noise as the device. It is more sensitive than noise figure for very low-noise systems.",
@@ -2811,6 +3939,10 @@ const TOPIC_DETAILS = {
       "Te = (F - 1) x T0, with T0 = 290 K",
     ],
     example: "NF = 0.5 dB gives F = 1.122, so Te = 0.122 x 290 = 35.4 K.",
+    useCases: [
+      "Specifying the system noise temperature of a satellite ground station receiver, where cryogenic LNAs reach noise temperatures far below room temperature.",
+      "Comparing low-noise amplifiers by noise temperature when their noise figures are too close to separate on a datasheet.",
+    ],
   },
   "16.8": {
     summary: "Cascaded noise figure is the overall noise figure of stages connected in series. The first stages determine most of the result.",
@@ -2820,6 +3952,10 @@ const TOPIC_DETAILS = {
       "A high-gain, low-noise first stage limits the noise contribution of later stages.",
     ],
     example: "A 1 dB cable loss (F = 1.259, gain 0.794) before an LNA with NF = 1 dB (F = 1.259, gain 15 dB) and a receiver with NF = 10 dB (F = 10): F_total = 1.259 + 0.259 / 0.794 + 9 / (0.794 x 31.62) = 1.944, or NF = 2.9 dB.",
+    useCases: [
+      "Deciding whether a filter belongs before or after the LNA in a receiver by comparing the cascaded noise figure of each order.",
+      "Evaluating how a lossy switch or duplexer ahead of the LNA raises the overall receiver noise figure.",
+    ],
   },
   "16.9": {
     summary: "The Friis noise equation gives the noise factor of a cascade of stages. It uses linear values, not dB.",
@@ -2832,6 +3968,10 @@ const TOPIC_DETAILS = {
       "F_total = F1 + (F2 - 1) / G1 + (F3 - 1) / (G1 G2) + ...",
     ],
     example: "Two stages with F1 = 2 (3 dB), G1 = 10 (10 dB), and F2 = 10 (10 dB): F_total = 2 + (10 - 1) / 10 = 2.9, which is 4.6 dB.",
+    useCases: [
+      "Calculating the receiver noise figure of an LNA, mixer, and IF amplifier chain during architecture selection.",
+      "Checking how much an added gain stage at the front end reduces the noise contribution of the mixer.",
+    ],
   },
   "16.10": {
     summary: "Minimum detectable signal (MDS) is the smallest input power a receiver can detect with a required SNR. It depends on the noise floor, the bandwidth, and the noise figure.",
@@ -2844,6 +3984,10 @@ const TOPIC_DETAILS = {
       "MDS (dBm) = -174 + 10 log10(B in Hz) + NF (dB) + SNR_min (dB)",
     ],
     example: "With B = 1 MHz, NF = 5 dB, and SNR_min = 10 dB: MDS = -174 + 60 + 5 + 10 = -99 dBm.",
+    useCases: [
+      "Setting the smallest signal a spectrum analyzer or radar receiver must detect for a given detection threshold and bandwidth.",
+      "Predicting the range at which a weak beacon can be decoded, using the noise floor and the required SNR.",
+    ],
   },
   "16.11": {
     summary: "Receiver sensitivity is the weakest signal a receiver can demodulate at a stated data rate and bit error rate (BER) or SNR. It is set by the noise figure, the noise bandwidth, and the SNR the demodulator needs.",
@@ -2856,6 +4000,10 @@ const TOPIC_DETAILS = {
       "Sensitivity (dBm) = -174 + 10 log10(B in Hz) + NF (dB) + SNR_req (dB) + implementation loss (dB)",
     ],
     example: "With B = 10 MHz, NF = 6 dB, and SNR_req = 12 dB (no implementation loss): sensitivity = -174 + 70 + 6 + 12 = -86 dBm.",
+    useCases: [
+      "Writing the sensitivity specification for a Bluetooth Low Energy receiver at the data rate and packet error rate the product must meet.",
+      "Verifying on the test bench that a LoRa or Wi-Fi receiver meets its stated sensitivity at the required data rate.",
+    ],
   },
   "16.12": {
     summary: "Noise bandwidth is the width of an ideal rectangular filter that passes the same noise power as the real filter. It is wider than the 3 dB bandwidth by a factor that depends on the filter order, which is pi/2 (about 1.57) for a single-pole filter.",
@@ -2868,6 +4016,10 @@ const TOPIC_DETAILS = {
       "B_n = (pi / 2) x B_3dB, for a single-pole filter",
     ],
     example: "A single-pole filter with a 1 MHz 3 dB bandwidth has B_n = 1.571 MHz.",
+    useCases: [
+      "Computing the integrated noise power in a receiver channel filter to find the noise floor for a given modulation bandwidth.",
+      "Choosing the filter bandwidth for a narrowband telemetry receiver so it passes the signal without admitting extra noise.",
+    ],
   },
   "16.13": {
     summary: "Noise matching chooses the source impedance that gives the lowest noise figure. This is usually different from the conjugate match that gives maximum gain.",
@@ -2875,6 +4027,10 @@ const TOPIC_DETAILS = {
       "The optimum source reflection coefficient is Gamma_opt.",
       "A noise match can lower gain or worsen input return loss, so the designer balances them.",
       "A matching network is usually needed to move from 50 ohm to Gamma_opt.",
+    ],
+    useCases: [
+      "Selecting the source impedance that minimizes noise figure at a 2.4 GHz LNA input, then weighing it against the input match.",
+      "Deciding whether to accept an input mismatch when the noise-optimal and power-optimal impedances fall at different points.",
     ],
   },
   "16.14": {
@@ -2886,6 +4042,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "F = F_min + 4 (R_n / Z0) |Gamma_s - Gamma_opt|^2 / ((1 - |Gamma_s|^2) |1 + Gamma_opt|^2)",
+    ],
+    useCases: [
+      "Plotting noise circles for a candidate transistor to find the input reflection coefficient that meets a target noise figure.",
+      "Choosing an input matching network whose source impedance lies inside the noise circle for the required noise figure.",
     ],
   },
   "16.15": {
@@ -2901,6 +4061,10 @@ const TOPIC_DETAILS = {
       "ENR_linear = 10^(ENR_dB / 10)",
     ],
     example: "With ENR = 15 dB (linear 31.62) and Y = 4: F = 31.62 / 3 = 10.54, which is NF = 10.2 dB.",
+    useCases: [
+      "Measuring the noise figure of a finished LNA with a noise source and noise figure analyzer during board bring-up.",
+      "Checking a Y-factor result against a known attenuator to confirm the noise measurement setup is correct.",
+    ],
   },
   "16.16": {
     summary: "Noise optimization adjusts device size, bias, and matching so that the noise figure is as low as the other requirements allow. Gain, match, and stability must still meet their specifications.",
@@ -2908,6 +4072,10 @@ const TOPIC_DETAILS = {
       "Bias current and device size set F_min, so they are the first design choices.",
       "A noise matching network moves the source impedance to Gamma_opt.",
       "Loss before the device adds to the noise figure directly, so the input network must have low loss.",
+    ],
+    useCases: [
+      "Trading LNA bias current against noise figure and power draw when tuning a battery-powered receiver front end.",
+      "Adjusting the device width and input match of a low-noise stage so that noise and gain targets are met together.",
     ],
   },
   "17.1": {
@@ -2921,6 +4089,10 @@ const TOPIC_DETAILS = {
       "vout = a1 x vin + a2 x vin^2 + a3 x vin^3 + ...",
     ],
     example: "With a1 = 10, a3 = -0.5, and a single tone of amplitude A = 1 V, the cubic term reduces the fundamental gain to 10 + (3/4) x (-0.5) x 1^2 = 9.625.",
+    useCases: [
+      "Modeling a diode detector or varactor with a polynomial transfer function to predict harmonic and intermodulation content.",
+      "Choosing the operating point of a common-source amplifier so its nonlinear terms stay small for the expected input swing.",
+    ],
   },
   "17.2": {
     summary: "Harmonic distortion is the creation of new signals at integer multiples of the input frequency. A single tone at f produces components at 2f, 3f, and so on.",
@@ -2935,6 +4107,10 @@ const TOPIC_DETAILS = {
       "With only a3: V3 / V1 = a3 x A^2 / (4 x a1)",
     ],
     example: "With a1 = 10, a2 = 0.2, and input amplitude A = 0.5 V: V2 = a2 x A^2 / 2 = 0.025 V, V1 = a1 x A = 5 V, so the second-harmonic ratio is 0.5 percent.",
+    useCases: [
+      "Checking the second and third harmonic levels of a transmitter power amplifier against the spurious emission limits for its band.",
+      "Adding a low-pass filter after a power amplifier to suppress harmonics before the antenna.",
+    ],
   },
   "17.3": {
     summary: "Intermodulation distortion (IMD) occurs when two or more tones pass through a nonlinear device and produce mixing products at sums and differences of the tone frequencies. Products that fall in band cannot be removed by filtering.",
@@ -2949,6 +4125,10 @@ const TOPIC_DETAILS = {
       "Second-order products: f1 + f2 and |f1 - f2|",
     ],
     example: "Tones at 1000 MHz and 1010 MHz produce third-order products at 2 x 1000 - 1010 = 990 MHz and 2 x 1010 - 1000 = 1020 MHz. The 990 MHz product is 10 MHz from the nearest tone.",
+    useCases: [
+      "Predicting the third-order products generated by two adjacent carriers in a multi-carrier base-station power amplifier.",
+      "Running a two-tone test on a receiver front end to see which intermodulation products fall inside the channel.",
+    ],
   },
   "17.4": {
     summary: "The second-order intercept point (IP2) is the extrapolated power where the second-order product would equal the fundamental output. It is a figure of merit, not a level the device actually reaches.",
@@ -2961,6 +4141,10 @@ const TOPIC_DETAILS = {
       "OIP2 = Pfund_out + (Pfund_out - P2nd_out), all in dBm",
     ],
     example: "A fundamental output of 0 dBm and a second-order product of -40 dBm give OIP2 = 0 + (0 - (-40)) = +40 dBm.",
+    useCases: [
+      "Estimating how much second-order product from a direct-conversion receiver's LNA will fall into the baseband.",
+      "Setting the second-order intercept requirement for a mixer used in a direct-conversion receiver with a strong out-of-band interferer.",
+    ],
   },
   "17.5": {
     summary: "The third-order intercept point (IP3) is the extrapolated power where the third-order product would equal the fundamental output. It is the standard linearity figure of merit for amplifiers and mixers.",
@@ -2974,6 +4158,10 @@ const TOPIC_DETAILS = {
       "IIP3 = Pin + (Pfund_out - PIM3_out) / 2, all in dBm",
     ],
     example: "Each tone is at -10 dBm input with 15 dB gain, so Pfund_out = +5 dBm. The IM3 output is -25 dBm. Then OIP3 = 5 + (5 - (-25)) / 2 = +20 dBm and IIP3 = -10 + 30 / 2 = +5 dBm.",
+    useCases: [
+      "Setting the IP3 requirement for a receiver LNA so that two interferers near the band edge do not create in-band intermodulation.",
+      "Comparing two candidate amplifiers for a cellular receiver by their third-order intercept figures on the datasheet.",
+    ],
   },
   "17.6": {
     summary: "IIP2 is the input-referred second-order intercept point. It gives the input power at which the second-order product would equal the fundamental output, found by extrapolation.",
@@ -2987,6 +4175,10 @@ const TOPIC_DETAILS = {
       "P2nd_out (dBm) = 2 x Pin - IIP2 + G, with Pin in dBm and G in dB",
     ],
     example: "A mixer with IIP2 = +30 dBm, gain 10 dB, and input power -20 dBm has a second-order product of 2 x (-20) - 30 + 10 = -60 dBm at its output.",
+    useCases: [
+      "Converting a measured second-order product into an input-referred IIP2 to compare a receiver front end across gain settings.",
+      "Setting the IIP2 target for a zero-IF receiver so that strong blockers do not corrupt the DC and baseband signal.",
+    ],
   },
   "17.7": {
     summary: "IIP3 is the input-referred third-order intercept point. It shows the input level at which third-order products would reach the input tone level if the power-law trend continued.",
@@ -3000,6 +4192,10 @@ const TOPIC_DETAILS = {
       "IM3 output (dBm) = 3 x Pin - 2 x IIP3 + G, with Pin in dBm and G in dB",
     ],
     example: "A receiver with IIP3 = -5 dBm, gain 20 dB, and input tones at -30 dBm has IM3 output = 3 x (-30) - 2 x (-5) + 20 = -60 dBm.",
+    useCases: [
+      "Deriving the receiver linearity budget from the IIP3 of each stage in the signal chain.",
+      "Checking that an LNA's IIP3 is high enough to pass a strong cellular blocker without creating intermodulation in the channel.",
+    ],
   },
   "17.8": {
     summary: "OIP3 is the output-referred third-order intercept point. It is the extrapolated output power where the third-order products would equal the output fundamental tones.",
@@ -3013,6 +4209,10 @@ const TOPIC_DETAILS = {
       "IM3 output (dBm) = 3 x Pout_per_tone - 2 x OIP3, all in dBm",
     ],
     example: "A power amplifier with OIP3 = +43 dBm and +30 dBm output per tone has third-order products 2 x (43 - 30) = 26 dB below each tone, or 30 - 26 = +4 dBm.",
+    useCases: [
+      "Specifying the output IP3 of a driver amplifier to set the ACPR margin of a transmitter.",
+      "Estimating third-order products at the output of a multi-carrier amplifier from its OIP3 and its operating output power.",
+    ],
   },
   "17.9": {
     summary: "The 1 dB compression point (P1dB) is the output power at which the gain has dropped by 1 dB from its small-signal value. Above this level the nonlinear distortion grows quickly, so P1dB is a common practical limit for large signals.",
@@ -3026,6 +4226,10 @@ const TOPIC_DETAILS = {
       "IIP3 is about IP1dB + 9.6 dB (rule of thumb for a cubic nonlinearity)",
     ],
     example: "An amplifier with 20 dB gain and output P1dB of +20 dBm has input P1dB of 0 dBm. Its IIP3 is about +9.6 dBm, and its OIP3 is about +29.6 dBm.",
+    useCases: [
+      "Choosing the output backoff of a power amplifier from its P1dB so the modulated signal stays out of compression.",
+      "Specifying the maximum input power of a receiver LNA to avoid compression from a nearby transmitter.",
+    ],
   },
   "17.10": {
     summary: "Blocking happens when a strong out-of-band signal, called the blocker, drives a receiver into compression. The wanted signal loses gain even though the blocker is outside the channel.",
@@ -3033,6 +4237,10 @@ const TOPIC_DETAILS = {
       "Blocking is quoted as the blocker level that causes a specified drop in wanted-signal gain, often 1 dB or 3 dB.",
       "Blocker tolerance depends on the linearity of the front end (P1dB and IIP3) and on the filtering before the LNA.",
       "Blocking is a large-signal compression effect. Desensitization (topic 17.11) is a related effect that raises the minimum usable signal.",
+    ],
+    useCases: [
+      "Testing a receiver's blocking performance with a strong out-of-band tone to confirm it still demodulates the wanted signal.",
+      "Assessing whether a co-located 5G transmitter will desensitize a Wi-Fi receiver through blocking.",
     ],
   },
   "17.11": {
@@ -3042,12 +4250,20 @@ const TOPIC_DETAILS = {
       "It is measured as the rise in minimum detectable signal, or the drop in SNR, in the presence of the interferer.",
       "Preselection filtering and a low-phase-noise local oscillator reduce it.",
     ],
+    useCases: [
+      "Checking the sensitivity loss of an IoT receiver when a cellular transmitter on a nearby antenna is active.",
+      "Explaining why a Bluetooth receiver's packet error rate rises while a Wi-Fi transmitter runs nearby.",
+    ],
   },
   "17.12": {
     summary: "Cross modulation transfers the modulation of an unwanted strong signal onto the wanted signal. A nonlinear stage does this when the strong interferer's amplitude changes the gain that the wanted carrier sees.",
     points: [
       "A common case is an AM broadcast interferer whose audio appears on the wanted carrier.",
       "It is reduced by better linearity (IIP3 and P1dB) and by preselection filtering that attenuates the interferer before the nonlinear stage.",
+    ],
+    useCases: [
+      "Diagnosing an interference problem in which a strong station's modulation appears on a weaker desired channel.",
+      "Checking a receiver front end for cross modulation when strong unmodulated carriers are present with a modulated wanted signal.",
     ],
   },
   "17.13": {
@@ -3060,6 +4276,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Aout = f(Ain), the output envelope as a function of the input envelope",
     ],
+    useCases: [
+      "Extracting the AM-AM curve of a power amplifier from a swept-power measurement to build a digital predistortion model.",
+      "Choosing the input drive level of a power amplifier so its gain compression stays within the limit for the waveform.",
+    ],
   },
   "17.14": {
     summary: "AM-PM distortion is the change in output phase as a function of input amplitude. A varying envelope produces phase modulation at the output, even when the phase of the input is constant.",
@@ -3071,6 +4291,10 @@ const TOPIC_DETAILS = {
     formula: [
       "phase_out = g(Ain), the output phase as a function of the input envelope",
     ],
+    useCases: [
+      "Checking how much phase shift a power amplifier adds as its envelope rises, before tuning a polar or envelope-tracking transmitter.",
+      "Including AM-PM in a power amplifier model to predict constellation rotation in an OFDM transmitter.",
+    ],
   },
   "17.15": {
     summary: "Memory effects are nonlinear distortions that depend on past signal values, not only on the instantaneous input. They appear when thermal, bias-circuit, or trapping time constants are comparable to the time variation of a wideband modulated signal.",
@@ -3079,6 +4303,10 @@ const TOPIC_DETAILS = {
       "Sources include bias-network time constants, thermal changes in the device, and charge trapping.",
       "Memory polynomial or Volterra models describe these effects, and envelope-based predistortion can correct them.",
     ],
+    useCases: [
+      "Fitting a memory polynomial to the measured output of a power amplifier driven with a wideband modulated signal.",
+      "Deciding whether bias-network and self-heating memory must be modeled before starting digital predistortion development.",
+    ],
   },
   "17.16": {
     summary: "Spectral regrowth is the widening of a modulated signal's spectrum caused by nonlinear distortion. Energy spreads into adjacent channels, where standards limit it.",
@@ -3086,6 +4314,10 @@ const TOPIC_DETAILS = {
       "It comes from intermodulation products around the modulated carrier, mainly from third-order and higher-order terms.",
       "It is measured as adjacent channel power ratio (ACPR) or adjacent channel leakage ratio (ACLR), in dBc.",
       "It is reduced by backing off the input power, by linearization such as digital predistortion, or by a more linear device.",
+    ],
+    useCases: [
+      "Checking the adjacent-channel power ratio of an LTE transmitter after a change in PA bias or drive level.",
+      "Setting the back-off of a power amplifier so that spectral regrowth stays inside the adjacent-channel emission mask.",
     ],
   },
   "17.17": {
@@ -3100,6 +4332,10 @@ const TOPIC_DETAILS = {
       "Two-tone SFDR (dB) = (2/3) x (IIP3 - Pnoise), with IIP3 and Pnoise in dBm",
     ],
     example: "A receiver with IIP3 = +5 dBm and an input-referred noise floor of -100 dBm has SFDR = (2/3) x (5 - (-100)) = 70 dB.",
+    useCases: [
+      "Defining a receiver's dynamic range from its sensitivity and blocker compression points to set the AGC range.",
+      "Comparing spurious-free dynamic range of two ADC and front-end combinations for a wideband receiver.",
+    ],
   },
   "18.1": {
     summary: "A low-pass filter passes signals below a cutoff frequency and attenuates signals above it. In RF chains it suppresses harmonics and out-of-band products from transmitters and mixers.",
@@ -3112,6 +4348,10 @@ const TOPIC_DETAILS = {
       "Resonance of one LC pair: f0 = 1 / (2 x pi x sqrt(L x C))",
     ],
     example: "A 10 nH inductor and a 10 pF capacitor resonate at 1 / (2 x pi x sqrt(10e-9 x 10e-12)) = 503 MHz.",
+    useCases: [
+      "Adding a low-pass filter after the power amplifier in a 2.4 GHz transmitter to reduce second and third harmonic emissions.",
+      "Choosing a low-pass filter for the anti-alias stage before a sampling ADC in a receiver IF chain.",
+    ],
   },
   "18.2": {
     summary: "A high-pass filter passes signals above a cutoff frequency and attenuates signals below it. It blocks DC and low-frequency interference, such as power-supply noise, from RF stages.",
@@ -3119,6 +4359,10 @@ const TOPIC_DETAILS = {
       "The basic ladder uses series capacitors and shunt inductors. This is the dual of the low-pass ladder.",
       "A low-pass prototype becomes a high-pass by replacing each inductor with a capacitor and each capacitor with an inductor, with values scaled to the cutoff.",
       "The passband starts at the cutoff frequency and extends to the top of the band of interest.",
+    ],
+    useCases: [
+      "Blocking DC and low-frequency leakage at the input of a GNSS receiver while passing the L1 band.",
+      "Removing mains-frequency hum and low-frequency noise from the front end of a wideband sensing receiver.",
     ],
   },
   "18.3": {
@@ -3133,6 +4377,10 @@ const TOPIC_DETAILS = {
       "Loaded Q = f0 / BW (3 dB bandwidth)",
     ],
     example: "A 2.4 GHz filter with 80 MHz 3 dB bandwidth has Q = 2400 / 80 = 30 and a fractional bandwidth of 3.3 percent.",
+    useCases: [
+      "Selecting a preselect filter for a cellular receiver that passes its downlink band and rejects out-of-band blockers.",
+      "Defining the passband of an ISM-band transmitter filter so its output stays inside the 2.4 GHz band.",
+    ],
   },
   "18.4": {
     summary: "A band-stop (notch) filter rejects a band of frequencies and passes the frequencies on either side. It removes a known interferer, such as a nearby strong transmitter, while keeping the wanted band.",
@@ -3143,6 +4391,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Notch frequency: f0 = 1 / (2 x pi x sqrt(L x C))",
+    ],
+    useCases: [
+      "Placing a notch on a nearby broadcast signal that desensitizes an LTE receiver.",
+      "Suppressing a co-located Wi-Fi transmitter's leakage at the input of a GPS receiver with a notch filter.",
     ],
   },
   "18.5": {
@@ -3157,6 +4409,10 @@ const TOPIC_DETAILS = {
       "Roll-off beyond cutoff = 20 x N dB per decade",
     ],
     example: "At twice the cutoff frequency, a 3rd-order Butterworth gives |H|^2 = 1 / (1 + 2^6) = 1 / 65, which is about -18.1 dB.",
+    useCases: [
+      "Choosing a maximally flat Butterworth response for a reference-chain filter where passband gain flatness matters more than edge steepness.",
+      "Using a Butterworth low-pass as a simple anti-alias filter in a measurement front end.",
+    ],
   },
   "18.6": {
     summary: "A Chebyshev filter has equal ripple across the passband and a steeper roll-off than a Butterworth filter of the same order. The cost is passband ripple, which the design sets.",
@@ -3170,6 +4426,10 @@ const TOPIC_DETAILS = {
       "|H(w)|^2 = 1 / (1 + eps^2 x TN(w / wc)^2)",
     ],
     example: "For 0.5 dB ripple, eps^2 = 10^0.05 - 1 = 0.122, so eps = 0.349.",
+    useCases: [
+      "Specifying a Chebyshev band-pass for a channel-select filter that needs a steeper roll-off than a Butterworth filter of the same order.",
+      "Choosing passband ripple for a Chebyshev filter in a cellular front end when the passband loss budget allows it.",
+    ],
   },
   "18.7": {
     summary: "An elliptic (Cauer) filter has equal ripple in both the passband and the stopband. It gives the sharpest transition for a given order, at the cost of ripple in both bands and a more involved design.",
@@ -3177,6 +4437,10 @@ const TOPIC_DETAILS = {
       "Transmission zeros placed in the stopband create the sharp transition.",
       "It meets a given selectivity with a lower order than Butterworth or Chebyshev filters.",
       "Its element values are sensitive to tolerances, so tuning or careful yield analysis is usually needed.",
+    ],
+    useCases: [
+      "Designing a low-order elliptic filter for a crowded band where a sharp transition must fit in a small size.",
+      "Using an elliptic low-pass to reject a close-in harmonic that a Chebyshev design would let through.",
     ],
   },
   "18.8": {
@@ -3186,6 +4450,10 @@ const TOPIC_DETAILS = {
       "The phase response is nearly linear in the passband, so the group delay is nearly constant.",
       "Selectivity is poor for the same order, so more poles are needed to reject nearby channels.",
     ],
+    useCases: [
+      "Choosing a Bessel low-pass for a pulsed radar receiver where pulse edges must keep their shape.",
+      "Using a Bessel filter in a data path where group delay variation would distort the symbols of a digital signal.",
+    ],
   },
   "18.9": {
     summary: "A coupled-resonator filter links several resonators through coupling elements such as irises, probes, or capacitors. The coupling pattern sets the bandwidth and the response shape.",
@@ -3193,6 +4461,10 @@ const TOPIC_DETAILS = {
       "The coupling strength between adjacent resonators sets the bandwidth. Tuning adjusts these couplings.",
       "The approach is common in cavity, dielectric, and planar (microstrip or hairpin) filters.",
       "The response is usually described with a coupling matrix (topic 18.19).",
+    ],
+    useCases: [
+      "Designing a high-order cavity or coaxial band-pass filter for a base-station duplexer.",
+      "Selecting the coupling topology for a four-pole band-pass filter in a satellite receiver.",
     ],
   },
   "18.10": {
@@ -3206,6 +4478,10 @@ const TOPIC_DETAILS = {
       "Quarter-wave length: L = c / (4 x f0 x sqrt(eps_eff))",
     ],
     example: "At 2.4 GHz on a substrate with eps_eff = 3.0, a quarter wave is 3e8 / (4 x 2.4e9 x sqrt(3.0)) = 0.0180 m, or 18.0 mm.",
+    useCases: [
+      "Building a microstrip band-pass filter for a 5 GHz access point using stubs instead of chip inductors and capacitors.",
+      "Designing a distributed low-pass filter for a PCB-based transmitter where chip components add too much parasitic loss.",
+    ],
   },
   "18.11": {
     summary: "A microstrip filter is built on a PCB with a conductor trace over a ground plane. It uses coupled lines, stubs, or hairpin resonators, which keeps cost and size low.",
@@ -3213,6 +4489,10 @@ const TOPIC_DETAILS = {
       "Dimensions depend on substrate height, dielectric constant, and trace width.",
       "Loss is higher than in cavity filters because of conductor and substrate loss.",
       "Designers usually check the response with EM simulation, since fabrication tolerances shift the response.",
+    ],
+    useCases: [
+      "Laying out a hairpin band-pass filter on the same PCB as a Wi-Fi front end to avoid a separate filter component.",
+      "Tuning an edge-coupled microstrip filter on a prototype board after measuring its response.",
     ],
   },
   "18.12": {
@@ -3222,6 +4502,10 @@ const TOPIC_DETAILS = {
       "Cavity filters are bulkier and heavier than planar, acoustic, or ceramic filters.",
       "They are tuned by adjusting screws or posts.",
     ],
+    useCases: [
+      "Specifying a cavity band-pass filter for a base-station receiver that must reject a nearby transmitter.",
+      "Choosing a cavity filter for a high-power repeater where low insertion loss and high power handling are required.",
+    ],
   },
   "18.13": {
     summary: "A surface acoustic wave (SAW) filter converts an electrical signal into an acoustic wave on a piezoelectric substrate and back, using interdigital transducers. It is small and widely used in phone front ends.",
@@ -3229,6 +4513,10 @@ const TOPIC_DETAILS = {
       "Acoustic wave velocity on common substrates is roughly 3000 to 4000 m/s, so the device is far smaller than an electromagnetic resonator at the same frequency.",
       "Unverified: the upper frequency limit for practical SAW phone filters. It depends on the process and substrate.",
       "Insertion loss is higher than in BAW or cavity filters at the same frequency.",
+    ],
+    useCases: [
+      "Choosing a SAW filter for the preselect stage of a handheld phone where size and cost rule out cavity filters.",
+      "Checking the center frequency drift of a SAW filter in an outdoor device that sees a wide temperature range.",
     ],
   },
   "18.14": {
@@ -3241,6 +4529,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Half-wave thickness resonance: f = v / (2 x t), with v the acoustic velocity in the film and t the film thickness",
     ],
+    useCases: [
+      "Selecting a BAW filter for the band-select stage of a mobile phone duplexer near 2 GHz.",
+      "Designing a small high-frequency filter where the insertion loss of a SAW device at the target frequency is too high.",
+    ],
   },
   "18.15": {
     summary: "A ceramic filter uses resonators made from a high-permittivity ceramic block. It is compact and low in cost, and it is used at IF and some RF bands in consumer equipment.",
@@ -3252,6 +4544,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Quarter-wave resonator length in the ceramic: L = c / (4 x f0 x sqrt(eps_r))",
     ],
+    useCases: [
+      "Specifying a ceramic filter for an IF stage in a consumer radio receiver.",
+      "Choosing a low-cost ceramic band-pass filter for a cordless phone or FM tuner.",
+    ],
   },
   "18.16": {
     summary: "A dielectric resonator filter uses a high-permittivity ceramic puck inside a metal enclosure. The puck stores the field, giving high Q in a smaller volume than an air-filled cavity.",
@@ -3260,6 +4556,10 @@ const TOPIC_DETAILS = {
       "The temperature coefficient of the ceramic must be controlled in the design.",
       "It is used in base stations and satellite equipment.",
     ],
+    useCases: [
+      "Building a dielectric resonator filter for a microwave link radio that needs higher Q than a ceramic filter provides.",
+      "Tuning the screws of a dielectric resonator filter after assembly in its metal enclosure.",
+    ],
   },
   "18.17": {
     summary: "A tunable filter changes its center frequency or bandwidth under electrical control. It lets one front end cover several bands without a separate filter for each band.",
@@ -3267,6 +4567,10 @@ const TOPIC_DETAILS = {
       "Tuning elements include varactors, MEMS switches, ferrite or YIG resonators, and mechanical tuners.",
       "Tuning usually adds insertion loss and limits power handling.",
       "A calibration table or a tuning loop is needed to hold the center frequency.",
+    ],
+    useCases: [
+      "Using a varactor-tuned filter in a software-defined radio front end that must cover several bands.",
+      "Retuning a preselector when a handset switches between two cellular bands.",
     ],
   },
   "18.18": {
@@ -3280,6 +4584,10 @@ const TOPIC_DETAILS = {
       "Low-pass to bandpass: Omega = (1 / FBW) x (f / f0 - f0 / f), with FBW = BW / f0",
       "Prototype element values g_k come from published tables for the chosen response",
     ],
+    useCases: [
+      "Deriving filter order and element values from a specified passband, rejection, and ripple at the start of a band-pass design.",
+      "Generating a coupling-matrix-based prototype for a cavity filter design in a CAD tool.",
+    ],
   },
   "18.19": {
     summary: "A coupling matrix is a square matrix that holds the couplings between the resonators and the input and output ports of a filter. Its entries determine the filter response, and it is the basis for synthesizing coupled-resonator filters.",
@@ -3287,6 +4595,10 @@ const TOPIC_DETAILS = {
       "For N resonators, the matrix is (N + 2) by (N + 2), because the source and load are included.",
       "Diagonal entries hold the resonator detuning. Off-diagonal entries hold the couplings.",
       "Similarity transforms can rotate the matrix into a physical topology, such as a folded or cross-coupled layout.",
+    ],
+    useCases: [
+      "Checking the coupling matrix of a tuned cavity filter to confirm that the design meets its specified response.",
+      "Using the coupling matrix to work out which iris needs adjustment after measuring a filter response during tuning.",
     ],
   },
   "18.20": {
@@ -3296,6 +4608,10 @@ const TOPIC_DETAILS = {
       "Tight tolerances on high-Q resonators and coupling gaps often limit production yield.",
       "The results set the tuning range and the tolerance budget.",
     ],
+    useCases: [
+      "Estimating how much a filter's center frequency moves with temperature and manufacturing tolerance before releasing the design.",
+      "Ranking which resonator dimensions of a microstrip filter need tight tolerances to hold its band edge.",
+    ],
   },
   "19.1": {
     summary: "An oscillator is a circuit that produces a periodic output without an external input signal. It combines an amplifier with frequency-selective feedback so that the loop sustains oscillation at one frequency.",
@@ -3303,6 +4619,10 @@ const TOPIC_DETAILS = {
       "It needs a gain element, a frequency-selective network (resonator), and feedback.",
       "The resonator sets the output frequency, and nonlinearity or limiting sets the amplitude.",
       "Key specifications are frequency, output power, phase noise, frequency stability, and tuning range.",
+    ],
+    useCases: [
+      "Designing the local oscillator for a superheterodyne receiver that must produce a stable tone without an external input.",
+      "Choosing between a crystal-controlled and a free-running oscillator for the carrier source of a transmitter.",
     ],
   },
   "19.2": {
@@ -3316,6 +4636,10 @@ const TOPIC_DETAILS = {
       "|A x beta| = 1",
       "angle(A x beta) = 0 degrees (mod 360 degrees)",
     ],
+    useCases: [
+      "Checking whether a feedback oscillator prototype will start by verifying the loop gain at the target frequency.",
+      "Using the loop gain and phase conditions to set the feedback ratio in a first-pass oscillator schematic.",
+    ],
   },
   "19.3": {
     summary: "An LC oscillator uses an inductor and a capacitor as the frequency-selective element. The resonant frequency is set by L and C, and active gain compensates the resonator loss.",
@@ -3328,6 +4652,10 @@ const TOPIC_DETAILS = {
       "f0 = 1 / (2 x pi x sqrt(L x C))",
     ],
     example: "With L = 5 nH and C = 2 pF, f0 = 1 / (2 x pi x sqrt(5e-9 x 2e-12)) = 1.59 GHz.",
+    useCases: [
+      "Designing a 2 GHz VCO core from a spiral inductor and varactor tank for a PLL.",
+      "Building a fixed-frequency LC oscillator for a low-cost transmitter that does not use a crystal.",
+    ],
   },
   "19.4": {
     summary: "A Hartley oscillator uses a tapped inductor in its resonant tank, with the amplifier output at one end of the coil, the amplifier input at the other end, and the tap at the common (ground, emitter, or source) terminal. The frequency depends on the total inductance.",
@@ -3338,6 +4666,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "f0 = 1 / (2 x pi x sqrt((L1 + L2) x C)), ignoring mutual coupling",
+    ],
+    useCases: [
+      "Choosing a Hartley topology for a low-frequency transmitter oscillator where a tapped coil is easy to build.",
+      "Building the oscillator of a prototype HF transmitter around a tapped-coil tank.",
     ],
   },
   "19.5": {
@@ -3351,6 +4683,10 @@ const TOPIC_DETAILS = {
       "Ceq = C1 x C2 / (C1 + C2)",
     ],
     example: "With L = 100 nH, C1 = 100 pF, and C2 = 100 pF, Ceq = 50 pF and f0 = 1 / (2 x pi x sqrt(100e-9 x 50e-12)) = 71.2 MHz.",
+    useCases: [
+      "Selecting a Colpitts oscillator for a VHF signal source where a capacitive feedback tap is easier to build than a tapped inductor.",
+      "Setting the capacitor ratio in a Colpitts oscillator to control how much feedback the transistor receives.",
+    ],
   },
   "19.6": {
     summary: "A crystal oscillator uses a quartz crystal as the frequency-selective element. The crystal's very high Q gives much tighter frequency stability than an LC oscillator, and a temperature-compensated crystal oscillator (TCXO) is more stable still.",
@@ -3359,6 +4695,10 @@ const TOPIC_DETAILS = {
       "The series and parallel resonances are close together. A parallel-resonant crystal depends on the load capacitance.",
       "Unverified: the practical upper frequency for a fundamental-mode crystal, commonly quoted as about 30 to 50 MHz. Higher frequencies use overtone modes.",
     ],
+    useCases: [
+      "Choosing a crystal oscillator for the clock or carrier of a Bluetooth radio, where frequency accuracy matters.",
+      "Specifying a TCXO or crystal reference for a GNSS receiver that needs tight frequency stability.",
+    ],
   },
   "19.7": {
     summary: "A dielectric resonator oscillator (DRO) uses a ceramic dielectric resonator as its frequency element. At microwave frequencies it gives higher Q than planar LC tanks, with good phase noise in a compact size.",
@@ -3366,6 +4706,10 @@ const TOPIC_DETAILS = {
       "Unloaded Q is in the thousands, much higher than a planar LC tank.",
       "The frequency is set by the resonator dimensions and permittivity. It can be trimmed slightly by a coupling loop or a varactor.",
       "Used in radar, microwave links, and local oscillator sources.",
+    ],
+    useCases: [
+      "Building a stable 10 GHz source for a radar or point-to-point microwave link using a dielectric resonator oscillator.",
+      "Choosing a DRO over a PLL-locked VCO when low phase noise at a microwave carrier is needed.",
     ],
   },
   "19.8": {
@@ -3379,6 +4723,10 @@ const TOPIC_DETAILS = {
       "f_out = f0 + Kvco x Vtune (linear approximation)",
     ],
     example: "With Kvco = 50 MHz/V, a change in Vtune from 1 V to 3 V shifts the output by 50 x 2 = 100 MHz.",
+    useCases: [
+      "Designing the VCO for an LTE synthesizer and setting its tuning range to cover every channel in the band.",
+      "Measuring the tuning gain (Kvco) of a VCO to set the loop bandwidth of the PLL that controls it.",
+    ],
   },
   "19.9": {
     summary: "A negative-resistance oscillator uses an active device whose port presents a negative resistance at the frequency of interest. A resonator connected to that port cancels its losses and starts oscillation.",
@@ -3391,6 +4739,10 @@ const TOPIC_DETAILS = {
       "Oscillation condition: Z_device(w, A) + Z_resonator(w) = 0",
       "Start-up condition: |R_neg| > R_loss",
     ],
+    useCases: [
+      "Designing a reflection-type oscillator at 24 GHz using a negative-resistance transistor and a resonator.",
+      "Using a one-port negative-resistance design for a millimeter-wave sensor source.",
+    ],
   },
   "19.10": {
     summary: "Startup is the period in which the oscillator amplitude grows from noise to its steady-state level, with the small-signal loop gain above 1 during growth. The amplitude then settles where the large-signal gain falls to 1.",
@@ -3398,6 +4750,10 @@ const TOPIC_DETAILS = {
       "Thermal noise at the resonant frequency seeds the growth.",
       "Startup is slower for a higher resonator Q, because the stored energy is larger.",
       "The active device nonlinearity sets the final amplitude.",
+    ],
+    useCases: [
+      "Checking that an oscillator starts reliably over temperature and supply variation before a product release.",
+      "Choosing the bias point so the small-signal loop gain is high enough for oscillation to grow from noise.",
     ],
   },
   "19.11": {
@@ -3411,6 +4767,10 @@ const TOPIC_DETAILS = {
       "Stability (ppm) = (delta_f / f0) x 10^6",
     ],
     example: "A 10 MHz oscillator that drifts by 50 Hz has a stability of (50 / 10e6) x 10^6 = 5 ppm.",
+    useCases: [
+      "Specifying the allowed drift of a transmitter carrier over temperature for a narrowband channel plan.",
+      "Comparing the long-term drift of a free-running LC oscillator and a crystal oscillator for a long-duration link.",
+    ],
   },
   "19.12": {
     summary: "Phase noise is the random fluctuation of an oscillator's phase, seen in the spectrum as noise sidebands around the carrier. It limits channel selectivity and signal quality in radios and radars.",
@@ -3424,6 +4784,10 @@ const TOPIC_DETAILS = {
       "F is the amplifier noise factor, k is Boltzmann's constant (1.38e-23 J/K), T is temperature in K, Ps is the signal power in W, and fc is the flicker corner frequency",
     ],
     example: "With F = 2, T = 290 K, Ps = 10 mW, f0 = 1 GHz, QL = 10, fm = 1 MHz, and fc = 0: L = 10 x log10[(2 x 1.38e-23 x 290 / 0.02) x (1 + (1e9 / (2 x 10 x 1e6))^2)] = -150 dBc/Hz.",
+    useCases: [
+      "Setting the phase noise requirement of a local oscillator for a 256-QAM receiver so that it does not degrade EVM.",
+      "Checking the close-in phase noise of a local oscillator that limits adjacent-channel performance of a radar.",
+    ],
   },
   "19.13": {
     summary: "Frequency pulling is a shift of an oscillator's frequency caused by a change in its load impedance, such as an output mismatch. The frequency moves toward the resonance of the load.",
@@ -3432,6 +4796,10 @@ const TOPIC_DETAILS = {
       "A buffer amplifier between the oscillator and the load reduces it.",
       "A higher-Q resonator resists pulling. Crystal oscillators are much less affected than LC oscillators.",
     ],
+    useCases: [
+      "Diagnosing a transmitter carrier shift that appears when the antenna VSWR changes during use.",
+      "Adding an isolation buffer between an oscillator and its power amplifier to reduce pulling from load changes.",
+    ],
   },
   "19.14": {
     summary: "Frequency pushing is the change in oscillator frequency caused by a change in supply voltage. Supply noise appears on the output as frequency modulation.",
@@ -3439,6 +4807,10 @@ const TOPIC_DETAILS = {
       "It is expressed as frequency change per volt of supply, in MHz/V or ppm/V.",
       "A regulated bias supply and supply filtering reduce it.",
       "It is measured as a supply step at fixed tuning voltage, with the result recorded as delta f per volt.",
+    ],
+    useCases: [
+      "Checking how much a VCO's frequency moves when the supply regulator ripples, and adding filtering at the supply.",
+      "Designing the supply filter of a PLL-based synthesizer to limit pushing from a switching regulator.",
     ],
   },
   "19.15": {
@@ -3452,6 +4824,10 @@ const TOPIC_DETAILS = {
       "Lock range (approximate) = +/- (w0 / (2 x Q)) x (V_inj / V_osc), in rad/s",
     ],
     example: "With f0 = 1 GHz, Q = 20, and V_inj / V_osc = 0.1, the lock range is about +/- 2.5 MHz, since (2 x pi x 1e9 / 40) x 0.1 / (2 x pi) = 2.5e6 Hz.",
+    useCases: [
+      "Using injection locking to lock a free-running oscillator to a reference in a low-power sensor radio.",
+      "Diagnosing an unexpected lock of a VCO to a nearby signal on a multi-synthesizer board.",
+    ],
   },
   "19.16": {
     summary: "Oscillator tuning changes the output frequency over a set range. It is done with a control voltage on a varactor for fine tuning, or with switched elements for coarse band selection.",
@@ -3460,6 +4836,10 @@ const TOPIC_DETAILS = {
       "The tuning range must cover process, temperature, and voltage variation, not only the target band.",
       "Tuning gain affects phase noise and sensitivity to spurs on the control line.",
     ],
+    useCases: [
+      "Designing the tuning circuit of a VCO in a frequency-hopping radio so it covers the full hop set.",
+      "Using switched capacitor banks for coarse band selection and varactor control for fine tuning in a multi-band VCO.",
+    ],
   },
   "19.17": {
     summary: "Temperature compensation reduces an oscillator's frequency drift with temperature. Methods include low-drift components, a crystal cut with a small temperature coefficient, and a correction voltage from a temperature sensor.",
@@ -3467,6 +4847,10 @@ const TOPIC_DETAILS = {
       "In an analog TCXO, a thermistor or diode network drives a varactor to correct the frequency.",
       "A digital TCXO (DTCXO) applies a stored correction table, usually from a calibration step.",
       "An AT-cut crystal has a near-zero temperature coefficient near room temperature, which keeps its drift small without compensation.",
+    ],
+    useCases: [
+      "Adding a temperature-compensating capacitor or thermistor to an oscillator in an outdoor radio that sees a wide temperature range.",
+      "Specifying a TCXO for a portable device where crystal drift with temperature would exceed its frequency error budget.",
     ],
   },
   "20.1": {
@@ -3481,6 +4865,10 @@ const TOPIC_DETAILS = {
       "f_RF_up = f_LO + f_IF",
     ],
     example: "With f_RF = 2.45 GHz and f_LO = 2.0 GHz, the difference product is 450 MHz and the sum product is 4.45 GHz.",
+    useCases: [
+      "Choosing the IF and LO frequencies of a receiver so that image and spur products fall outside the passband.",
+      "Converting a baseband modulator output up to a 5 GHz carrier using an LO and a mixer.",
+    ],
   },
   "20.2": {
     summary: "Upconversion moves a baseband or IF signal to a higher RF frequency, usually for transmission. A mixer multiplies the IF by the LO, and a filter selects the upper or lower sideband.",
@@ -3494,6 +4882,10 @@ const TOPIC_DETAILS = {
       "Low-side: f_RF = f_LO - f_IF",
     ],
     example: "With f_LO = 3.0 GHz and f_IF = 200 MHz, the high-side output is 3.2 GHz and the low-side output is 2.8 GHz.",
+    useCases: [
+      "Designing the transmit chain of a Wi-Fi radio in which an IQ modulator output is mixed up to the 5 GHz band.",
+      "Checking the output spectrum of an upconverter for LO leakage and image products after an LO frequency change.",
+    ],
   },
   "20.3": {
     summary: "Downconversion moves an RF signal to a lower IF or to baseband, where it is easier to filter and digitize. Receivers apply it after the LNA.",
@@ -3507,6 +4899,10 @@ const TOPIC_DETAILS = {
       "Image (for an RF above the LO): f_image = f_LO - f_IF",
     ],
     example: "With f_RF = 2.45 GHz, f_LO = 2.0 GHz, and f_IF = 450 MHz, the image is at 2.0 - 0.45 = 1.55 GHz.",
+    useCases: [
+      "Designing the receive chain of a direct-conversion receiver that brings the RF signal to baseband right after the LNA.",
+      "Choosing an IF frequency and filter for a downconverter that feeds a sampling ADC.",
+    ],
   },
   "20.4": {
     summary: "Heterodyne mixing converts an input signal to a fixed intermediate frequency (IF) by mixing it with a local oscillator that tracks the input. The superheterodyne receiver is built on this method.",
@@ -3514,6 +4910,10 @@ const TOPIC_DETAILS = {
       "The IF stays fixed as the input tunes, because the LO moves with the input.",
       "A fixed IF lets the receiver use high-Q IF filters and fixed-tuned amplifiers.",
       "High-performance receivers often use two or more conversion stages.",
+    ],
+    useCases: [
+      "Building a superheterodyne receiver with a fixed IF so that the IF filter can be a high-Q crystal or ceramic device.",
+      "Choosing a tracking LO that converts a swept RF input to a fixed IF in a spectrum analyzer.",
     ],
   },
   "20.5": {
@@ -3523,6 +4923,10 @@ const TOPIC_DETAILS = {
       "It draws DC power, and it adds more noise than a passive mixer.",
       "Headroom is limited, so linearity is often lower than in a passive mixer at the same power.",
     ],
+    useCases: [
+      "Using an active mixer in a low-power receiver where conversion gain relaxes the requirements on the IF amplifier.",
+      "Choosing an active mixer for a front end that must drive a moderate load without a separate IF buffer.",
+    ],
   },
   "20.6": {
     summary: "A passive mixer uses diodes or switches driven by the LO, with no DC power. It has conversion loss, but its linearity and noise figure are good.",
@@ -3530,6 +4934,10 @@ const TOPIC_DETAILS = {
       "Unverified: typical conversion loss for diode ring mixers, commonly quoted as about 5 to 8 dB. The exact value depends on the design and LO drive.",
       "Unverified: the LO drive level for good switching, commonly quoted as about +7 dBm or more.",
       "It suits receivers where linearity and low power draw matter more than gain.",
+    ],
+    useCases: [
+      "Choosing a passive double-balanced diode mixer for the input of a high-linearity receiver in a test instrument.",
+      "Selecting a passive mixer for a battery-constrained design where zero DC power draw is preferred.",
     ],
   },
   "20.7": {
@@ -3539,6 +4947,10 @@ const TOPIC_DETAILS = {
       "The other feedthrough still passes, so filtering is still needed.",
       "It is common in receivers and upconverters.",
     ],
+    useCases: [
+      "Using a single-balanced mixer in a low-cost upconverter where LO feedthrough at the RF port is acceptable.",
+      "Choosing a single-balanced mixer to cancel one of the feedthrough paths at the IF port of a receiver.",
+    ],
   },
   "20.8": {
     summary: "A double-balanced mixer uses two balanced stages, typically a four-diode ring, to cancel both LO and RF feedthrough at the IF port. It has the best isolation of the common passive mixers.",
@@ -3546,6 +4958,10 @@ const TOPIC_DETAILS = {
       "Unverified: isolation between ports, commonly quoted as 30 dB or more. The value depends on the baluns and the device match.",
       "Baluns or transformers at each port add loss and limit the bandwidth.",
       "Mixing products of the LO and RF harmonics still reach the IF port, so filtering is still needed.",
+    ],
+    useCases: [
+      "Choosing a double-balanced diode ring mixer for a spectrum analyzer front end where port isolation matters.",
+      "Using a double-balanced mixer in a transmitter to suppress LO leakage at the RF output.",
     ],
   },
   "20.9": {
@@ -3559,6 +4975,10 @@ const TOPIC_DETAILS = {
       "Voltage conversion gain (ideal hard switching, differential output) = (2 / pi) x gm x RL",
     ],
     example: "With gm = 50 mA/V and RL = 200 ohm, the gain is (2 / pi) x 0.05 x 200 = 6.37 V/V, or 16.1 dB.",
+    useCases: [
+      "Designing the active mixer inside a direct-conversion receiver or quadrature modulator as a Gilbert cell.",
+      "Setting the tail current of a Gilbert cell to trade conversion gain against linearity and power draw.",
+    ],
   },
   "20.10": {
     summary: "An image-rejection mixer suppresses the image frequency using two mixers with quadrature LO signals and a 90 degree phase shift in one path. It passes one sideband without a sharp image filter.",
@@ -3571,6 +4991,10 @@ const TOPIC_DETAILS = {
       "IRR = (1 + 2 x g x cos(phi) + g^2) / (1 - 2 x g x cos(phi) + g^2), where g is the gain ratio and phi is the phase error in radians",
     ],
     example: "With g = 1 and a 2 degree phase error, cos(2 degrees) = 0.9993908, so IRR = 3.9987817 / 0.0012183 = 3282, or about 35.2 dB.",
+    useCases: [
+      "Building a low-IF receiver that suppresses the image with a quadrature mixer pair instead of an image-reject filter.",
+      "Tuning the phase and gain balance of an image-reject mixer after measuring image rejection on the bench.",
+    ],
   },
   "20.11": {
     summary: "Conversion gain is the ratio of IF output power to RF input power, in dB. Active mixers can have positive conversion gain, while passive mixers always have conversion loss.",
@@ -3582,6 +5006,10 @@ const TOPIC_DETAILS = {
       "Conversion gain (dB) = 10 x log10(P_IF_out / P_RF_in)",
     ],
     example: "With an RF input of -20 dBm and an IF output of -14 dBm, the conversion gain is +6 dB.",
+    useCases: [
+      "Setting the IF amplifier gain of a receiver once the mixer conversion gain is known.",
+      "Comparing two mixer candidates for a receiver by their conversion gain at the planned LO drive level.",
+    ],
   },
   "20.12": {
     summary: "Conversion loss is the drop in signal power from RF input to IF output in a passive mixer, written as a positive dB number. It draws directly on the receiver noise and gain budget.",
@@ -3593,6 +5021,10 @@ const TOPIC_DETAILS = {
       "Conversion loss (dB) = P_RF_in (dBm) - P_IF_out (dBm)",
     ],
     example: "With an RF input of -10 dBm and an IF output of -16 dBm, the conversion loss is -10 - (-16) = 6 dB.",
+    useCases: [
+      "Entering the conversion loss of a passive mixer as a line item in the receiver link budget.",
+      "Deciding whether a passive mixer's conversion loss is acceptable before adding an LNA in front of it.",
+    ],
   },
   "20.13": {
     summary: "Mixer noise figure (NF) measures how much the mixer lowers the signal-to-noise ratio. An active mixer adds noise from its transistors.",
@@ -3604,6 +5036,10 @@ const TOPIC_DETAILS = {
     formula: [
       "SSB NF = DSB NF + 3 dB",
     ],
+    useCases: [
+      "Calculating the receiver noise figure when the mixer follows an LNA with limited gain.",
+      "Comparing the noise figure of an active and a passive mixer for a front end that sets receiver sensitivity.",
+    ],
   },
   "20.14": {
     summary: "Local oscillator (LO) leakage is LO power that passes through the mixer to the RF or IF port. It can radiate from the antenna or land on the IF path.",
@@ -3613,6 +5049,10 @@ const TOPIC_DETAILS = {
       "Balanced layout, DC offset correction, and filtering reduce the effect.",
       "In a direct-conversion receiver, LO leakage that reaches the RF port can reflect and self-mix with the LO, producing a DC offset at the IF output.",
     ],
+    useCases: [
+      "Measuring LO feedthrough at the antenna port of a transceiver and comparing it with the spurious emission limit.",
+      "Adding a DC offset trim to a direct-conversion transmitter to reduce carrier leakage from the LO.",
+    ],
   },
   "20.15": {
     summary: "Mixer linearity describes how well the output stays proportional to the input. It is measured with input P1dB and IIP3, and nonlinearity creates spurious products and intermodulation, especially with strong blockers.",
@@ -3620,6 +5060,10 @@ const TOPIC_DETAILS = {
       "Input P1dB and IIP3 are the common specifications, with the same meaning as for amplifiers.",
       "Passive mixers with strong LO drive often have higher IIP3 than active mixers.",
       "Raising the LO drive generally improves passive mixer linearity, up to a limit.",
+    ],
+    useCases: [
+      "Setting the input P1dB and IIP3 of a mixer for a receiver where a strong blocker sits near the LO frequency.",
+      "Choosing an LO drive level to improve mixer linearity in a receiver with a strong adjacent blocker.",
     ],
   },
   "20.16": {
@@ -3633,6 +5077,10 @@ const TOPIC_DETAILS = {
       "f_spur = |m x f_RF - n x f_LO|, with m and n integers",
     ],
     example: "With f_RF = 2.45 GHz and f_LO = 2.0 GHz, the 2 x 2 product is at |2 x 2.45 - 2 x 2.0| = 0.9 GHz.",
+    useCases: [
+      "Producing a spur chart for a receiver front end to check which mixing products land in the channel.",
+      "Choosing IF and LO frequencies so the mixing spurs of an RF input avoid a wanted channel.",
+    ],
   },
   "20.17": {
     summary: "A harmonic mixer uses the nth harmonic of the LO, so the LO can run at a lower frequency. The needed harmonic is generated inside the mixer.",
@@ -3645,6 +5093,10 @@ const TOPIC_DETAILS = {
       "f_IF = |f_RF - n x f_LO|",
     ],
     example: "With f_RF = 40 GHz, f_LO = 9.5 GHz, and n = 4, the IF is |40 - 4 x 9.5| = |40 - 38| = 2 GHz.",
+    useCases: [
+      "Using a harmonic mixer in a millimeter-wave spectrum analyzer where the LO source is limited to a lower frequency.",
+      "Designing a mixer stage that uses the second LO harmonic to downconvert a 60 GHz-band signal with a lower-frequency synthesizer.",
+    ],
   },
   "20.18": {
     summary: "A subharmonic mixer is driven by an LO at a fraction of the frequency needed for mixing, typically one half. The mixer generates the required harmonic internally.",
@@ -3657,6 +5109,10 @@ const TOPIC_DETAILS = {
       "f_IF = |f_RF - n x f_sub|, where f_sub is the LO input frequency",
     ],
     example: "With f_RF = 40 GHz, f_sub = 19 GHz, and n = 2, the IF is |40 - 2 x 19| = 2 GHz.",
+    useCases: [
+      "Building a millimeter-wave receiver that uses a half-frequency LO to avoid a high-frequency synthesizer.",
+      "Choosing a subharmonic mixer for a test setup where the available LO source tops out below the RF band.",
+    ],
   },
   "21.1": {
     summary: "A phase-locked loop (PLL) is a feedback system that forces an output oscillator to track the phase of a reference signal. Its core blocks are a phase detector, a loop filter, a voltage-controlled oscillator (VCO), and a feedback divider.",
@@ -3670,6 +5126,10 @@ const TOPIC_DETAILS = {
       "f_out = N x f_ref (locked, integer-N loop)",
     ],
     example: "With a 25 MHz reference and N = 144, the output is 144 x 25 MHz = 3600 MHz, or 3.6 GHz.",
+    useCases: [
+      "Partitioning a frequency synthesizer LO into phase detector, charge pump, loop filter, VCO, and divider blocks before selecting parts.",
+      "Explaining to firmware engineers how the divider ratio sets the channel spacing of a tuned receiver LO.",
+    ],
   },
   "21.2": {
     summary: "A phase detector outputs a signal that depends on the phase difference between two inputs. It is the sensing element of a PLL, and its gain sets part of the loop gain.",
@@ -3683,6 +5143,10 @@ const TOPIC_DETAILS = {
       "XOR detector gain: K_pd = V_DD / pi (volts per radian, for a 0 to V_DD output)",
     ],
     example: "With V_DD = 1.8 V, K_pd = 1.8 / 3.1416 = 0.57 V per radian.",
+    useCases: [
+      "Choosing between an XOR and a sequential detector for a PLL that must lock from a cold start at an unknown frequency error.",
+      "Estimating the loop gain contribution of a mixer-based phase detector when sizing the loop filter for a reference-locked oscillator.",
+    ],
   },
   "21.3": {
     summary: "A phase-frequency detector (PFD) compares both phase and frequency. It has UP and DOWN outputs that tell the charge pump to raise or lower the VCO control voltage.",
@@ -3691,6 +5155,10 @@ const TOPIC_DETAILS = {
       "The width of each output pulse equals the phase error, so the average charge pump current is proportional to the phase error.",
       "Because it responds to frequency error, a PFD can pull the loop in from a large starting frequency offset, where an XOR detector cannot.",
       "A reset delay avoids a dead zone at small phase errors, but the delay adds noise and must be traded off in the design.",
+    ],
+    useCases: [
+      "Using a PFD in a synthesizer so the loop can pull in a large start-up frequency error that a pure phase detector would miss.",
+      "Checking the PFD reset path when a synthesizer locks at the wrong frequency after power-up.",
     ],
   },
   "21.4": {
@@ -3705,6 +5173,10 @@ const TOPIC_DETAILS = {
       "Charge pump gain: K_pd = I_cp / (2 x pi) (amps per radian)",
     ],
     example: "With I_cp = 100 uA, K_pd = 100e-6 / (2 x 3.1416) = 15.9 uA per radian.",
+    useCases: [
+      "Setting charge pump current to match the loop bandwidth target for a reference-locked synthesizer.",
+      "Investigating reference spurs caused by current mismatch between the UP and DOWN charge pump sources.",
+    ],
   },
   "21.5": {
     summary: "The loop filter integrates the charge pump output and sets the loop dynamics, including bandwidth, phase margin, and spur attenuation. Most PLLs use a passive or active low-pass network of resistors and capacitors.",
@@ -3713,6 +5185,10 @@ const TOPIC_DETAILS = {
       "Third- and fourth-order filters add extra poles that attenuate reference spurs, but each extra pole costs phase margin.",
       "The filter components set the loop bandwidth. Resistor thermal noise adds to the output phase noise.",
       "Larger capacitors reduce control-voltage ripple but slow the settling.",
+    ],
+    useCases: [
+      "Designing a third-order passive loop filter for a synthesizer to attenuate reference spurs at the comparison frequency.",
+      "Selecting loop filter component values so the phase margin holds across a VCO tuning range that shifts with temperature.",
     ],
   },
   "21.6": {
@@ -3727,6 +5203,10 @@ const TOPIC_DETAILS = {
       "f_out = f_0 + K_vco x V_ctrl",
     ],
     example: "With f_0 = 3.0 GHz, K_vco = 50 MHz/V, and V_ctrl = 1.2 V, f_out = 3.0 GHz + 60 MHz = 3.06 GHz.",
+    useCases: [
+      "Choosing a VCO with a tuning range wide enough to cover every channel in a multi-band transmitter synthesizer.",
+      "Checking that VCO gain variation over the tuning range keeps loop bandwidth inside the design window in a PLL-based LO.",
+    ],
   },
   "21.7": {
     summary: "A frequency divider reduces the VCO frequency by an integer or fractional factor N, so the PLL can compare it with the reference. The divider sets the frequency multiplication of the loop.",
@@ -3741,6 +5221,10 @@ const TOPIC_DETAILS = {
       "f_out = N x f_ref",
     ],
     example: "A 40 MHz crystal with R = 4 gives f_ref = 10 MHz. With N = 300, f_out = 300 x 10 MHz = 3 GHz.",
+    useCases: [
+      "Selecting a prescaler for a synthesizer that must divide a VCO running above the maximum input rate of the programmable counter.",
+      "Choosing a divide-by-two stage to generate quadrature LO signals for an IQ mixer from a VCO running at twice the carrier frequency.",
+    ],
   },
   "21.8": {
     summary: "An integer-N PLL uses a feedback divider with a whole-number ratio N. Its output is always an integer multiple of the reference, so the channel step equals the reference frequency.",
@@ -3755,6 +5239,10 @@ const TOPIC_DETAILS = {
       "f_out = N x f_ref",
     ],
     example: "With f_ref = 1 MHz and N from 2400 to 2480, the output tunes from 2.400 GHz to 2.480 GHz in 1 MHz steps.",
+    useCases: [
+      "Building a simple LO for a fixed-channel ISM band transmitter where the channel spacing equals the reference frequency.",
+      "Deciding whether an integer-N loop can meet the channel spacing of a narrowband radio before moving to a fractional-N design.",
+    ],
   },
   "21.9": {
     summary: "A fractional-N PLL allows the divide ratio to take non-integer values, so the output can fall between multiples of the reference. It does this by switching the divider between integer values, usually under control of a sigma-delta modulator.",
@@ -3769,6 +5257,10 @@ const TOPIC_DETAILS = {
       "Channel step = f_ref / M",
     ],
     example: "With f_ref = 26 MHz, N = 100, and F/M = 1/8, f_out = 100.125 x 26 MHz = 2603.25 MHz.",
+    useCases: [
+      "Using a fractional-N synthesizer to place LO channels at narrow spacing from a reference that is much coarser than the channel step.",
+      "Choosing fractional-N over integer-N when a radio must hop channels quickly without changing the reference oscillator.",
+    ],
   },
   "21.10": {
     summary: "The loop bandwidth is the frequency range over which the PLL tracks the reference and suppresses VCO noise. It sets the trade-off between reference noise, VCO noise, spurs, and settling time.",
@@ -3778,6 +5270,10 @@ const TOPIC_DETAILS = {
       "Unverified: a common starting point is a loop bandwidth of about 1/10 to 1/20 of the reference frequency. Check this against the loop's phase-margin and spur targets.",
     ],
     example: "For f_ref = 10 MHz, the starting bandwidth from the 1/10 to 1/20 rule is 0.5 MHz to 1 MHz.",
+    useCases: [
+      "Setting loop bandwidth wide enough that a synthesizer follows a frequency-hopping schedule, but narrow enough to filter VCO noise.",
+      "Comparing loop bandwidth against the reference spur offset to decide how much spur filtering a design needs.",
+    ],
   },
   "21.11": {
     summary: "Lock time is the time a PLL takes to reach the target frequency and stay within a stated error band after a frequency step. It depends on loop bandwidth, damping, and the size of the step.",
@@ -3787,6 +5283,10 @@ const TOPIC_DETAILS = {
       "Frequency settling (see 21.12) is the detailed transient. Lock time is the single summary figure.",
       "Large steps can take longer because of slewing limits and cycle slips in the loop.",
     ],
+    useCases: [
+      "Checking whether a frequency-hopping radio's synthesizer settles within the dwell time set by its hopping protocol.",
+      "Estimating lock time for a radar or test-instrument LO that must step frequency quickly between measurement points.",
+    ],
   },
   "21.12": {
     summary: "Frequency settling describes how the output frequency moves from the old value to the new one after a divider or reference change. It is the transient response, including overshoot and ringing.",
@@ -3795,6 +5295,10 @@ const TOPIC_DETAILS = {
       "Settling is measured against a target tolerance band around the final frequency.",
       "Loop filter order and bandwidth set the shape of the settling curve.",
       "In a fractional-N PLL, the divider switching during a step can add spurs to the settling transient.",
+    ],
+    useCases: [
+      "Verifying that a step-frequency radar's LO settles within its phase tolerance before the next pulse is transmitted.",
+      "Measuring synthesizer settling after a channel change to confirm a receiver can start demodulating on time.",
     ],
   },
   "21.13": {
@@ -3809,6 +5313,10 @@ const TOPIC_DETAILS = {
       "Phase margin = 180 deg + phase of G(s) x H(s) at the crossover frequency",
     ],
     example: "If the open-loop phase at crossover is -130 degrees, the phase margin is 180 - 130 = 50 degrees.",
+    useCases: [
+      "Checking phase margin in a synthesizer simulation before building a prototype, so the loop does not ring or oscillate.",
+      "Diagnosing a PLL that oscillates after a loop filter component change by examining the open-loop gain at crossover.",
+    ],
   },
   "21.14": {
     summary: "Reference spurs are discrete tones in the VCO output at offsets equal to the reference frequency and its harmonics. They come from periodic leakage in the charge pump and phase detector, such as UP and DOWN current mismatch.",
@@ -3822,6 +5330,10 @@ const TOPIC_DETAILS = {
       "Spur offset = m x f_ref, where m = 1, 2, 3, ...",
     ],
     example: "For f_ref = 25 MHz, spurs appear at 25 MHz, 50 MHz, and 75 MHz offsets from the carrier.",
+    useCases: [
+      "Diagnosing tones at the reference frequency offset in a receiver's LO spectrum that appear as interference near the channel.",
+      "Adding filtering or lowering loop bandwidth to meet a spur limit in a transmitter's spectral mask.",
+    ],
   },
   "21.15": {
     summary: "Phase noise transfer functions describe how each noise source in a PLL, including the reference, divider, phase detector, and VCO, reaches the output. They show which source dominates at each offset frequency.",
@@ -3835,6 +5347,10 @@ const TOPIC_DETAILS = {
       "Reference-to-output: T(s) = G(s) / (1 + G(s))",
       "VCO-to-output: 1 - T(s)",
     ],
+    useCases: [
+      "Deciding whether the reference oscillator or the VCO dominates output phase noise at a given offset when choosing a reference source.",
+      "Budgeting phase noise contributions from the divider and charge pump for a low-noise LO in a radar.",
+    ],
   },
   "21.16": {
     summary: "A sigma-delta modulator (SDM) produces the rapidly changing integer divide sequence that gives a fractional average divide ratio. Its quantization noise is pushed to high offset frequencies, where the loop filter attenuates it.",
@@ -3843,6 +5359,10 @@ const TOPIC_DETAILS = {
       "The loop filter must suppress the shaped noise before it reaches the output.",
       "A higher-order modulator can make the loop unstable if the divider range is limited.",
       "Patterns in the modulator output create fractional spurs. Dithering breaks these patterns and reduces the spurs.",
+    ],
+    useCases: [
+      "Configuring the sigma-delta modulator order in a fractional-N LO to balance quantization noise against loop filter attenuation.",
+      "Diagnosing fractional spurs in a synthesizer whose sigma-delta sequence produces a periodic pattern.",
     ],
   },
   "21.17": {
@@ -3857,6 +5377,10 @@ const TOPIC_DETAILS = {
       "t_rms = phi_rms / (2 x pi x f_carrier)",
     ],
     example: "A phase jitter of 0.01 rad at 1 GHz gives t_rms = 0.01 / (2 x 3.1416 x 1e9) = 1.6 ps.",
+    useCases: [
+      "Checking the jitter of a reference clock before using it in an ADC or a PLL-based sampling LO, where jitter limits SNR.",
+      "Specifying reference oscillator jitter for a beamforming system where timing error degrades the beam pattern.",
+    ],
   },
   "21.18": {
     summary: "PLL noise optimization sets the reference frequency, divide ratio, loop bandwidth, and VCO choice to minimize output phase noise and spurs for a given application. It is a trade-off among in-band noise, VCO noise, and spurs.",
@@ -3871,6 +5395,10 @@ const TOPIC_DETAILS = {
       "PN_norm = normalized in-band noise floor of the PFD and charge pump, in dBc/Hz (a device figure of merit)",
     ],
     example: "Halving N from 200 to 100 lowers the divider's in-band contribution by 20 x log10(2) = 6 dB.",
+    useCases: [
+      "Choosing a higher reference frequency and lower divide ratio to reduce in-band phase noise of a synthesizer in a receiver.",
+      "Trading loop bandwidth, VCO selection, and divider choice during LO design to meet a phase-noise mask for a 5G base station.",
+    ],
   },
   "22.1": {
     summary: "An antenna radiates when charges accelerate, which happens when the current on it changes with time. A steady DC current does not radiate.",
@@ -3879,6 +5407,10 @@ const TOPIC_DETAILS = {
       "A short element carries little radiating current, so it radiates weakly.",
       "Near fields store reactive energy and do not carry power away. Far fields carry radiated power.",
       "A resonant structure concentrates current so it radiates efficiently at one frequency.",
+    ],
+    useCases: [
+      "Explaining why a short stub on a PCB radiates at GHz frequencies, while a DC-biased trace does not.",
+      "Identifying unintended radiation from fast-switching current loops in a wireless sensor board during EMC pre-scan.",
     ],
   },
   "22.2": {
@@ -3889,6 +5421,10 @@ const TOPIC_DETAILS = {
       "Bandwidth is the frequency range over which the other parameters stay within specification.",
       "Gain, directivity, and efficiency are linked (see 22.4 to 22.6).",
     ],
+    useCases: [
+      "Writing the antenna section of a module datasheet request that lists gain, efficiency, impedance, and polarization.",
+      "Comparing two candidate antennas for a handheld device by their gain, efficiency, and bandwidth figures.",
+    ],
   },
   "22.3": {
     summary: "A radiation pattern is a plot of radiated power or field strength against direction. It shows where an antenna sends and receives energy.",
@@ -3897,6 +5433,10 @@ const TOPIC_DETAILS = {
       "The main lobe points in the direction of maximum radiation. Side lobes and back lobes are smaller.",
       "Half-power beamwidth (HPBW) is the angle between the two directions where the power is half (-3 dB) of the maximum.",
       "A dipole has an omnidirectional pattern in the azimuth plane, perpendicular to its axis.",
+    ],
+    useCases: [
+      "Measuring the azimuth pattern of a base-station antenna to confirm the sector coverage matches the site plan.",
+      "Choosing a directional antenna whose pattern has low gain behind the front to reduce interference from a nearby transmitter.",
     ],
   },
   "22.4": {
@@ -3913,6 +5453,10 @@ const TOPIC_DETAILS = {
       "G (dBi) = G (dBd) + 2.15",
     ],
     example: "An antenna with 10 dBi directivity (linear 10) and 80 percent efficiency has gain 0.8 x 10 = 8, or 10 x log10(8) = 9.0 dBi.",
+    useCases: [
+      "Entering antenna gain in dBi into a link budget for a point-to-point microwave hop.",
+      "Comparing a high-gain panel antenna with a lower-gain omnidirectional antenna for a fixed wireless link.",
+    ],
   },
   "22.5": {
     summary: "Directivity is the ratio of the radiation intensity in one direction to the average intensity over all directions. It describes how well an antenna focuses power, and it ignores losses.",
@@ -3927,6 +5471,10 @@ const TOPIC_DETAILS = {
       "D (approx.) = 41253 / (HPBW_az x HPBW_el), with beamwidths in degrees",
     ],
     example: "A pattern with 30 degree by 30 degree half-power beamwidths has D = 41253 / 900 = 45.8, or 16.6 dBi.",
+    useCases: [
+      "Estimating how much a dish reduces the transmit power needed for a satellite ground station link, before accounting for losses.",
+      "Ranking candidate array designs for direction finding by how sharply each one focuses energy.",
+    ],
   },
   "22.6": {
     summary: "Radiation efficiency is the fraction of the power fed to the antenna that is radiated, rather than lost as heat in the conductors and dielectrics. Mismatch loss at the feed is a separate factor.",
@@ -3940,6 +5488,10 @@ const TOPIC_DETAILS = {
       "e_r = R_rad / (R_rad + R_loss)",
     ],
     example: "With R_rad = 2 ohm and R_loss = 8 ohm, e_r = 2 / 10 = 20 percent.",
+    useCases: [
+      "Deciding whether a small wearable antenna's losses are acceptable, since poor efficiency cuts range even when the match is good.",
+      "Checking whether a lossy ferrite-loaded tag antenna radiates enough power to meet the link requirement.",
+    ],
   },
   "22.7": {
     summary: "Polarization is the orientation of the electric field vector of a radiated wave. The transmit and receive antennas need matched polarization for maximum received power.",
@@ -3953,6 +5505,10 @@ const TOPIC_DETAILS = {
       "Polarization mismatch loss = cos^2(theta)",
     ],
     example: "A 45 degree misalignment between two linear antennas gives cos^2(45) = 0.5, or about 3 dB loss.",
+    useCases: [
+      "Matching a circularly polarized GNSS antenna to its receiver so a linear antenna does not lose half the signal.",
+      "Choosing cross-polarized antennas to reduce coupling between two co-located links.",
+    ],
   },
   "22.8": {
     summary: "Antenna bandwidth is the frequency range over which the antenna meets a stated performance limit, such as VSWR below 2:1, a gain level, or a pattern shape. A bandwidth figure is meaningful only with its performance limit.",
@@ -3966,6 +5522,10 @@ const TOPIC_DETAILS = {
       "Fractional bandwidth = (f_high - f_low) / f_center",
     ],
     example: "A band from 2.40 to 2.48 GHz has a center of 2.44 GHz and a fractional bandwidth of 0.08 / 2.44 = 3.3 percent.",
+    useCases: [
+      "Confirming that an antenna covers every band in a multi-band cellular design before the layout is frozen.",
+      "Selecting a wideband antenna for a software-defined radio that must tune across a range of channels.",
+    ],
   },
   "22.9": {
     summary: "Antenna input impedance is the ratio of voltage to current at the feed terminals. The antenna must match the feed line, usually 50 ohm, for efficient power transfer.",
@@ -3980,6 +5540,10 @@ const TOPIC_DETAILS = {
       "Return loss (dB) = -20 x log10(|Gamma|)",
     ],
     example: "With Z_in = 75 ohm and Z0 = 50 ohm, Gamma = 25 / 125 = 0.2, the return loss is 14 dB, and the VSWR is 1.5.",
+    useCases: [
+      "Measuring input impedance with a VNA to confirm the antenna presents a matching load to the feed line.",
+      "Designing a matching network for an antenna whose feed impedance shifts when it is enclosed in a plastic housing.",
+    ],
   },
   "22.10": {
     summary: "A dipole is two conductors, each about a quarter wavelength long, fed at the center. The half-wave dipole is the standard reference antenna for gain measurements.",
@@ -3993,6 +5557,10 @@ const TOPIC_DETAILS = {
       "Half-wave dipole length (m) = 150 / f (MHz), in free space",
     ],
     example: "A half-wave dipole for 2.4 GHz is 150 / 2400 = 6.25 cm long in free space, so each arm is about 3.1 cm.",
+    useCases: [
+      "Using a half-wave dipole as the reference antenna when calibrating the gain of a test setup.",
+      "Building a simple dipole test antenna for a portable receiver on the bench.",
+    ],
   },
   "22.11": {
     summary: "A monopole is a quarter-wavelength element above a ground plane. Image theory makes it act like half of a dipole, with half the length and half the impedance.",
@@ -4006,6 +5574,10 @@ const TOPIC_DETAILS = {
       "Quarter-wave monopole length (m) = 75 / f (MHz)",
     ],
     example: "A quarter-wave monopole for 900 MHz is 75 / 900 = 0.083 m, or 8.3 cm, long.",
+    useCases: [
+      "Choosing a quarter-wave monopole over a ground plane for a vehicle-mounted radio.",
+      "Laying out a monopole on a handset PCB, where the ground plane size shapes the radiation pattern.",
+    ],
   },
   "22.12": {
     summary: "A loop antenna is a conductor bent into a closed loop, usually small compared with a wavelength. A small loop acts as a magnetic dipole, so its pattern and impedance differ from those of a wire dipole.",
@@ -4014,6 +5586,10 @@ const TOPIC_DETAILS = {
       "A small loop's maximum radiation is along the loop axis, perpendicular to the plane of the loop. It has nulls in the plane of the loop.",
       "Small loops are used as receive antennas in AM radios and in near-field RFID systems.",
       "A loop with circumference near one wavelength radiates much like a dipole and has higher radiation resistance.",
+    ],
+    useCases: [
+      "Designing a small loop antenna for NFC or RFID near-field coupling over a short range.",
+      "Using a loop antenna as a magnetic-field probe during EMC near-field scanning.",
     ],
   },
   "22.13": {
@@ -4028,6 +5604,10 @@ const TOPIC_DETAILS = {
       "Patch length (first estimate, m) = c / (2 x f x sqrt(eps_eff))",
     ],
     example: "At 2.4 GHz with eps_eff = 4.0, L = 3e8 / (2 x 2.4e9 x 2) = 0.031 m, or about 31 mm before the fringing correction.",
+    useCases: [
+      "Building a low-profile patch antenna on a PCB for a Wi-Fi module in a consumer device.",
+      "Designing a patch array for a millimeter-wave radar sensor mounted behind a radome.",
+    ],
   },
   "22.14": {
     summary: "A helical antenna is a wire wound into a helix above a ground plane. In axial mode it radiates along the helix axis with circular polarization.",
@@ -4037,6 +5617,10 @@ const TOPIC_DETAILS = {
       "In normal mode, a small helix radiates linearly polarized energy broadside, with low gain.",
       "Axial-mode helices are used in satellite telemetry and ground-station links.",
     ],
+    useCases: [
+      "Choosing a helical antenna for a satellite link where circular polarization and a wide beamwidth are needed.",
+      "Building a helical antenna for a portable handheld satellite terminal.",
+    ],
   },
   "22.15": {
     summary: "A Yagi-Uda antenna is a driven element with parasitic reflector and director elements. The parasitic elements shape the pattern into a directional beam along the boresight.",
@@ -4045,6 +5629,10 @@ const TOPIC_DETAILS = {
       "The directors are slightly shorter than the driven element and sit in front of it, which adds forward gain.",
       "More directors raise the gain and narrow the beam, with less gain added per element as the count grows.",
       "Unverified: a three-element Yagi typically gives about 6 to 8 dBi of gain. Check the exact figure against a design tool or measurement.",
+    ],
+    useCases: [
+      "Selecting a Yagi for a fixed rooftop antenna or point-to-point link that needs directional gain toward one site.",
+      "Adjusting the reflector and director lengths of a Yagi during a field test to tune its pattern.",
     ],
   },
   "22.16": {
@@ -4060,6 +5648,10 @@ const TOPIC_DETAILS = {
       "A = aperture area (m^2), eta = aperture efficiency",
     ],
     example: "A horn with a 10 cm by 10 cm aperture at 10 GHz (lambda = 0.03 m) and eta = 0.5 has G = 0.5 x 4 x pi x 0.01 / 0.0009 = 70, or 18.4 dBi.",
+    useCases: [
+      "Using a standard gain horn as a reference antenna when measuring the gain of another antenna in an anechoic chamber.",
+      "Feeding a horn from a waveguide in a radar or microwave test system that needs low loss and moderate gain.",
+    ],
   },
   "22.17": {
     summary: "Antenna matching adds a network between the feed line and the antenna that transforms the antenna impedance to the line impedance, usually 50 ohm. It reduces reflection and delivers more power to the radiator.",
@@ -4068,6 +5660,10 @@ const TOPIC_DETAILS = {
       "Matching is usually narrowband. The bandwidth depends on the Q of the matching network.",
       "Losses in the matching network reduce efficiency, so the network should have low loss.",
       "Tune the match on the finished antenna, because the impedance changes with nearby objects and the housing.",
+    ],
+    useCases: [
+      "Adding an L-network between a 50 ohm feed and an antenna whose feed impedance is well away from 50 ohms.",
+      "Retuning the match of a handset antenna after the plastic enclosure changes its impedance.",
     ],
   },
   "22.18": {
@@ -4083,6 +5679,10 @@ const TOPIC_DETAILS = {
       "Far-field distance: r = 2 x D^2 / lambda",
     ],
     example: "A 1 m antenna at 3 GHz (lambda = 0.1 m) has a far-field distance of 2 x 1^2 / 0.1 = 20 m.",
+    useCases: [
+      "Deciding whether to measure an antenna in a near-field scanner or on a far-field range, based on its aperture size and test distance.",
+      "Checking that a radar target lies in the far field before interpreting the antenna's radiation pattern.",
+    ],
   },
   "23.1": {
     summary: "A superheterodyne receiver mixes the RF signal with a local oscillator (LO) to a fixed intermediate frequency (IF), where filtering and amplification are easier. The IF stays the same for every tuned channel.",
@@ -4098,6 +5698,10 @@ const TOPIC_DETAILS = {
       "Image (low-side LO) = f_RF - 2 x f_IF",
     ],
     example: "With f_RF = 2400 MHz, f_IF = 400 MHz, and a low-side LO at 2000 MHz, the image is at 2000 - 400 = 1600 MHz.",
+    useCases: [
+      "Designing a broadcast or cellular receiver that uses a fixed IF so a SAW filter can select the channel.",
+      "Choosing a superheterodyne front end for a spectrum monitor that must reject strong out-of-band signals.",
+    ],
   },
   "23.2": {
     summary: "A direct-conversion (homodyne or zero-IF) receiver mixes the RF signal straight to baseband with an LO at the carrier frequency. It needs no IF filter, but it has DC offset, LO leakage, and I/Q errors.",
@@ -4106,6 +5710,10 @@ const TOPIC_DETAILS = {
       "LO leakage can reach the antenna, reflect, and self-mix into a DC offset at the baseband output.",
       "Even-order distortion and 1/f (flicker) noise affect the low-frequency baseband.",
       "Accurate I/Q matching is needed, because imbalance leaks interference into the wanted signal.",
+    ],
+    useCases: [
+      "Building a low-cost Bluetooth or Wi-Fi receiver that avoids an external IF filter to save board area.",
+      "Planning for DC offset and IQ imbalance when using a direct-conversion front end in a battery-powered sensor.",
     ],
   },
   "23.3": {
@@ -4116,6 +5724,10 @@ const TOPIC_DETAILS = {
       "The IF must be large enough to keep the signal away from DC and the 1/f noise region.",
       "Image rejection depends on tight I/Q balance, and the IF filter must pass the full channel bandwidth.",
     ],
+    useCases: [
+      "Using a low-IF receiver in a Bluetooth radio, where a small IF moves the image out of the wanted channel.",
+      "Choosing a low-IF value so the image can be removed by digital filtering in the baseband.",
+    ],
   },
   "23.4": {
     summary: "A zero-IF receiver is the same architecture as direct conversion, with the LO at the carrier so the wanted channel lands at DC. This note covers the baseband chain that follows the mixer.",
@@ -4124,6 +5736,10 @@ const TOPIC_DETAILS = {
       "DC offset sits on top of the wanted signal and must be removed by AC coupling or a DC-offset loop.",
       "Strong interferers near the channel can saturate the baseband amplifiers.",
       "Even-order distortion (IIP2) matters because it creates products at and near DC.",
+    ],
+    useCases: [
+      "Designing a zero-IF receiver for a single-chip transceiver that uses digital filtering for channel selection.",
+      "Handling LO self-mixing and DC offset in a zero-IF receiver for a narrowband pager.",
     ],
   },
   "23.5": {
@@ -4139,6 +5755,10 @@ const TOPIC_DETAILS = {
       "IRR (dB) = 10 x log10(IRR)",
     ],
     example: "A 1 percent gain error (eps = 0.01) and a 0.01 rad phase error give IRR = 4 / (0.0001 + 0.0001) = 20000, or 43 dB.",
+    useCases: [
+      "Using an image-reject mixer to suppress the image in a low-cost receiver without a high-Q image filter.",
+      "Measuring the image rejection of a receiver front end during production test.",
+    ],
   },
   "23.6": {
     summary: "A software-defined radio (SDR) receiver digitizes the signal early, often right after a wideband front end. Channel selection, filtering, and demodulation are then done in software or programmable logic.",
@@ -4147,6 +5767,10 @@ const TOPIC_DETAILS = {
       "A high-speed ADC with enough dynamic range is needed, and ADC noise and spurs limit performance.",
       "Anti-alias filtering in front of the ADC is required, because the wideband input can fold unwanted signals into the band.",
       "Available processing power limits the channel bandwidth and the latency of the receiver.",
+    ],
+    useCases: [
+      "Building a wideband spectrum monitor where the ADC digitizes a large slice of spectrum for software channel selection.",
+      "Prototyping a new waveform in software on an SDR receiver before committing to custom baseband hardware.",
     ],
   },
   "23.7": {
@@ -4161,6 +5785,10 @@ const TOPIC_DETAILS = {
       "Friis: F = F1 + (F2 - 1) / G1 + (F3 - 1) / (G1 x G2) + ... (linear values)",
     ],
     example: "An LNA with 15 dB gain (31.6) and 1.5 dB noise figure (1.41), followed by a mixer with 10 dB noise figure, gives F = 1.41 + 9 / 31.6 = 1.70, or about 2.3 dB.",
+    useCases: [
+      "Deciding how much gain the LNA, mixer, and IF amplifier each provide so the ADC sees a signal at its target level.",
+      "Rebalancing gain between stages when a receiver's noise figure is too high for its sensitivity target.",
+    ],
   },
   "23.8": {
     summary: "Noise budgeting allocates a target system noise figure among the receiver stages so the total meets the sensitivity specification. It starts from the required sensitivity and works back to the allowed noise figure.",
@@ -4175,6 +5803,10 @@ const TOPIC_DETAILS = {
       "Sensitivity (dBm) = Noise floor + SNR_min (dB)",
     ],
     example: "For a 1 MHz channel and NF = 5 dB, the noise floor is -174 + 60 + 5 = -109 dBm. With SNR_min = 10 dB, the sensitivity is -99 dBm.",
+    useCases: [
+      "Allocating a system noise figure across the LNA, filter, and mixer for a receiver with a sensitivity specification.",
+      "Checking whether cable or filter loss ahead of the LNA pushes the receiver noise figure past its budget.",
+    ],
   },
   "23.9": {
     summary: "Linearity budgeting allocates the input-referred third-order intercept (IIP3), or the 1 dB compression point, across the stages. This keeps strong interferers from creating distortion inside the channel.",
@@ -4188,6 +5820,10 @@ const TOPIC_DETAILS = {
       "1 / IIP3_total = 1 / IIP3_1 + G_1 / IIP3_2 + G_1 x G_2 / IIP3_3 + ... (linear power)",
     ],
     example: "An LNA with IIP3 = -5 dBm (0.316 mW) and 15 dB gain (31.6) before a mixer with IIP3 = +5 dBm (3.16 mW) gives 1 / IIP3 = 3.16 + 10.0 = 13.2 per mW, so IIP3 = 0.076 mW, or -11.2 dBm.",
+    useCases: [
+      "Setting IIP3 requirements for each receiver stage so two strong adjacent tones do not create intermodulation in the channel.",
+      "Checking that the LNA compression point leaves enough headroom for the strongest expected blocker in a cellular receiver.",
+    ],
   },
   "23.10": {
     summary: "Automatic gain control (AGC) adjusts the receiver gain to keep the output level within a set range as the input level changes. It protects later stages from overload and keeps the ADC or demodulator in its working range.",
@@ -4196,6 +5832,10 @@ const TOPIC_DETAILS = {
       "The attack time (fast) and decay time (slow) balance the response to bursts against the response to fading.",
       "Variable-gain amplifiers or digital attenuators provide the gain steps.",
       "Changing the gain also changes the noise figure and linearity, so the weakest signal must still meet sensitivity at the AGC setting used for it.",
+    ],
+    useCases: [
+      "Designing an AGC loop for a receiver that must handle large input level swings, such as in a vehicle radio.",
+      "Setting AGC attack and decay times so the gain settles quickly when a packet arrives at a variable level.",
     ],
   },
   "23.11": {
@@ -4210,6 +5850,10 @@ const TOPIC_DETAILS = {
       "High-pass corner frequency: f_c = 1 / (2 x pi x R x C)",
     ],
     example: "With R = 10 kohm and C = 1 uF, f_c = 1 / (2 x 3.1416 x 10000 x 1e-6) = 15.9 Hz.",
+    useCases: [
+      "Adding a high-pass filter or digital offset correction to a direct-conversion receiver so baseband DC does not saturate the ADC.",
+      "Calibrating DC offset during receiver start-up so it is removed before a burst is demodulated.",
+    ],
   },
   "23.12": {
     summary: "IQ imbalance is the gain and phase mismatch between the I and Q paths of a quadrature receiver. It leaks the image into the wanted signal and limits the image rejection, and digital correction estimates and removes the error.",
@@ -4223,6 +5867,10 @@ const TOPIC_DETAILS = {
       "IRR (approx.) = 4 / (eps^2 + phi^2), eps = gain error (fraction), phi = phase error (rad)",
     ],
     example: "A 1 percent gain error and a 0.5 degree phase error (0.00873 rad) give IRR = 4 / (0.0001 + 0.0000762) = 22700, or 43.6 dB.",
+    useCases: [
+      "Estimating gain and phase mismatch in a quadrature receiver with a test tone, then correcting it in baseband.",
+      "Improving the image rejection of a zero-IF receiver with digital IQ correction after calibration.",
+    ],
   },
   "23.13": {
     summary: "Spurious analysis lists the unwanted responses a receiver produces from mixing products, harmonics, and LO leakage. It predicts which frequencies can land in the IF band and produce false signals.",
@@ -4236,6 +5884,10 @@ const TOPIC_DETAILS = {
       "Spur at IF when |m x f_LO - n x f_RF| = f_IF, with m and n integers",
     ],
     example: "With f_LO = 1000 MHz and f_RF = 1500 MHz, the second LO harmonic gives 2 x 1000 - 1500 = 500 MHz, which lands on a 500 MHz IF.",
+    useCases: [
+      "Listing the mixer spurs that fall in the receive band for a given LO and IF plan before layout.",
+      "Tracing an unexplained tone in a receiver to LO harmonics or mixing products during debug.",
+    ],
   },
   "23.14": {
     summary: "Blocking is the degradation of the wanted signal caused by a strong out-of-band interferer, which can push the receiver into compression and reduce its gain. The blocking specification sets how strong an interferer the receiver tolerates while still meeting sensitivity.",
@@ -4244,6 +5896,10 @@ const TOPIC_DETAILS = {
       "A blocking test sets the wanted signal a few dB above sensitivity, then adds a blocker at a specified offset and level.",
       "Blocking is set mainly by the front-end IIP3 and 1 dB compression point, and by the preselect filtering.",
       "A narrower preselect filter improves blocking but adds loss, which raises the noise figure.",
+    ],
+    useCases: [
+      "Testing a receiver for blocking by applying a strong out-of-band tone near the channel and measuring desensitization.",
+      "Choosing a preselect filter to protect a cellular receiver from a nearby high-power transmitter.",
     ],
   },
   "23.15": {
@@ -4258,6 +5914,10 @@ const TOPIC_DETAILS = {
       "Sensitivity (dBm) = -174 + 10 x log10(B in Hz) + NF (dB) + SNR_min (dB)",
     ],
     example: "For B = 200 kHz, NF = 4 dB, and SNR_min = 6 dB, the sensitivity is -174 + 53.0 + 4 + 6 = -111 dBm.",
+    useCases: [
+      "Lowering receiver noise figure through LNA selection and reduced front-end loss to meet a minimum detectable signal at range.",
+      "Adjusting the channel filter bandwidth to trade sensitivity against interference rejection in a data radio.",
+    ],
   },
   "23.16": {
     summary: "Frequency planning chooses the LO and IF frequencies so that images and strong spurs fall outside the channels of interest. It is done early in a design, because it sets the filter requirements and the spur map.",
@@ -4267,6 +5927,10 @@ const TOPIC_DETAILS = {
       "Check harmonics and mixing products across the full band with a spur chart.",
       "The ADC clock and digital processing frequencies can also create spurs, and they belong in the plan.",
     ],
+    useCases: [
+      "Choosing the LO side and IF value for a superheterodyne receiver so image and spur products fall outside the band.",
+      "Checking a multiband radio's LO plan so harmonic products from the synthesizer do not land in the receive channels.",
+    ],
   },
   "24.1": {
     summary: "A direct-conversion transmitter mixes the baseband I and Q signals straight to the carrier frequency with an LO at the output frequency. It needs no IF stage, but LO leakage and I/Q imbalance appear directly at the output.",
@@ -4275,6 +5939,10 @@ const TOPIC_DETAILS = {
       "LO leakage at the carrier frequency adds a carrier tone, and baseband DC offset is a main cause of it.",
       "LO pulling by the power amplifier is a concern, because PA output couples back into the LO.",
       "The design needs IQ calibration (24.12) and LO leakage cancellation (24.11).",
+    ],
+    useCases: [
+      "Building a compact sensor-node transmitter that mixes I and Q straight to the carrier with no IF stage.",
+      "Checking LO leakage and IQ imbalance in a direct-conversion transmitter before it goes through regulatory emission tests.",
     ],
   },
   "24.2": {
@@ -4289,6 +5957,10 @@ const TOPIC_DETAILS = {
       "f_out = f_LO + f_IF (upper sideband), with the unwanted image at f_LO - f_IF",
     ],
     example: "With f_LO = 2.0 GHz and f_IF = 400 MHz, the upper sideband is at 2.4 GHz and the image is at 1.6 GHz.",
+    useCases: [
+      "Using two-step upconversion in a transmitter where a fixed IF filter suppresses image and spur products.",
+      "Choosing a heterodyne transmitter architecture for a base station that needs strong out-of-band rejection.",
+    ],
   },
   "24.3": {
     summary: "A polar transmitter splits the modulated signal into an amplitude path and a phase (or frequency) path. The phase path drives a constant-envelope PA, and the amplitude path modulates the PA supply or bias, which lets the PA run at high efficiency.",
@@ -4297,6 +5969,10 @@ const TOPIC_DETAILS = {
       "The amplitude is restored by modulating the supply or bias of the final stage.",
       "The amplitude and phase paths must be time-aligned. A delay mismatch causes spectral regrowth.",
       "The bandwidth of the amplitude path limits the modulation bandwidth.",
+    ],
+    useCases: [
+      "Designing an EDGE or GSM transmitter that uses phase modulation, with the amplitude envelope applied at the PA supply.",
+      "Estimating timing alignment between the amplitude and phase paths of a polar transmitter to limit spectral regrowth.",
     ],
   },
   "24.4": {
@@ -4307,6 +5983,10 @@ const TOPIC_DETAILS = {
       "Digital predistortion (DPD) is often used to linearize the PA.",
       "The architecture is the most common choice for LTE and Wi-Fi transmitters.",
     ],
+    useCases: [
+      "Designing an IQ transmitter for a Wi-Fi or LTE radio that needs linear modulation with good EVM performance.",
+      "Choosing a Cartesian architecture over a polar one for a signal with a high peak-to-average power ratio.",
+    ],
   },
   "24.5": {
     summary: "A digital transmitter generates the RF waveform in the digital domain, using digital upconversion and a high-speed DAC or switching output stage. Most of the signal processing happens in logic, which leaves fewer analog stages.",
@@ -4315,6 +5995,10 @@ const TOPIC_DETAILS = {
       "The DAC sample rate sets the highest output frequency, because the output image bands repeat around multiples of the sample rate.",
       "A digital (switch-mode) PA delivers power as a stream of pulses, and filters remove the harmonics.",
       "Quantization noise, DAC spurs, and sample-clock jitter (see 21.17) limit performance.",
+    ],
+    useCases: [
+      "Building a software-defined base station transmitter that generates the RF waveform with a digital upconverter and a high-speed DAC.",
+      "Using a switched-mode output stage to create an RF signal from digital bits in a low-power IoT transmitter.",
     ],
   },
   "24.6": {
@@ -4329,6 +6013,10 @@ const TOPIC_DETAILS = {
       "Zero-order hold roll-off at frequency f: sin(pi x f / fs) / (pi x f / fs)",
     ],
     example: "At f = fs / 4, the roll-off is sin(pi/4) / (pi/4) = 0.707 / 0.785 = 0.900, or about -0.9 dB.",
+    useCases: [
+      "Replacing analog mixers with an RF DAC in a transmitter that must generate the carrier directly from digital codes.",
+      "Evaluating the image content of an RF DAC output before designing its reconstruction filter.",
+    ],
   },
   "24.7": {
     summary: "Transmitter linearity describes how closely the output follows the input without adding spectral regrowth or distortion. Nonlinear amplification causes adjacent-channel leakage and out-of-band emissions.",
@@ -4342,6 +6030,10 @@ const TOPIC_DETAILS = {
       "IM3 relative to the carrier (dBc) changes by 2 dB for each 1 dB change in input power",
     ],
     example: "If the output IM3 is -40 dBc at a given input, backing the input off by 3 dB gives -46 dBc.",
+    useCases: [
+      "Setting PA backoff so spectral regrowth stays inside the adjacent-channel limit for an OFDM signal.",
+      "Choosing a linearization technique, such as digital predistortion, for a transmitter driving a high-efficiency PA.",
+    ],
   },
   "24.8": {
     summary: "Power control sets the transmit output power to a target level, which can change with distance, interference, or regulatory limits. It uses variable-gain stages and a power detector.",
@@ -4351,6 +6043,10 @@ const TOPIC_DETAILS = {
       "Lowering the output power of a fixed-bias PA usually lowers its efficiency and changes its linearity.",
       "Regulations set the maximum EIRP and the spectral mask, and both must be met at every power setting.",
     ],
+    useCases: [
+      "Reducing transmit power in a cellular handset when the base station reports strong signal, to save battery and limit interference.",
+      "Setting output power in a Wi-Fi or Bluetooth device to stay within the regulatory power limit for its band.",
+    ],
   },
   "24.9": {
     summary: "Spectral emission control keeps the transmitter's out-of-band and spurious emissions within the spectral mask set by standards and regulators. It is met with linear PA operation, filtering, and careful layout.",
@@ -4359,6 +6055,10 @@ const TOPIC_DETAILS = {
       "Emissions come from modulation sidelobes, PA intermodulation, harmonics, LO leakage, and spurs.",
       "The mask must be met at every power setting, not only at maximum power.",
       "Filters after the PA suppress harmonics and out-of-band emissions.",
+    ],
+    useCases: [
+      "Verifying a transmitter's out-of-band emissions against the emission mask before a regulatory certification test.",
+      "Adding a transmit filter to meet spurious emission limits in the receive band of a co-located radio.",
     ],
   },
   "24.10": {
@@ -4373,6 +6073,10 @@ const TOPIC_DETAILS = {
       "Harmonic n of carrier f_c is at n x f_c",
     ],
     example: "A 900 MHz transmitter has its 2nd harmonic at 1800 MHz and its 3rd harmonic at 2700 MHz.",
+    useCases: [
+      "Adding a low-pass filter after the PA to suppress the second and third harmonics before a regulatory test.",
+      "Checking the second harmonic level of a transmitter with an external antenna, where harmonic limits are tested.",
+    ],
   },
   "24.11": {
     summary: "LO leakage is LO power that couples through the mixer to the RF output, creating a carrier tone at the transmit frequency. Cancellation injects a compensating DC offset or uses calibration to null the leakage.",
@@ -4381,6 +6085,10 @@ const TOPIC_DETAILS = {
       "Cancellation injects a DC offset into the baseband I and Q paths that cancels the leakage vector.",
       "The leakage changes with temperature and frequency, so the calibration must be repeated.",
       "Good layout and balanced mixers reduce the amount of leakage that must be cancelled.",
+    ],
+    useCases: [
+      "Injecting an offset DC term into the mixer to null LO feedthrough in a direct-conversion transmitter.",
+      "Calibrating LO leakage during production test so the carrier tone stays below the transmit mask limit.",
     ],
   },
   "24.12": {
@@ -4393,6 +6101,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Transmit image rejection (approx.) = 4 / (eps^2 + phi^2)",
+    ],
+    useCases: [
+      "Measuring the IQ gain and phase errors of a transmitter in production and storing correction coefficients.",
+      "Improving sideband suppression of a transmitter that shows an unwanted image in its spectrum after assembly.",
     ],
   },
   "24.13": {
@@ -4409,6 +6121,10 @@ const TOPIC_DETAILS = {
       "Total EVM^2 = EVM_1^2 + EVM_2^2 + ... (uncorrelated sources)",
     ],
     example: "An EVM of 3 percent (0.03) is 20 x log10(0.03) = -30.5 dB. Two uncorrelated 3 percent sources add to sqrt(0.0009 + 0.0009) = 4.2 percent.",
+    useCases: [
+      "Measuring EVM of a Wi-Fi or LTE transmitter to confirm it meets the modulation accuracy requirement of its standard.",
+      "Diagnosing a transmitter whose EVM degrades at high output power, which points to PA compression.",
+    ],
   },
   "24.14": {
     summary: "Efficiency optimization raises the fraction of DC power that becomes RF output power, mainly in the PA. Higher efficiency lowers heat and battery drain, and the PA's efficiency often limits its usable linear output power.",
@@ -4423,6 +6139,10 @@ const TOPIC_DETAILS = {
       "Drain efficiency = P_out / P_DC",
     ],
     example: "A PA that outputs 1 W of RF power from 2 W of DC power, with 0.1 W of RF input, has PAE = (1 - 0.1) / 2 = 45 percent.",
+    useCases: [
+      "Choosing a Doherty or envelope-tracking PA architecture to raise average efficiency in a base station radio.",
+      "Estimating battery life of a portable transmitter from its average DC power draw at typical output levels.",
+    ],
   },
   "25.1": {
     summary: "Analog modulation varies a carrier's amplitude, frequency, or phase in proportion to a continuous message signal. AM, FM, and PM are the three basic forms.",
@@ -4433,6 +6153,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "c(t) = A cos(2 x pi x f_c x t + phi)",
+    ],
+    useCases: [
+      "Designing a legacy voice link or broadcast receiver that demodulates AM or FM signals.",
+      "Choosing between AM and FM for a radio link where noise immunity matters more than spectral efficiency.",
     ],
   },
   "25.2": {
@@ -4449,6 +6173,10 @@ const TOPIC_DETAILS = {
       "Sideband power fraction = m^2 / (2 + m^2)",
     ],
     example: "A 5 V peak message on a 10 V carrier gives m = 5 / 10 = 0.5.",
+    useCases: [
+      "Designing a simple AM receiver or envelope detector for broadcast or amateur signals.",
+      "Estimating the transmit power cost of carrier-based AM compared with a suppressed-carrier signal for a link budget.",
+    ],
   },
   "25.3": {
     summary: "Frequency modulation (FM) varies the instantaneous carrier frequency with the message while the amplitude stays constant. It resists amplitude noise, at the cost of a wider bandwidth.",
@@ -4463,6 +6191,10 @@ const TOPIC_DETAILS = {
       "Carson bandwidth: BW = 2 x (delta_f + f_m)",
     ],
     example: "FM broadcast with 75 kHz deviation and 15 kHz audio has beta = 5 and BW = 2 x (75 + 15) = 180 kHz.",
+    useCases: [
+      "Building an FM audio link for wireless microphones, where a constant envelope helps the PA run efficiently.",
+      "Selecting deviation and bandwidth for an FM transmitter that must fit a fixed channel allocation.",
+    ],
   },
   "25.4": {
     summary: "Phase modulation (PM) varies the carrier phase in proportion to the message. It is closely related to FM, because frequency is the rate of change of phase.",
@@ -4474,6 +6206,10 @@ const TOPIC_DETAILS = {
     formula: [
       "s(t) = A cos(2 x pi x f_c x t + k_p x m(t))",
     ],
+    useCases: [
+      "Using phase modulation in a transmitter chain that feeds a polar or phase-only PA.",
+      "Specifying the modulation index of a phase-modulated link where the deviation is given in radians.",
+    ],
   },
   "25.5": {
     summary: "Amplitude-shift keying (ASK) encodes digital data as discrete carrier amplitude levels. On-off keying (OOK) is the simplest form, with the carrier on for a 1 and off for a 0.",
@@ -4481,6 +6217,10 @@ const TOPIC_DETAILS = {
       "ASK is sensitive to amplitude noise and fading, so it is used in short-range, simple links such as some remote controls and RFID.",
       "OOK can be detected noncoherently with an envelope detector.",
       "Multilevel ASK carries more bits per symbol, but it needs a higher SNR for the same error rate.",
+    ],
+    useCases: [
+      "Designing a low-cost ISM-band remote control that uses on-off keying.",
+      "Choosing ASK for a simple sensor telemetry link where the receiver has only an envelope detector.",
     ],
   },
   "25.6": {
@@ -4495,6 +6235,10 @@ const TOPIC_DETAILS = {
       "MSK: h = 0.5",
     ],
     example: "A 9600 bit/s link with tones 4800 Hz apart has h = 4800 / 9600 = 0.5, which is MSK.",
+    useCases: [
+      "Building an FSK transmitter for a sub-GHz smart meter link that needs a constant envelope.",
+      "Setting the frequency deviation of an FSK radio so the receiver can separate the two tones in noise.",
+    ],
   },
   "25.7": {
     summary: "Phase-shift keying (PSK) encodes data as discrete carrier phases. Binary PSK (BPSK) uses two phases 180 degrees apart, so each symbol carries one bit.",
@@ -4508,6 +6252,10 @@ const TOPIC_DETAILS = {
       "Bits per symbol = log2(M)",
     ],
     example: "8-PSK at 1 Msymbol/s carries 3 x 1 = 3 Mbit/s.",
+    useCases: [
+      "Choosing BPSK for a low-rate telemetry link where robust detection matters more than data rate.",
+      "Designing a BPSK demodulator that uses a Costas loop to recover the carrier.",
+    ],
   },
   "25.8": {
     summary: "Quadrature phase-shift keying (QPSK) uses four carrier phases, spaced 90 degrees apart. Each symbol carries two bits, so QPSK doubles the bit rate of BPSK at the same symbol rate and bandwidth.",
@@ -4521,6 +6269,10 @@ const TOPIC_DETAILS = {
       "QPSK bit rate = 2 x symbol rate",
     ],
     example: "A QPSK link at 2 Msymbol/s carries 4 Mbit/s.",
+    useCases: [
+      "Selecting QPSK for a satellite downlink that needs twice the data rate of BPSK in the same bandwidth.",
+      "Designing a QPSK transmitter that feeds separate I and Q bit streams into an IQ modulator.",
+    ],
   },
   "25.9": {
     summary: "Quadrature amplitude modulation (QAM) varies both the amplitude and the phase of the carrier, using a grid of I and Q levels. 16-QAM, 64-QAM, and 256-QAM are common in Wi-Fi, cable, and cellular systems.",
@@ -4535,6 +6287,10 @@ const TOPIC_DETAILS = {
       "Bit rate = symbol rate x log2(M)",
     ],
     example: "64-QAM at 10 Msymbol/s carries 6 x 10 = 60 Mbit/s.",
+    useCases: [
+      "Choosing a 64-QAM or 256-QAM constellation for a cable or Wi-Fi link with a high signal-to-noise ratio.",
+      "Checking constellation quality of a QAM transmitter, where phase noise and IQ errors show up as constellation spread.",
+    ],
   },
   "25.10": {
     summary: "Orthogonal frequency-division multiplexing (OFDM) splits the channel into many narrow subcarriers, each modulated at a low symbol rate. The subcarriers are orthogonal, so they can overlap in frequency without interfering, and a cyclic prefix handles multipath delay.",
@@ -4549,6 +6305,10 @@ const TOPIC_DETAILS = {
       "Symbol duration with prefix: T_s = T_u + T_cp",
     ],
     example: "A 3.2 microsecond useful symbol gives a subcarrier spacing of 1 / 3.2 us = 312.5 kHz, as in 802.11a/g Wi-Fi.",
+    useCases: [
+      "Designing a Wi-Fi or LTE receiver that uses an FFT to demodulate many subcarriers at once.",
+      "Choosing the cyclic prefix length for an OFDM system so it covers the delay spread of an urban channel.",
+    ],
   },
   "25.11": {
     summary: "Spread-spectrum communication spreads the signal over a bandwidth much wider than the data rate, using a code. The receiver removes the code to recover the data, which gives processing gain against interference and jamming.",
@@ -4561,6 +6321,10 @@ const TOPIC_DETAILS = {
       "Processing gain (dB) = 10 x log10(chip rate / data rate)",
     ],
     example: "A 1 Mbit/s DSSS signal with an 11-chip code runs at 11 Mchip/s, so its processing gain is 10 x log10(11) = 10.4 dB.",
+    useCases: [
+      "Designing a GPS or CDMA signal whose spreading code lets the receiver pull a weak signal out of noise.",
+      "Using direct-sequence spread spectrum to reduce interference from narrowband jammers in an unlicensed band.",
+    ],
   },
   "25.12": {
     summary: "Channel coding adds structured redundancy to the data so the receiver can detect and correct errors caused by noise and fading. Common codes include convolutional, Reed-Solomon, turbo, LDPC, and polar codes.",
@@ -4575,6 +6339,10 @@ const TOPIC_DETAILS = {
       "Effective data rate = R x raw bit rate",
     ],
     example: "A rate 1/2 code on a 2 Mbit/s raw link gives 1 Mbit/s of data.",
+    useCases: [
+      "Adding a convolutional or LDPC code to a satellite link to lower the required Eb/N0 at a target bit error rate.",
+      "Choosing a code rate for a sensor network link that must trade data throughput for reliability.",
+    ],
   },
   "25.13": {
     summary: "Symbol synchronization aligns the receiver's sampling clock with the symbol boundaries of the incoming signal. Sampling at the wrong instant closes the eye and raises the bit error rate.",
@@ -4582,6 +6350,10 @@ const TOPIC_DETAILS = {
       "A timing error detector compares samples to estimate the timing offset, and a loop corrects it. The Gardner detector is a common choice and needs two samples per symbol.",
       "A sampling offset of half a symbol can cause a large loss in the decision margin.",
       "Preamble or training symbols give a fast initial timing estimate in packet systems.",
+    ],
+    useCases: [
+      "Setting the timing recovery loop in a modem so the ADC samples near the center of each symbol.",
+      "Debugging a receiver whose eye diagram closes because the sampling instant drifts relative to the symbols.",
     ],
   },
   "25.14": {
@@ -4592,6 +6364,10 @@ const TOPIC_DETAILS = {
       "Pilot tones or preambles give a simpler carrier estimate in OFDM systems.",
       "LO phase noise limits EVM and the highest usable modulation order.",
     ],
+    useCases: [
+      "Designing a Costas or PLL carrier tracking loop for a coherent QPSK receiver.",
+      "Checking LO phase noise in a QAM receiver, where it limits the highest usable modulation order.",
+    ],
   },
   "25.15": {
     summary: "Equalization compensates for the distortion that a multipath or dispersive channel adds to a signal, usually by filtering at the receiver. It reduces intersymbol interference (ISI).",
@@ -4600,6 +6376,10 @@ const TOPIC_DETAILS = {
       "A decision-feedback equalizer cancels ISI using past symbol decisions, and it avoids the noise enhancement of zero-forcing.",
       "An adaptive equalizer tracks a changing channel, using training sequences to adjust the taps.",
       "OFDM needs only one tap per subcarrier when the cyclic prefix is longer than the channel delay spread.",
+    ],
+    useCases: [
+      "Adding an adaptive equalizer to a mobile receiver that sees multipath reflections from buildings.",
+      "Choosing a decision-feedback equalizer for a high-speed link with strong intersymbol interference.",
     ],
   },
   "25.16": {
@@ -4615,6 +6395,10 @@ const TOPIC_DETAILS = {
       "Q(x) = 0.5 x erfc(x / sqrt(2))",
     ],
     example: "At Eb/N0 = 9.6 dB, the argument is sqrt(2 x 9.12) = 4.27, and Q(4.27) is about 1 x 10^-5.",
+    useCases: [
+      "Comparing the required Eb/N0 of QPSK and 16-QAM at a target BER when choosing a modulation for a link budget.",
+      "Predicting the BER of a coherent BPSK receiver from its measured Eb/N0 during link testing.",
+    ],
   },
   "26.1": {
     summary: "Transmitter output power is the RF power the transmitter delivers to the antenna port. Link budgets usually state it in dBm, where 0 dBm equals 1 mW.",
@@ -4627,6 +6411,11 @@ const TOPIC_DETAILS = {
       "P(dBm) = 10 x log10(P(mW))",
     ],
     example: "A transmitter that delivers 0.5 W has P = 10 x log10(500) = 27 dBm.",
+    useCases: [
+      "Setting the transmitter power in a link budget for a telemetry radio before checking it against the regulatory power limit.",
+      "Confirming that a base-station transmitter delivers the level the link budget assumed at the antenna port.",
+      "Choosing a power amplifier rating for a point-to-point microwave hop with a known antenna gain and path length.",
+    ],
   },
   "26.2": {
     summary: "Antenna gain is how much an antenna concentrates power in its strongest direction compared with a reference. It is stated in dBi (relative to an isotropic radiator) or dBd (relative to a half-wave dipole).",
@@ -4640,6 +6429,11 @@ const TOPIC_DETAILS = {
       "G = D x eta",
     ],
     example: "A 12 dBi panel antenna has G = 12 - 2.15 = 9.85 dBd.",
+    useCases: [
+      "Trading a higher-gain directional panel antenna against beamwidth when aiming a rooftop link at a distant receiver.",
+      "Entering the gain of both antennas in a link budget when comparing a whip and a patch antenna on a sensor node.",
+      "Checking whether a vehicle-mounted antenna has enough gain toward the horizon to close a data link.",
+    ],
   },
   "26.3": {
     summary: "Free-space path loss is the signal power lost as a wave spreads out over distance in empty space with a clear line of sight. It grows with distance and with frequency.",
@@ -4653,6 +6447,11 @@ const TOPIC_DETAILS = {
       "FSPL(dB) = 20 x log10(4 x pi x d x f / c)",
     ],
     example: "For d = 1 km and f = 2400 MHz, FSPL = 0 + 67.60 + 32.44 = 100.0 dB.",
+    useCases: [
+      "Estimating the loss over a long-range line-of-sight drone control link as the first entry in the budget.",
+      "Comparing the expected range of a 900 MHz radio and a 2.4 GHz radio at the same transmit power.",
+      "Sizing the receiver margin needed for a satellite ground-station downlink at long slant range.",
+    ],
   },
   "26.4": {
     summary: "Cable loss is the power lost in the feed cable between the transmitter or receiver and the antenna. It is set by the cable type, its length, and the frequency.",
@@ -4665,6 +6464,11 @@ const TOPIC_DETAILS = {
       "Cable loss (dB) = loss per meter (dB/m) x length (m)",
     ],
     example: "A 10 m cable rated at 0.5 dB/m has a loss of 10 x 0.5 = 5 dB.",
+    useCases: [
+      "Adding the feeder loss from a rooftop antenna down to the radio in a base-station link budget.",
+      "Deciding whether a long coax run from a mast-mounted antenna needs lower-loss cable or a low-noise amplifier at the mast.",
+      "Checking whether the cable loss in a vehicle antenna installation uses up the margin for a data link.",
+    ],
   },
   "26.5": {
     summary: "Connector loss is the small power loss at each mated connector pair in the RF path. Each connector is one more term in the link budget.",
@@ -4672,6 +6476,11 @@ const TOPIC_DETAILS = {
       "Each connector pair adds a few tenths of a dB in a typical budget. Use the vendor figure for a real design.",
       "Loss comes from impedance mismatch, contact resistance, and imperfect mating.",
       "Dirty or loose connectors can add much more loss than the datasheet value.",
+    ],
+    useCases: [
+      "Counting the loss from each connector pair in a test setup or an outdoor antenna feed.",
+      "Explaining why an extra adapter in the feed path reduces the measured range of a field radio.",
+      "Selecting connector types for a portable radio kit that will be mated and unmated often in the field.",
     ],
   },
   "26.6": {
@@ -4685,6 +6494,11 @@ const TOPIC_DETAILS = {
       "S_min(dBm) = -174 + 10 x log10(B) + NF + SNR_min",
     ],
     example: "For B = 1 MHz, NF = 6 dB, and SNR_min = 10 dB: S_min = -174 + 60 + 6 + 10 = -98 dBm.",
+    useCases: [
+      "Setting the minimum received power a LoRa gateway must detect when sizing its link budget.",
+      "Comparing two receiver chipsets by the lowest signal level each can decode at the required data rate.",
+      "Checking whether an indoor Wi-Fi client will keep its connection at the edge of a building's coverage.",
+    ],
   },
   "26.7": {
     summary: "The noise floor is the total noise power in the receiver bandwidth. For thermal noise at about 290 K, it is set by bandwidth alone before the receiver adds its own noise.",
@@ -4697,6 +6511,11 @@ const TOPIC_DETAILS = {
       "N(dBm) = -174 + 10 x log10(B_Hz) + NF",
     ],
     example: "For B = 20 MHz and NF = 0 dB: N = -174 + 73.0 = -101 dBm.",
+    useCases: [
+      "Finding the noise level a narrowband receiver must compare its signal against when setting a detection threshold.",
+      "Explaining why a wide-bandwidth radar receiver has a higher noise floor than a narrowband receiver at the same temperature.",
+      "Checking whether a weak beacon signal can rise above the ambient noise in a band with heavy interference.",
+    ],
   },
   "26.8": {
     summary: "Fading margin is the extra dB of link budget reserved for signal fading, so the link still works during deep fades. It sets how often the link is allowed to drop below its requirement.",
@@ -4704,6 +6523,11 @@ const TOPIC_DETAILS = {
       "Fading margin covers multipath fading and shadow fading. It is chosen from the target outage probability.",
       "A larger fading margin gives higher reliability but needs more transmit power, antenna gain, or a smaller cell.",
       "Fading margin is subtracted from the received power before comparing against sensitivity.",
+    ],
+    useCases: [
+      "Adding margin to a mobile radio link budget so the link survives deep fades on city streets.",
+      "Deciding how much extra margin a fixed wireless link needs for multipath fading in a dense suburb.",
+      "Reviewing whether the fade margin on a rural point-to-point link is enough to meet its availability target.",
     ],
   },
   "26.9": {
@@ -4717,6 +6541,11 @@ const TOPIC_DETAILS = {
       "Link margin (dB) = P_rx (dBm) - S_min (dBm)",
     ],
     example: "A received power of -85 dBm and a sensitivity of -95 dBm give a link margin of 10 dB.",
+    useCases: [
+      "Reporting the remaining margin on a satellite uplink after all losses are subtracted, for a design review.",
+      "Deciding whether a design has enough margin to proceed or needs more antenna gain or a lower data rate.",
+      "Checking the final margin for a sensor network on the worst-case node at the far end of the site.",
+    ],
   },
   "26.10": {
     summary: "Interference margin is the allowance in a link budget for the rise in receiver noise caused by interference from other signals. It is common in cellular uplinks, where many users share the same frequency.",
@@ -4729,6 +6558,11 @@ const TOPIC_DETAILS = {
       "Noise rise (dB) = 10 x log10(1 + I/N)",
     ],
     example: "If I/N = 1 (linear), the noise rise is 10 x log10(2) = 3.0 dB.",
+    useCases: [
+      "Reserving margin in a cellular link budget for noise from neighboring cells or other radios.",
+      "Setting the interference allowance for a shared unlicensed band where nearby Wi-Fi networks are active.",
+      "Reviewing the interference margin for a public-safety radio site near an existing broadcast transmitter.",
+    ],
   },
   "26.11": {
     summary: "System noise temperature is the total noise, expressed as an equivalent temperature, at the receiver input. It combines the antenna noise and the noise added by the receiver chain.",
@@ -4742,6 +6576,11 @@ const TOPIC_DETAILS = {
       "T_sys = T_antenna + T_e",
     ],
     example: "A receiver with NF = 3 dB has F = 10^(3/10) = 1.995, so T_e = 290 x (1.995 - 1) = 288.6 K (about 289 K).",
+    useCases: [
+      "Specifying the system noise temperature of a satellite ground-station receiver chain to calculate its G/T figure.",
+      "Comparing the system noise with and without a cooled front end when choosing a receiver for a weak-signal link.",
+      "Estimating how much sky-facing antenna pickup raises receiver noise on a satellite downlink.",
+    ],
   },
   "26.12": {
     summary: "Received signal strength is the power that arrives at the receiver input. The link budget computes it by adding gains and subtracting losses from the transmit power.",
@@ -4754,6 +6593,11 @@ const TOPIC_DETAILS = {
       "P_rx(dBm) = P_tx(dBm) + G_tx(dBi) + G_rx(dBi) - L_path(dB) - L_other(dB)",
     ],
     example: "With P_tx = 27 dBm, G_tx = 12 dBi, G_rx = 2 dBi, path loss = 100 dB, and cable loss = 2 dB: P_rx = 27 + 12 + 2 - 100 - 2 = -61 dBm.",
+    useCases: [
+      "Predicting the signal level a gateway will report from a remote sensor before the site is installed.",
+      "Checking a field measurement of received power against the predicted value to see whether the link matches the model.",
+      "Deciding where to mount a repeater by mapping the received signal level along a corridor.",
+    ],
   },
   "26.13": {
     summary: "SNR is the ratio of signal power to noise power at a point in the system. It sets the quality of the received signal and the achievable data rate.",
@@ -4766,6 +6610,11 @@ const TOPIC_DETAILS = {
       "SNR(dB) = S(dBm) - N(dBm)",
     ],
     example: "For S = -80 dBm and N = -100 dBm, SNR = -80 - (-100) = 20 dB.",
+    useCases: [
+      "Choosing a modulation and coding scheme for a link based on the SNR the receiver is expected to see.",
+      "Checking the SNR at the demodulator input when a data link shows bit errors at the edge of coverage.",
+      "Comparing the SNR at the receiver for two candidate antenna placements on a fixed wireless link.",
+    ],
   },
   "26.14": {
     summary: "SINR is the signal power divided by the sum of the interference and noise powers. It is the signal quality measure when interference from other transmitters is present.",
@@ -4778,6 +6627,11 @@ const TOPIC_DETAILS = {
       "SINR = S / (I + N)",
     ],
     example: "For S = -70 dBm, I = -90 dBm, and N = -90 dBm: I + N = 2 x 10^-9 mW, and S = 10^-7 mW, so SINR = 50, or 17 dB.",
+    useCases: [
+      "Estimating the throughput of a cell-edge user in a network where neighboring cells transmit on the same frequency.",
+      "Checking whether co-channel interference from a nearby access point limits a Wi-Fi client more than thermal noise does.",
+      "Planning frequency reuse in a cellular layout by computing SINR at each cell boundary.",
+    ],
   },
   "26.15": {
     summary: "Link availability is the fraction of time a link meets its performance requirement. It is one minus the outage probability.",
@@ -4790,6 +6644,11 @@ const TOPIC_DETAILS = {
       "Availability = 1 - P_outage",
     ],
     example: "An outage probability of 0.1% gives an availability of 99.9%, which is about 8.8 hours of outage per year.",
+    useCases: [
+      "Stating the percentage of time a microwave backhaul link must stay up in a service-level agreement.",
+      "Deciding how much fade margin a rain-prone tropical microwave link needs to meet its availability target.",
+      "Comparing two link designs on the fraction of the year each is expected to stay above the receiver threshold.",
+    ],
   },
   "27.1": {
     summary: "Free-space propagation describes a signal that travels from transmitter to receiver along a clear line of sight with no reflecting or blocking objects. It is the baseline model for all other propagation effects.",
@@ -4800,6 +6659,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "P_r = P_t x G_t x G_r x (lambda / (4 x pi x d))^2",
+    ],
+    useCases: [
+      "Modeling a clear line-of-sight path between two rooftop antennas for a point-to-point link.",
+      "Estimating the best-case range of a satellite or drone link where no terrain or buildings block the path.",
+      "Using a free-space baseline as the reference when checking a measured path loss against a more complex model.",
     ],
   },
   "27.2": {
@@ -4813,6 +6677,11 @@ const TOPIC_DETAILS = {
       "PL(dB) = 40 x log10(d) - 20 x log10(h_t) - 20 x log10(h_r), far-field approximation",
     ],
     example: "For d = 1000 m, h_t = 10 m, and h_r = 10 m: PL = 120 - 20 - 20 = 80 dB.",
+    useCases: [
+      "Predicting the signal dip at the receiver for a base-station antenna mounted close to a flat, open field.",
+      "Choosing antenna heights for a rural link so the ground-reflected ray adds in phase with the direct ray.",
+      "Explaining why a link's received level changes when the antenna height is adjusted by a few meters.",
+    ],
   },
   "27.3": {
     summary: "Multipath propagation happens when a signal reaches the receiver along several paths with different delays. The copies add constructively or destructively, which causes fading and intersymbol interference.",
@@ -4825,6 +6694,11 @@ const TOPIC_DETAILS = {
       "B_c approximately 1 / (5 x sigma_tau)",
     ],
     example: "A delay spread of 1 microsecond gives a coherence bandwidth of about 1 / (5 x 1e-6) = 200 kHz.",
+    useCases: [
+      "Diagnosing inter-symbol interference in an indoor Wi-Fi link caused by reflections off walls and furniture.",
+      "Choosing an equalizer or OFDM guard interval for a link in a building with many reflecting surfaces.",
+      "Predicting the fading pattern a mobile receiver sees as reflections arrive by different paths.",
+    ],
   },
   "27.4": {
     summary: "Rayleigh fading is the statistical model for signal envelope variation when there is no dominant line-of-sight path. Many scattered components add up with random phases.",
@@ -4832,6 +6706,11 @@ const TOPIC_DETAILS = {
       "The envelope follows a Rayleigh distribution, and the power follows an exponential distribution.",
       "Deep fades are common. The signal falls more than 10 dB below its average for about 10% of the time in a Rayleigh model.",
       "Rayleigh fading is the usual worst case for urban non-line-of-sight links.",
+    ],
+    useCases: [
+      "Modeling the fading of a mobile radio link in dense urban streets where no line-of-sight path exists.",
+      "Setting the fade margin for a handheld device that has no direct path to the base station.",
+      "Simulating the bit error rate of a link under rich scattering with no dominant component.",
     ],
   },
   "27.5": {
@@ -4843,6 +6722,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "K (dB) = 10 x log10(P_LOS / P_scattered)",
+    ],
+    useCases: [
+      "Modeling a link with a strong direct path plus scattered components, such as a suburban small cell with partial line of sight.",
+      "Choosing a fading distribution for a vehicle-to-roadside link where a dominant path is usually present.",
+      "Setting the K-factor in a channel simulation to match the direct-to-scattered power ratio seen in a field measurement.",
     ],
   },
   "27.6": {
@@ -4856,6 +6740,11 @@ const TOPIC_DETAILS = {
       "f_d = (v / c) x f x cos(theta)",
     ],
     example: "For v = 100 km/h (27.8 m/s), f = 2.4 GHz, and theta = 0: f_d = 27.8 x 2.4e9 / 3e8 = 222 Hz.",
+    useCases: [
+      "Estimating the frequency offset a receiver must track on a satellite pass or a fast-moving train link.",
+      "Setting the carrier recovery loop bandwidth for a drone link where the relative speed is high.",
+      "Checking whether a cellular receiver's frequency tracking can handle the Doppler shift at high vehicle speed.",
+    ],
   },
   "27.7": {
     summary: "Shadow fading is slow variation in received power caused by large obstacles such as buildings and hills. It is modeled as a log-normal random variable in dB.",
@@ -4864,6 +6753,11 @@ const TOPIC_DETAILS = {
       "In dB, the shadowing term is a zero-mean Gaussian random value. Its standard deviation depends on the environment and comes from measurement.",
       "Shadow fading is handled with a fade margin in the link budget.",
     ],
+    useCases: [
+      "Adding a lognormal shadowing term to a coverage prediction for a city macro cell.",
+      "Estimating the fraction of locations that fall below a signal threshold because of buildings and foliage.",
+      "Explaining why two sites at the same distance from a base station have different received levels.",
+    ],
   },
   "27.8": {
     summary: "Atmospheric absorption is the loss of signal energy in gases in the air, mainly oxygen and water vapor. It depends strongly on frequency and has peaks at specific absorption lines.",
@@ -4871,6 +6765,11 @@ const TOPIC_DETAILS = {
       "Oxygen has a strong absorption peak near 60 GHz, roughly 15 dB/km at sea level.",
       "Water vapor has absorption lines near 22 GHz and 183 GHz.",
       "Between the peaks, there are windows with low loss that are used for long-range links.",
+    ],
+    useCases: [
+      "Including oxygen and water-vapor loss in a long-range millimeter-wave link budget.",
+      "Comparing the range of a 24 GHz and a 77 GHz automotive radar over the same atmosphere.",
+      "Checking the loss near 60 GHz for a short-range link where atmospheric absorption is significant.",
     ],
   },
   "27.9": {
@@ -4882,6 +6781,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "gamma_R (dB/km) = k x R^alpha",
+    ],
+    useCases: [
+      "Adding a rain fade margin to a Ku-band satellite link serving a tropical site.",
+      "Deciding whether a millimeter-wave point-to-point hop needs a larger fade margin for a rain-prone region.",
+      "Estimating the availability lost during heavy storms on a microwave backhaul link.",
     ],
   },
   "27.10": {
@@ -4895,6 +6799,11 @@ const TOPIC_DETAILS = {
       "r1 = sqrt(lambda x d1 x d2 / (d1 + d2))",
     ],
     example: "At 2.4 GHz (lambda = 0.125 m) with d1 = d2 = 5 km, r1 = sqrt(0.125 x 5000 x 5000 / 10000) = 17.7 m. Keeping 60% clear means 10.6 m.",
+    useCases: [
+      "Predicting the loss over a hill or building edge between a base station and a receiver that is out of line of sight.",
+      "Choosing a tower site so that a ridge does not shadow the main coverage area.",
+      "Estimating how much signal reaches a street behind a rooftop when the direct path is blocked.",
+    ],
   },
   "27.11": {
     summary: "Scattering is the redirection of a wave in many directions by rough surfaces or objects that are small compared with the wavelength. It spreads energy into paths that the receiver may or may not see.",
@@ -4902,6 +6811,11 @@ const TOPIC_DETAILS = {
       "Scattering comes from rough surfaces, foliage, street furniture, and small objects.",
       "Scattered energy adds to multipath and can make signals arrive from many angles.",
       "Rough-surface scattering is reduced by smoother surfaces, and it increases at higher frequencies.",
+    ],
+    useCases: [
+      "Modeling how a forest canopy or rough surface spreads energy in a radar clutter estimate.",
+      "Estimating the reflected signal from a rough building facade in an urban radio coverage study.",
+      "Accounting for energy scattered by tree foliage when planning a rural fixed wireless link.",
     ],
   },
   "27.12": {
@@ -4911,6 +6825,11 @@ const TOPIC_DETAILS = {
       "The indoor path-loss exponent depends on the environment. It is often above 2 with walls and floors, and it can be below 2 in line-of-sight corridors.",
       "Indoor systems often use access points spaced closer together to cover the area.",
     ],
+    useCases: [
+      "Planning access point placement in a warehouse where metal racks cause heavy scattering.",
+      "Estimating the wall penetration loss between rooms when placing a Wi-Fi access point in an office.",
+      "Deciding whether a building needs a distributed antenna system for public-safety radio coverage.",
+    ],
   },
   "27.13": {
     summary: "Outdoor propagation covers links over open areas, rural terrain, and suburbs. Distance, terrain, and vegetation are the main factors.",
@@ -4918,6 +6837,11 @@ const TOPIC_DETAILS = {
       "Terrain such as hills and trees causes diffraction and extra loss.",
       "Foliage adds attenuation that depends on the frequency, the season, and the amount of water in the leaves.",
       "Long outdoor links must check Fresnel zone clearance and ground reflection.",
+    ],
+    useCases: [
+      "Planning macro-cell coverage for a rural town using terrain and clutter data.",
+      "Estimating the coverage radius of a campus radio network across open parking lots and grass.",
+      "Choosing an outdoor sensor mounting height on a farm where crops and trees obstruct the path.",
     ],
   },
   "27.14": {
@@ -4927,6 +6851,11 @@ const TOPIC_DETAILS = {
       "Multipath delay spread is larger than in suburban or rural areas, which limits the data rate.",
       "Urban cells are small, so the density of base stations and the handover design are important.",
     ],
+    useCases: [
+      "Predicting coverage for a small-cell rollout along dense city streets with tall buildings.",
+      "Choosing antenna tilt for a city cell to limit interference to distant sites.",
+      "Estimating the canyon effect on a street-level radio link between two rows of buildings.",
+    ],
   },
   "27.15": {
     summary: "Channel modeling describes how a radio channel changes the transmitted signal, so designers can simulate and test systems. Models are either deterministic (site-specific) or statistical (random over many sites).",
@@ -4934,6 +6863,11 @@ const TOPIC_DETAILS = {
       "Large-scale models predict average path loss over distance. Small-scale models describe the fast fading around that average.",
       "Ray tracing is deterministic and site-specific. Tapped-delay-line models are statistical and widely used in simulation.",
       "A channel model must match the environment, frequency, bandwidth, and mobility of the target system.",
+    ],
+    useCases: [
+      "Building a channel model to simulate a 5G link in a dense-urban scenario before hardware is available.",
+      "Generating a tapped-delay-line channel to test a receiver's equalizer against realistic delay spread.",
+      "Selecting a standardized channel profile for conformance testing of a cellular device.",
     ],
   },
   "27.16": {
@@ -4947,6 +6881,11 @@ const TOPIC_DETAILS = {
       "PL(d) = PL(d0) + 10 x n x log10(d / d0)",
     ],
     example: "With PL(1 m) = 40 dB and n = 3, the path loss at 100 m is 40 + 30 x log10(100) = 40 + 60 = 100 dB.",
+    useCases: [
+      "Choosing a log-distance path-loss model for planning coverage of an indoor sensor network.",
+      "Fitting a path-loss exponent to drive-test data from a site before extending the network.",
+      "Comparing the predictions of two empirical models for a new cellular deployment before committing to a tower plan.",
+    ],
   },
   "28.1": {
     summary: "A rectangular waveguide is a hollow metal tube with a rectangular cross-section that guides microwave energy. It passes signals above a cutoff frequency, and the dominant TE10 mode has the lowest cutoff.",
@@ -4960,6 +6899,11 @@ const TOPIC_DETAILS = {
       "f_c(mn) = (c / 2) x sqrt((m/a)^2 + (n/b)^2)",
     ],
     example: "For WR-90 with a = 22.86 mm: f_c = 3e8 / (2 x 0.02286) = 6.56 GHz.",
+    useCases: [
+      "Selecting a standard rectangular waveguide size for a radar transmit chain.",
+      "Designing a high-power feed for a satellite earth station where coax loss would be excessive.",
+      "Choosing a waveguide flange and size to match a horn antenna used for microwave measurements.",
+    ],
   },
   "28.2": {
     summary: "A circular waveguide is a hollow metal pipe with a circular cross-section. Its dominant mode is TE11, and it is used where a rotationally symmetric structure or polarization rotation is needed.",
@@ -4972,6 +6916,11 @@ const TOPIC_DETAILS = {
       "f_c(TE11) = 1.841 x c / (2 x pi x a) = 0.293 x c / a",
     ],
     example: "For a radius a = 25 mm: f_c = 0.293 x 3e8 / 0.025 = 3.5 GHz.",
+    useCases: [
+      "Designing a rotary joint that passes a polarized signal through a rotating radar antenna.",
+      "Selecting a circular waveguide section for a feed where the structure is meant to rotate the polarization.",
+      "Choosing a circular guide for a dual-polarized feed horn where the mode structure suits the design.",
+    ],
   },
   "28.3": {
     summary: "A waveguide mode is one field pattern that can propagate inside the guide. Each mode has its own cutoff frequency, and it propagates only above that frequency.",
@@ -4982,6 +6931,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "f_c(mn) = (c / 2) x sqrt((m/a)^2 + (n/b)^2)",
+    ],
+    useCases: [
+      "Checking which mode propagates in a waveguide at the operating frequency before connecting a probe.",
+      "Identifying unwanted higher-order modes that appear when a waveguide is oversized for a measurement.",
+      "Selecting the dominant TE10 mode for a rectangular waveguide feed in a radar.",
     ],
   },
   "28.4": {
@@ -4996,6 +6950,11 @@ const TOPIC_DETAILS = {
       "v_p x v_g = c^2",
     ],
     example: "For WR-90 at 10 GHz: lambda_0 = 3.0 cm and f_c = 6.56 GHz, so lambda_g = 3.0 / sqrt(1 - 0.431) = 3.98 cm.",
+    useCases: [
+      "Assessing pulse distortion in a long waveguide run carrying a wideband radar pulse.",
+      "Checking how group delay varies across the band for a waveguide filter in a wideband link.",
+      "Predicting how phase varies across the band for a waveguide feed that drives an antenna array.",
+    ],
   },
   "28.5": {
     summary: "A waveguide transition connects a waveguide to another line type, such as coaxial cable or a different waveguide size. A good transition keeps reflections and loss low.",
@@ -5003,6 +6962,11 @@ const TOPIC_DETAILS = {
       "Coax-to-waveguide transitions use a probe or loop that excites the desired mode.",
       "Gradual tapers between two waveguide sizes reduce reflection over a wide band.",
       "The transition must launch only the intended mode. Unwanted modes add loss and ripple.",
+    ],
+    useCases: [
+      "Connecting a coaxial test cable to a waveguide port on a millimeter-wave measurement setup.",
+      "Choosing a coax-to-waveguide adapter for a radar transmitter output.",
+      "Evaluating the reflection caused by a transition between a microstrip board and a waveguide flange.",
     ],
   },
   "28.6": {
@@ -5017,6 +6981,11 @@ const TOPIC_DETAILS = {
       "Q = 2 x pi x (stored energy) / (energy lost per cycle)",
     ],
     example: "A resonator at f_0 = 5 GHz with a 3 dB bandwidth of 5 MHz has Q = 5e9 / 5e6 = 1000.",
+    useCases: [
+      "Designing a narrow-bandwidth preselector for a radio front end using microwave resonators.",
+      "Setting the center frequency of a microwave oscillator with a resonant element.",
+      "Measuring the loaded Q of a resonator to estimate the insertion loss of a filter built from it.",
+    ],
   },
   "28.7": {
     summary: "A cavity resonator is a closed metal box or cylinder that resonates at frequencies set by its dimensions. It stores energy in the mode pattern inside the cavity.",
@@ -5029,6 +6998,11 @@ const TOPIC_DETAILS = {
       "f(TE101) = (c / 2) x sqrt((1/a)^2 + (1/d)^2)",
     ],
     example: "For a = 40 mm and d = 30 mm: f = 1.5e8 x sqrt(625 + 1111) = 1.5e8 x 41.7 = 6.25 GHz.",
+    useCases: [
+      "Building a high-Q cavity filter for a base-station duplexer.",
+      "Using a cavity wavemeter to check the frequency of a microwave source during a measurement.",
+      "Tuning a cavity to its target frequency with a tuning screw during a production test.",
+    ],
   },
   "28.8": {
     summary: "A directional coupler is a four-port device that samples a known fraction of the power in a main line and sends it to a coupled port. It is used for power monitoring and signal sampling.",
@@ -5041,6 +7015,11 @@ const TOPIC_DETAILS = {
       "C (dB) = 10 x log10(P_in / P_coupled)",
     ],
     example: "A 10 dB coupler with 1 W (30 dBm) input gives 20 dBm (100 mW) at the coupled port.",
+    useCases: [
+      "Sampling a small portion of a transmitter output to monitor power in a base-station amplifier.",
+      "Splitting a signal for a reference path in a network analyzer or power meter setup.",
+      "Selecting the coupling value for a power monitor on a high-power transmitter.",
+    ],
   },
   "28.9": {
     summary: "A hybrid coupler is a four-port 3 dB coupler that splits the input power equally between two outputs. A 90 degree hybrid gives a quadrature phase difference, and a 180 degree hybrid gives a phase difference of 180 degrees.",
@@ -5050,6 +7029,11 @@ const TOPIC_DETAILS = {
       "The 180 degree hybrid (rat-race or magic-T) is used in balanced mixers and power combiners.",
     ],
     example: "A 3 dB hybrid with 1 W input gives two 0.5 W outputs.",
+    useCases: [
+      "Building a balanced amplifier that splits and recombines power with a 90-degree hybrid.",
+      "Designing an image-reject mixer that uses a quadrature hybrid to create I and Q signals.",
+      "Using a 180-degree hybrid to split a signal into a balanced mixer.",
+    ],
   },
   "28.10": {
     summary: "A microwave power divider splits one input into several outputs, or combines several inputs into one output. The Wilkinson divider is the common lossless-in-theory type that keeps the outputs isolated from each other.",
@@ -5057,6 +7041,11 @@ const TOPIC_DETAILS = {
       "An ideal two-way divider gives each output half the input power, which is 3 dB below the input.",
       "The Wilkinson divider uses a resistor between the two outputs to absorb signals that come back from the other side.",
       "Real dividers have some insertion loss in addition to the ideal split.",
+    ],
+    useCases: [
+      "Splitting a transmit signal to feed an antenna array with equal power.",
+      "Distributing a local oscillator to several mixers in a receiver module.",
+      "Choosing a Wilkinson divider for a two-way split that needs good output isolation.",
     ],
   },
   "28.11": {
@@ -5066,6 +7055,11 @@ const TOPIC_DETAILS = {
       "Non-reciprocity comes from a magnetized ferrite inside the device.",
       "Circulators are used to separate transmit and receive paths and to protect transmitters from reflected power.",
     ],
+    useCases: [
+      "Protecting a transmitter from reflected power by placing a circulator between the PA and the antenna.",
+      "Routing a radar's single antenna between the transmitter and receiver with a circulator.",
+      "Separating the transmit and receive paths in a duplexed radar antenna feed with a circulator.",
+    ],
   },
   "28.12": {
     summary: "An isolator is a two-port non-reciprocal device that passes power in one direction and absorbs power in the reverse direction. It protects sources from reflections.",
@@ -5074,6 +7068,11 @@ const TOPIC_DETAILS = {
       "Forward loss is low, and reverse isolation is high. Both are stated in dB in the datasheet.",
       "Isolators protect oscillators and power amplifiers from mismatched loads.",
     ],
+    useCases: [
+      "Placing an isolator after a power amplifier to protect it from reflections caused by a mismatched load.",
+      "Stabilizing the output of a signal source against load changes during a measurement.",
+      "Shielding a local oscillator from the mixer load in a frequency converter.",
+    ],
   },
   "28.13": {
     summary: "Ferrite devices use a magnetized ferrite material to make microwave components non-reciprocal. The magnetic bias changes how the material responds to the RF field, depending on the direction of propagation.",
@@ -5081,6 +7080,11 @@ const TOPIC_DETAILS = {
       "A static magnetic field biases the ferrite. Its permeability becomes a tensor, which is the source of non-reciprocity.",
       "Circulators, isolators, and phase shifters are the main ferrite devices.",
       "Ferrite performance depends on temperature, so the bias field and material must be chosen for the operating range.",
+    ],
+    useCases: [
+      "Selecting a ferrite-based isolator or circulator for a base-station transmitter chain.",
+      "Choosing a ferrite component rated for the temperature range of an outdoor radio site.",
+      "Checking the magnetic bias requirement for a ferrite device in a phased-array module.",
     ],
   },
   "28.14": {
@@ -5094,6 +7098,11 @@ const TOPIC_DETAILS = {
       "phase (rad) = 2 x pi x delta_l / lambda_g",
     ],
     example: "A 90 degree switched-line section at 10 GHz in WR-90 needs delta_l = lambda_g / 4 = 3.98 / 4 = 1.0 cm.",
+    useCases: [
+      "Steering a phased-array beam by setting the phase shift at each element.",
+      "Adjusting the relative phase of two amplifier paths in a balanced or Doherty design.",
+      "Controlling the phase of a radar transmit channel on a beamforming test bench.",
+    ],
   },
   "28.15": {
     summary: "A microwave switch routes a signal to one of several paths, or turns a path on or off. PIN diodes and FETs are the common switching elements.",
@@ -5101,6 +7110,11 @@ const TOPIC_DETAILS = {
       "Key switch specs are insertion loss in the on state and isolation in the off state, both in dB.",
       "PIN diode switches handle higher power. FET switches are smaller and faster but handle less power.",
       "Switch speed, linearity, and power handling must match the system requirements.",
+    ],
+    useCases: [
+      "Switching a radar between transmit and receive paths during each pulse period.",
+      "Routing a signal to one of several antennas in a test fixture by selecting a switch port.",
+      "Selecting a PIN-diode switch for a high-power transmitter that needs fast switching.",
     ],
   },
   "28.16": {
@@ -5114,6 +7128,11 @@ const TOPIC_DETAILS = {
       "Attenuation (dB) = 10 x log10(P_in / P_out)",
     ],
     example: "A 20 dB pad with 100 mW input gives an output of 100 mW / 100 = 1 mW.",
+    useCases: [
+      "Lowering the power level at the input of a spectrum analyzer with an attenuator to avoid overload during a measurement.",
+      "Setting a fixed pad at the output of a signal generator to protect a device under test.",
+      "Building a variable attenuator to sweep the input power for a compression test.",
+    ],
   },
   "28.17": {
     summary: "A microwave oscillator generates a sinusoidal signal at a microwave frequency. It uses either a negative-resistance device, such as a Gunn or IMPATT diode, or an amplifier with positive feedback.",
@@ -5125,6 +7144,11 @@ const TOPIC_DETAILS = {
     formula: [
       "Barkhausen: loop gain = 1, loop phase = 0 degrees (mod 360)",
     ],
+    useCases: [
+      "Providing a stable carrier for a microwave transmitter using a voltage-controlled oscillator.",
+      "Choosing a dielectric-resonator oscillator as the local oscillator for a point-to-point radio.",
+      "Selecting an oscillator tuning range that covers the channel plan of a microwave link.",
+    ],
   },
   "29.1": {
     summary: "VNA calibration removes systematic measurement errors from the network analyzer and cables, so the measured S-parameters reflect the device under test. It is done by measuring known standards before the device is measured.",
@@ -5132,6 +7156,11 @@ const TOPIC_DETAILS = {
       "Systematic errors include directivity, source match, load match, reflection and transmission tracking, and isolation.",
       "A full two-port calibration uses a 12-term error model. A one-port calibration uses 3 terms.",
       "Calibration must be repeated after changes in cables, frequency range, power level, or temperature.",
+    ],
+    useCases: [
+      "Calibrating a VNA before measuring a filter so the S-parameters reflect the device, not the cables.",
+      "Running an error-corrected sweep on an antenna feed cable before comparing results across two test sites.",
+      "Setting up calibration standards before characterizing an amplifier on a production test line.",
     ],
   },
   "29.2": {
@@ -5145,6 +7174,11 @@ const TOPIC_DETAILS = {
       "Gamma(short) = -1",
       "Gamma(open) = +1",
     ],
+    useCases: [
+      "Calibrating a two-port coaxial setup with open, short, load, and through standards before measuring an RF filter.",
+      "Choosing SOLT calibration when the test ports use standard coaxial connectors.",
+      "Repeating a SOLT calibration after changing a test cable to keep measurement error low.",
+    ],
   },
   "29.3": {
     summary: "TRL calibration uses a thru, a reflect, and a line standard. It defines the calibration reference from the line itself, so it is used for non-coaxial or on-wafer measurements where good load standards are hard to build.",
@@ -5152,6 +7186,11 @@ const TOPIC_DETAILS = {
       "The reflect standard can be an open or a short. Its reflection coefficient does not need to be known. It only needs to be the same on both ports and have a magnitude near 1, and calibration solves for its value.",
       "The line standard must have a different electrical length from the thru. The usable band depends on that length difference.",
       "TRL gives a reference impedance set by the line, so it does not need a precise 50 ohm load.",
+    ],
+    useCases: [
+      "Calibrating an on-wafer or fixture measurement where no known load is available, using thru, reflect, and line standards.",
+      "Using TRL to set the reference plane at the edge of a PCB test fixture.",
+      "Choosing TRL for a millimeter-wave measurement where coaxial calibration kits are unavailable.",
     ],
   },
   "29.4": {
@@ -5163,6 +7202,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "T_DUT = inverse(T_fixture_in) x T_measured x inverse(T_fixture_out)",
+    ],
+    useCases: [
+      "Removing a test fixture's effect from a measurement of a packaged RF chip to get the chip's own response.",
+      "Extracting the S-parameters of a device in a test jig by subtracting the jig's measured response.",
+      "Checking a de-embedded result for a PCB amplifier against a simulation of the bare device.",
     ],
   },
   "29.5": {
@@ -5177,6 +7221,11 @@ const TOPIC_DETAILS = {
       "phase correction, reflection (deg) = 720 x f x t_delay",
     ],
     example: "A 100 ps delay at 5 GHz gives a transmission phase shift of 360 x 5e9 x 100e-12 = 180 degrees, and a reflection phase shift of 720 x 5e9 x 100e-12 = 360 degrees.",
+    useCases: [
+      "Moving the measurement reference plane to the end of a cable or probe so the VNA reads the device directly.",
+      "Compensating for the electrical length of a fixture feed line in a test setup.",
+      "Setting the port extension on a VNA after adding a longer test cable to the bench.",
+    ],
   },
   "29.6": {
     summary: "Time-domain gating converts a frequency-domain measurement to the time domain, removes unwanted reflections in a chosen time window, and converts back. It isolates one discontinuity from the rest of the response.",
@@ -5189,6 +7238,11 @@ const TOPIC_DETAILS = {
       "d = c x t / 2",
     ],
     example: "A reflection at t = 10 ns has d = 3e8 x 10e-9 / 2 = 1.5 m in air.",
+    useCases: [
+      "Removing an unwanted reflection from a cable measurement to isolate a fault on one section.",
+      "Using time-domain gating on a VNA to isolate an antenna's response from a reflection off the test fixture.",
+      "Locating the connector or bend that causes a return loss spike in a coax run.",
+    ],
   },
   "29.7": {
     summary: "Group delay is the time delay of the signal envelope through a device. It is the negative slope of phase versus angular frequency, and it shows how much the device distorts a modulated signal.",
@@ -5201,6 +7255,11 @@ const TOPIC_DETAILS = {
       "tau_g = -(1 / (2 x pi)) x d(phase in rad) / df",
     ],
     example: "If the phase changes by 36 degrees over 1 MHz, tau_g = (36 / 360) / 1e6 = 100 ns.",
+    useCases: [
+      "Checking group delay ripple in a filter before it is used in a wideband radio chain.",
+      "Verifying the linearity of phase across a channel for an OFDM receiver front end.",
+      "Measuring delay variation in a satellite transponder to confirm it meets its link specification.",
+    ],
   },
   "29.8": {
     summary: "Noise figure measurement finds how much noise a receiver or amplifier adds to the signal. The Y-factor method uses a noise source that is switched on and off to compare the output noise levels.",
@@ -5215,6 +7274,11 @@ const TOPIC_DETAILS = {
       "NF (dB) = 10 x log10(F)",
     ],
     example: "With ENR = 15 dB (F_ENR = 31.6) and Y = 4: F = 31.6 / 3 = 10.5, so NF = 10.2 dB.",
+    useCases: [
+      "Measuring the noise figure of an LNA with a noise source and a spectrum analyzer on the bench.",
+      "Checking a receiver front end's noise figure against its link-budget allocation before shipment.",
+      "Confirming that an LNA's noise figure is not degraded by a matching network change.",
+    ],
   },
   "29.9": {
     summary: "Phase noise measurement finds the short-term random phase or frequency fluctuation of an oscillator. It is reported as the noise power in a 1 Hz bandwidth at a given offset from the carrier, in dBc/Hz.",
@@ -5223,6 +7287,11 @@ const TOPIC_DETAILS = {
       "The offset frequency sets the region: close-in noise is from the reference and loop, and far-out noise is from the noise floor of the instrument.",
       "The measurement must be made with a low-noise reference, or the result is limited by the reference.",
     ],
+    useCases: [
+      "Measuring the phase noise of a local oscillator to check whether it meets a receiver's blocking requirement.",
+      "Comparing two synthesizer chips for close-in phase noise before choosing one for a radar.",
+      "Checking the phase noise of a transmitter LO to predict the EVM of a high-order modulation.",
+    ],
   },
   "29.10": {
     summary: "Power compression measurement finds the input or output power where an amplifier's gain drops by a set amount, usually 1 dB. This point is the 1 dB compression point, P1dB.",
@@ -5230,6 +7299,11 @@ const TOPIC_DETAILS = {
       "P1dB is the output power at which the gain is 1 dB below its small-signal value.",
       "The sweep runs from low input power to above the compression point, and gain is plotted against input power.",
       "Compression sets the maximum linear output, so it limits how hard the amplifier can be driven.",
+    ],
+    useCases: [
+      "Finding the 1 dB compression point of a power amplifier before setting its operating back-off.",
+      "Measuring gain compression in a receiver to check that strong adjacent signals will not desensitize it.",
+      "Characterizing the output power limit of an amplifier before a high-power transmitter is qualified.",
     ],
   },
   "29.11": {
@@ -5240,6 +7314,11 @@ const TOPIC_DETAILS = {
       "Harmonic filters are often needed in transmitters to meet emission limits.",
     ],
     example: "A fundamental at 0 dBm and a second harmonic at -30 dBm give a second-harmonic level of -30 dBc.",
+    useCases: [
+      "Measuring second and third harmonic levels from a transmitter to check compliance with spurious emission limits.",
+      "Checking the harmonic content of a power amplifier before adding a harmonic filter.",
+      "Finding harmonic spurs in a signal generator output during an acceptance test.",
+    ],
   },
   "29.12": {
     summary: "Intermodulation measurement uses two closely spaced tones to find the spurious products created by nonlinear behavior. The third-order products at 2f1 - f2 and 2f2 - f1 are the most important.",
@@ -5253,6 +7332,11 @@ const TOPIC_DETAILS = {
       "IIP3 = P_in + delta / 2",
     ],
     example: "Two tones at -10 dBm each, with output fundamental at 10 dBm and IM3 at -30 dBm: delta = 40 dB, OIP3 = 10 + 20 = 30 dBm, and with 20 dB gain, IIP3 = 30 - 20 = 10 dBm.",
+    useCases: [
+      "Running a two-tone test on a receiver to measure its IIP3 before the design is frozen.",
+      "Checking whether a base-station transmitter creates intermodulation products that fall into a neighboring band.",
+      "Measuring the third-order intermodulation of an amplifier to predict performance under multi-carrier operation.",
+    ],
   },
   "29.13": {
     summary: "Error vector magnitude (EVM) measures how far the received modulated symbols are from their ideal positions on the constellation. It is the main quality measure for digital transmitters and receivers.",
@@ -5266,6 +7350,11 @@ const TOPIC_DETAILS = {
       "EVM (dB) = 20 x log10(EVM ratio)",
     ],
     example: "An RMS error of 0.1 relative to an RMS reference of 1 gives EVM = 10%, or -20 dB.",
+    useCases: [
+      "Checking the EVM of a 5G NR transmitter against its modulation quality limit before shipping.",
+      "Diagnosing why a link's EVM degrades at high output power, which often points to amplifier compression.",
+      "Comparing the EVM of two power amplifiers at the same output power to choose the cleaner one.",
+    ],
   },
   "29.14": {
     summary: "ACPR (adjacent channel power ratio), also called ACLR, measures how much power leaks from the transmit channel into the adjacent channel. It is reported in dBc relative to the main-channel power.",
@@ -5275,6 +7364,11 @@ const TOPIC_DETAILS = {
       "ACPR limits are set by the wireless standard and regulators.",
     ],
     example: "A main-channel power of 0 dBm and an adjacent-channel power of -45 dBm give ACPR = -45 dBc.",
+    useCases: [
+      "Measuring adjacent-channel leakage of a transmitter to confirm it meets the spectrum mask for its band.",
+      "Checking ACLR on a multi-carrier base-station transmitter before deployment.",
+      "Adjusting the bias of a power amplifier to reduce adjacent-channel power.",
+    ],
   },
   "29.15": {
     summary: "Receiver sensitivity measurement finds the lowest input power at which a receiver still meets a required quality level, such as a target bit error rate or packet success rate.",
@@ -5282,6 +7376,11 @@ const TOPIC_DETAILS = {
       "The test sends a known signal at decreasing power and records the level where the quality target is just met.",
       "Sensitivity depends on bandwidth, modulation, and coding, so the test conditions must be stated with the result.",
       "The measurement is done with a signal generator and a bit error rate tester, or with a standard test mode in the device.",
+    ],
+    useCases: [
+      "Measuring the receiver sensitivity of a LoRa radio at a target packet error rate.",
+      "Confirming that a Bluetooth receiver meets its sensitivity specification in a conducted test before radiated testing.",
+      "Comparing the sensitivity of two receiver revisions to show whether a design change helped.",
     ],
   },
   "29.16": {
@@ -5295,6 +7394,11 @@ const TOPIC_DETAILS = {
       "Dynamic range (dB) = P_max (dBm) - P_min (dBm)",
     ],
     example: "A receiver that handles -10 dBm and detects -100 dBm has a dynamic range of 90 dB.",
+    useCases: [
+      "Measuring the spurious-free dynamic range of a spectrum analyzer front end before using it for low-level spur hunting.",
+      "Checking the dynamic range of a receiver to confirm it can see a weak signal next to a strong blocker.",
+      "Choosing a measurement setup whose dynamic range covers both the carrier and its lowest spurious products.",
+    ],
   },
   "29.17": {
     summary: "Modulation analysis demodulates a measured RF signal and reports its quality, such as the constellation, EVM, magnitude error, phase error, and I/Q offset. It is done with a vector signal analyzer or with a software demodulator.",
@@ -5302,6 +7406,11 @@ const TOPIC_DETAILS = {
       "The constellation diagram shows symbol positions. Spread and rotation show noise and phase errors.",
       "Magnitude error and phase error are reported per symbol and as RMS values.",
       "I/Q offset and gain imbalance point to specific faults in the transmitter.",
+    ],
+    useCases: [
+      "Decoding a captured OFDM signal on a signal analyzer to check its subcarrier constellation.",
+      "Verifying the modulation format and symbol rate of a transmitter under test.",
+      "Debugging a modem's timing by examining demodulated symbols on a vector signal analyzer.",
     ],
   },
   "29.18": {
@@ -5316,6 +7425,11 @@ const TOPIC_DETAILS = {
       "U = k x u_c, with k = 2",
     ],
     example: "Two independent sources of 0.3 dB and 0.4 dB give u_c = sqrt(0.09 + 0.16) = 0.5 dB.",
+    useCases: [
+      "Building an uncertainty budget for a conducted power measurement so the reported value has a stated error bound.",
+      "Deciding whether a measured margin is a real pass, given the uncertainty of the measurement chain.",
+      "Reporting a measurement result together with its uncertainty to a customer or a certification lab.",
+    ],
   },
   "30.1": {
     summary: "Electromagnetic interference (EMI) is unwanted electromagnetic energy that disrupts a device or system. It needs three parts: a source, a coupling path, and a victim.",
@@ -5323,6 +7437,11 @@ const TOPIC_DETAILS = {
       "Sources include switching power supplies, clocks, motors, and radio transmitters.",
       "Coupling paths are conduction through wires and radiation through the air or through the enclosure.",
       "Victims are sensitive circuits, receivers, and sensors.",
+    ],
+    useCases: [
+      "Identifying why a switching power supply on the same board as a receiver raises the noise floor of the radio.",
+      "Diagnosing interference that appears when a microcontroller clock is enabled near a sensitive RF front end.",
+      "Planning the noise control a product needs before it goes to an EMC lab.",
     ],
   },
   "30.2": {
@@ -5332,6 +7451,11 @@ const TOPIC_DETAILS = {
       "Immunity requirements control how much external noise a device can tolerate.",
       "EMC is tested against standards and regulations, such as FCC Part 15 and CISPR limits.",
     ],
+    useCases: [
+      "Designing an RF product so it works near other electronics without interference in either direction.",
+      "Setting requirements for a medical or automotive radio that must pass both emission and immunity tests.",
+      "Deciding which EMC requirements apply to an industrial wireless sensor before starting layout.",
+    ],
   },
   "30.3": {
     summary: "Conducted emissions are the noise that a device sends onto its power or signal cables. They are measured on the cable with a line impedance stabilization network (LISN) that defines the impedance seen by the device.",
@@ -5339,6 +7463,11 @@ const TOPIC_DETAILS = {
       "Conducted emission tests usually cover 150 kHz to 30 MHz, with limits set by the product standard.",
       "The LISN provides a defined 50 ohm impedance at RF and passes the mains voltage to the device.",
       "Switching power supplies are a common source. Filtering on the power input is the usual fix.",
+    ],
+    useCases: [
+      "Checking the noise on a product's mains or DC power lead with a LISN during pre-compliance testing.",
+      "Adding a common-mode choke to a power input to reduce conducted noise before the formal test.",
+      "Choosing power-line filter values for a radio with a switching regulator that fails conducted emission checks.",
     ],
   },
   "30.4": {
@@ -5348,6 +7477,11 @@ const TOPIC_DETAILS = {
       "Measurement distances are commonly 3 m or 10 m.",
       "Cables are often the main radiators, so cable routing and shielding have a large effect.",
     ],
+    useCases: [
+      "Measuring the field strength from a device in a semi-anechoic chamber before a certification test.",
+      "Locating a high-frequency emission on a board with a near-field probe before the radiated test.",
+      "Checking whether a cable harness on a device acts as an antenna for unwanted emissions.",
+    ],
   },
   "30.5": {
     summary: "Conducted susceptibility is how well a device resists RF noise that is injected onto its cables. The test couples an RF disturbance onto the cables and checks for malfunction.",
@@ -5356,6 +7490,11 @@ const TOPIC_DETAILS = {
       "Coupling uses a clamp, a coupling/decoupling network, or direct injection, depending on the cable.",
       "Susceptibility is often traced to input circuits and to missing filtering on cables.",
     ],
+    useCases: [
+      "Injecting noise onto a device's power lines in a bulk-current-injection test to check its immunity.",
+      "Checking whether a sensor module resets when a noise burst is injected on its supply input.",
+      "Verifying that a radio's power input filter keeps conducted disturbances away from the RF section.",
+    ],
   },
   "30.6": {
     summary: "Radiated susceptibility is how well a device resists external RF fields. The test exposes the device to a known field from an antenna in a chamber and checks for malfunction.",
@@ -5363,6 +7502,11 @@ const TOPIC_DETAILS = {
       "IEC 61000-4-3 is a common standard for radiated immunity testing.",
       "Test fields are usually amplitude-modulated, which helps reveal sensitivity to pulsed or modulated interference.",
       "The field strength is set by the product standard, and it is measured at the device location.",
+    ],
+    useCases: [
+      "Exposing a device to a known field in a chamber to check that its radio link keeps working.",
+      "Testing a vehicle radio for immunity to nearby transmitters during a pre-release check.",
+      "Checking whether a handheld transmitter's own field disturbs the device's sensor electronics.",
     ],
   },
   "30.7": {
@@ -5377,6 +7521,11 @@ const TOPIC_DETAILS = {
       "A (dB) = 8.686 x t / delta",
     ],
     example: "A shield with A = 20 dB and R = 60 dB has SE of about 80 dB, neglecting B.",
+    useCases: [
+      "Choosing a metal can or gasket to shield a local oscillator from the rest of a radio board.",
+      "Measuring how much an enclosure reduces external fields before it is approved.",
+      "Checking the seam and aperture design of a shield enclosure that has a display window.",
+    ],
   },
   "30.8": {
     summary: "Grounding provides low-impedance return paths for currents, so noise stays in a defined path and does not spread through the system. Good grounding reduces both emissions and susceptibility.",
@@ -5384,6 +7533,11 @@ const TOPIC_DETAILS = {
       "A low-impedance ground plane or a short bonding strap is needed at RF, because wire inductance dominates at high frequency.",
       "Single-point grounding suits low-frequency circuits. At RF, a single ground point has high inductive impedance over its wire length, so designers use multipoint, short-bond grounding to keep the return-path impedance low.",
       "Return currents follow the path of least impedance, so the return path should be planned with the signal path.",
+    ],
+    useCases: [
+      "Connecting a shield to chassis ground at a single point to avoid creating a ground loop in a sensor module.",
+      "Laying out the ground plane so RF return currents stay under the signal traces.",
+      "Deciding where chassis and digital ground meet on a board with both a radio and a motor driver.",
     ],
   },
   "30.9": {
@@ -5397,6 +7551,11 @@ const TOPIC_DETAILS = {
       "f_c = 1 / (2 x pi x R x C)",
     ],
     example: "For R = 100 ohm and C = 1 nF: f_c = 1 / (2 x pi x 100 x 1e-9) = 1.59 MHz.",
+    useCases: [
+      "Adding a feedthrough filter to the DC supply of a radio module to keep switching noise out of the RF section.",
+      "Placing a low-pass filter on a digital control line that feeds an RF switch.",
+      "Choosing filter components for the power rail of a transmitter to meet a conducted emission limit.",
+    ],
   },
   "30.10": {
     summary: "Common-mode noise is noise that appears in the same direction on both conductors of a cable, with the return current flowing through ground or the chassis. It is a major source of radiated emissions from cables.",
@@ -5404,6 +7563,11 @@ const TOPIC_DETAILS = {
       "Common-mode current flows on the cable shield, ground, or both, so the cable acts as an antenna.",
       "Common-mode chokes and ferrites raise the impedance of the common-mode path. Grounding (bonding, or filter capacitors to chassis) gives the common-mode current a low-impedance return path.",
       "Common-mode noise is measured with a current probe or by the conducted emission test.",
+    ],
+    useCases: [
+      "Diagnosing a cable that radiates because common-mode current flows on its outer shield or conductors.",
+      "Adding a common-mode choke to a USB or Ethernet connection on a radio gateway.",
+      "Checking whether a long cable on a device converts differential signals into common-mode noise.",
     ],
   },
   "30.11": {
@@ -5413,6 +7577,11 @@ const TOPIC_DETAILS = {
       "Keeping the supply and return lines close together reduces the loop area and the radiation.",
       "Differential-mode noise is reduced by filter capacitors placed close to the noise source.",
     ],
+    useCases: [
+      "Filtering the power supply input of a radio to reduce the differential noise current on the supply lines.",
+      "Using an X capacitor across the mains input to suppress differential-mode noise from a charger.",
+      "Measuring differential-mode emissions from a device's power cable to find the source.",
+    ],
   },
   "30.12": {
     summary: "PCB coupling is the transfer of noise between traces, planes, and components on a circuit board by electric and magnetic fields. It is a main source of crosstalk and emissions in dense designs.",
@@ -5420,6 +7589,11 @@ const TOPIC_DETAILS = {
       "Capacitive coupling depends on the spacing and the overlap between traces. Inductive coupling depends on the loop areas.",
       "A broken return path under a signal trace increases coupling and radiation.",
       "Ground planes, guard traces, and separation between noisy and sensitive areas reduce PCB coupling.",
+    ],
+    useCases: [
+      "Separating an antenna feed trace from a noisy clock trace to avoid coupling on a two-layer radio board.",
+      "Checking crosstalk between parallel RF lines before the board is sent for fabrication.",
+      "Planning module component placement so a switching regulator is kept away from the LNA.",
     ],
   },
   "30.13": {
@@ -5430,6 +7604,11 @@ const TOPIC_DETAILS = {
       "Cable routing and length matter as much as cable type.",
     ],
     example: "A cable of length 1 m is a quarter wavelength at 75 MHz, because lambda = 3e8 / 75e6 = 4 m and lambda / 4 = 1 m.",
+    useCases: [
+      "Adding ferrites or shielded cable to a sensor's interface cable to reduce emissions measured at the cable.",
+      "Checking whether an unshielded cable on a gateway raises radiated emissions above the limit.",
+      "Choosing a shielded connector for an antenna cable on a high-power device.",
+    ],
   },
   "30.14": {
     summary: "RF immunity is a device's ability to operate correctly in the presence of RF fields, such as from nearby transmitters. It is tested by exposing the device to a modulated RF field.",
@@ -5437,6 +7616,11 @@ const TOPIC_DETAILS = {
       "Tests commonly use an amplitude-modulated test signal, such as 80% AM at 1 kHz, as set by IEC 61000-4-3.",
       "Input circuits, cables, and the enclosure are the usual paths for RF energy into a device.",
       "Rectification of RF in semiconductor junctions can shift DC bias and cause errors.",
+    ],
+    useCases: [
+      "Testing a receiver for immunity to strong nearby transmitters such as cellular base stations.",
+      "Checking whether a GPS receiver is desensitized by a nearby 5G transmitter in a vehicle.",
+      "Adding a filter or SAW preselector so out-of-band signals do not desensitize a receiver.",
     ],
   },
   "30.15": {
@@ -5450,6 +7634,11 @@ const TOPIC_DETAILS = {
       "E = 0.5 x C x V^2",
     ],
     example: "A 100 pF body model charged to 4 kV stores E = 0.5 x 100e-12 x (4000)^2 = 0.8 mJ.",
+    useCases: [
+      "Adding ESD protection to the antenna port of a handheld radio that users handle often.",
+      "Verifying that an exposed RF connector on a sensor survives an electrostatic discharge test without damage.",
+      "Choosing a low-capacitance TVS diode for an RF signal line where the added capacitance is acceptable.",
+    ],
   },
   "30.16": {
     summary: "EMC test procedures define how emission and immunity tests are set up, run, and reported. They specify the test site, the instruments, the device setup, and the pass criteria.",
@@ -5458,6 +7647,11 @@ const TOPIC_DETAILS = {
       "Immunity tests use a signal generator, an amplifier, and an antenna or injection network, with the device monitored for performance criteria.",
       "Pre-compliance testing in the lab finds most problems before the formal test at an accredited site.",
     ],
+    useCases: [
+      "Writing the test plan for a radio's emission and immunity certification at an accredited lab.",
+      "Setting up a pre-compliance test on the bench before booking time at an accredited test site.",
+      "Documenting the device configuration and pass criteria in a test report for an EMC submission.",
+    ],
   },
   "31.1": {
     summary: "RF stackup design sets the order and thickness of copper and dielectric layers in a PCB. The stackup decides trace impedance, return paths, and how much coupling occurs between layers.",
@@ -5465,6 +7659,11 @@ const TOPIC_DETAILS = {
       "Each RF signal layer should sit next to an unbroken reference plane, so the return current has a clear path.",
       "The dielectric height between a signal layer and its reference plane sets the trace width needed for a target impedance.",
       "A common four-layer stack is signal, ground, power, signal. The ground plane sits directly under the top-layer RF traces.",
+    ],
+    useCases: [
+      "Choosing a four-layer stackup for a 2.4 GHz radio board so each RF layer sits over an unbroken ground plane.",
+      "Setting the dielectric thickness between the top layer and ground so the 50 ohm trace width fits the board's minimum feature size.",
+      "Reviewing a fabricator's proposed stackup before release to confirm the RF layers keep their planned reference planes.",
     ],
   },
   "31.2": {
@@ -5478,6 +7677,11 @@ const TOPIC_DETAILS = {
       "Z0 (ohm) = (87 / sqrt(er + 1.41)) x ln(5.98 x H / (0.8 x W + T))  [microstrip estimate; H, W, T in the same units]",
     ],
     example: "Assume er = 4.3, H = 0.2 mm, W = 0.35 mm, T = 0.035 mm. Then sqrt(5.71) = 2.390, 87 / 2.390 = 36.4, 5.98 x 0.2 / (0.28 + 0.035) = 3.80, and ln(3.80) = 1.334. Z0 = 36.4 x 1.334 = 48.6 ohm. Narrowing the trace slightly raises the impedance toward 50 ohm.",
+    useCases: [
+      "Sizing the 50 ohm feedline from a chip antenna to the matching network on a Bluetooth module.",
+      "Specifying 100 ohm differential pairs for the high-speed interface between a transceiver and its baseband processor.",
+      "Writing the impedance target and tolerance on the fabrication drawing for a board that carries an RF front end.",
+    ],
   },
   "31.3": {
     summary: "A microstrip is a trace on the top layer over a ground plane. It is the most common transmission line on RF boards because it is simple to fabricate and easy to probe.",
@@ -5485,6 +7689,11 @@ const TOPIC_DETAILS = {
       "The characteristic impedance depends on trace width and the height above the ground plane.",
       "Part of the field sits in air above the trace, so the effective dielectric constant is lower than the laminate value.",
       "Keep the ground plane under the full length of the trace. A split or cutout under the line raises loss and changes the impedance.",
+    ],
+    useCases: [
+      "Routing a 50 ohm microstrip from an SMA connector to a power amplifier output on the top layer.",
+      "Laying out the short RF feed between an LNA and a filter on the outer layer, where the trace can be probed during bring-up.",
+      "Adjusting trace width and length in a microstrip matching section after measuring a prototype's S11.",
     ],
   },
   "31.4": {
@@ -5494,6 +7703,11 @@ const TOPIC_DETAILS = {
       "Add ground vias or a via fence along the ground strips. This ties the grounds together and suppresses the slotline mode.",
       "A grounded CPW adds a ground plane below the trace. The plane gives more shielding and a lower-impedance return path.",
     ],
+    useCases: [
+      "Routing a 50 ohm CPW feed from a coaxial launch to a circuit on a single-layer ceramic substrate.",
+      "Choosing CPW over microstrip for a filter section where the ground strips must tie directly to a top-layer ground pour.",
+      "Placing ground vias along both CPW ground strips in a switch module to suppress the slotline mode.",
+    ],
   },
   "31.5": {
     summary: "A ground plane gives RF current a low-impedance return path. Plane continuity matters more than plane area at RF.",
@@ -5501,6 +7715,11 @@ const TOPIC_DETAILS = {
       "Return current flows directly under the signal trace on the nearest plane. It takes the shortest, lowest-inductance path, not the shortest path in the layout.",
       "A slot or split under a high-speed trace forces the return current to detour. The detour increases loop area, crosstalk, and radiated emissions.",
       "Tie ground planes together with several vias, especially near layer changes and connectors.",
+    ],
+    useCases: [
+      "Keeping a continuous ground under a 2.4 GHz antenna feed so the return current stays beneath the trace.",
+      "Finding a slot in the ground plane that forces return current around it during emissions debugging.",
+      "Placing stitching vias at the edges of a PA ground pour near the output connector.",
     ],
   },
   "31.6": {
@@ -5514,6 +7733,11 @@ const TOPIC_DETAILS = {
       "L (nH) = 5.08 x h x [ln(4 x h / d) + 1], with h (via length) and d (drill diameter) both in inches",
     ],
     example: "A 0.063 in (1.6 mm) via with a 0.012 in drill has L = 5.08 x 0.063 x [ln(21) + 1] = 5.08 x 0.063 x 4.04 = 1.29 nH. At 2.4 GHz its reactance is 2 x pi x 2.4e9 x 1.29e-9 = 19.5 ohm, which is large compared with a 50 ohm line.",
+    useCases: [
+      "Accounting for the extra inductance of a via in the shunt-C matching network of a 5 GHz amplifier.",
+      "Choosing between a single via and an array of vias for the ground return under a high-power PA footprint.",
+      "Deciding whether to back-drill the signal vias on a thick board that carries a microwave link.",
+    ],
   },
   "31.7": {
     summary: "Ground stitching places many vias that connect separate ground planes or ground pours. Stitching lowers the ground impedance and keeps return currents close to their signals.",
@@ -5521,6 +7745,11 @@ const TOPIC_DETAILS = {
       "Place stitching vias near signal vias, along the edges of RF traces, and around shield fences.",
       "A common rule of thumb is a via spacing well below one-tenth of a wavelength at the highest frequency of concern.",
       "Stitching vias that are too far apart let the ground planes resonate and radiate. Check spacing on boards with high-frequency content.",
+    ],
+    useCases: [
+      "Adding a via fence around a coplanar feed to prevent a parallel-plate mode between the ground planes.",
+      "Stitching the top and bottom ground pours on a GPS receiver board to keep the LNA input grounded.",
+      "Placing stitching vias around the edge of a shielded RF section so the shield cover sits on a solid ground.",
     ],
   },
   "31.8": {
@@ -5530,6 +7759,11 @@ const TOPIC_DETAILS = {
       "Conducted coupling also travels through power rails, so filter each block's supply with decoupling and ferrite or RC filters.",
       "Isolation in dB is 20 x log10(V1 / V2), where V1 is the undisturbed voltage and V2 is the coupled voltage.",
     ],
+    useCases: [
+      "Separating the transmitter PA and the sensitive receiver LNA on a transceiver board to limit coupling between them.",
+      "Placing a guard trace or ground moat between a digital clock and an RF input to reduce spurs at the receiver.",
+      "Checking isolation between two radios on one board to confirm the transmitting radio does not desensitize the receiving one.",
+    ],
   },
   "31.9": {
     summary: "A shielding can is a metal cover soldered over an RF circuit block. It blocks radiated coupling into and out of the block.",
@@ -5537,6 +7771,11 @@ const TOPIC_DETAILS = {
       "The can must be grounded to the board at many points along its edge. Gaps in the solder seal leak field and reduce shielding.",
       "Cans enclose a cavity, which can resonate at high frequency. Keep the cavity small or add absorbing material if needed.",
       "Cans add height and cost, and they make rework harder. Plan their space in the component placement early.",
+    ],
+    useCases: [
+      "Fitting a metal can over the matching network and VCO on a module to block leakage into nearby circuits.",
+      "Choosing the can height and ground-pad spacing so the solder-down shield clears the components under it during rework.",
+      "Adding a shield can to a GNSS receiver stage that sits close to a switching regulator.",
     ],
   },
   "31.10": {
@@ -5546,6 +7785,11 @@ const TOPIC_DETAILS = {
       "Plane cutouts, slots, or long detours in the return path increase loop inductance and create common-mode noise.",
       "Keep digital and RF return paths separate where they share a board, and join them at a single point.",
     ],
+    useCases: [
+      "Tracing the return path of a clock line that crosses a gap in the reference plane to predict radiated noise.",
+      "Moving a ground via so the return current for a high-speed RF output has a direct path back to its source.",
+      "Deciding where the return path should cross between separate analog and digital ground areas on a mixed-signal board.",
+    ],
   },
   "31.11": {
     summary: "Crosstalk is unwanted coupling between nearby traces. It appears as noise or spurious signals on a victim trace.",
@@ -5553,6 +7797,11 @@ const TOPIC_DETAILS = {
       "Increase trace spacing, shorten parallel runs, and route adjacent layers orthogonally to reduce coupling.",
       "Rule of thumb: keep the center-to-center spacing at least three times the trace width for lower coupling.",
       "A grounded guard trace with stitching vias between two sensitive lines reduces coupling further.",
+    ],
+    useCases: [
+      "Spacing two parallel RF traces on a receiver board so the coupling between them does not raise the noise floor.",
+      "Routing a digital serial bus away from the 2.4 GHz antenna feed to avoid spurs at the receiver input.",
+      "Adding a ground guard between a local oscillator trace and a sensitive IF trace in a mixer stage.",
     ],
   },
   "31.12": {
@@ -5562,6 +7811,11 @@ const TOPIC_DETAILS = {
       "Keep input and output paths apart so the output does not feed back into the input.",
       "Place decoupling capacitors close to the supply pins, with short vias to the ground plane.",
     ],
+    useCases: [
+      "Placing a decoupling capacitor close to the supply pin of an RF amplifier so its return path stays short.",
+      "Positioning a matching network next to the output pin of a PA to minimize the trace length between them.",
+      "Orienting an RF filter so its input and output ports sit at opposite ends of the board to limit coupling.",
+    ],
   },
   "31.13": {
     summary: "RF connectors transition a signal from a cable or instrument to a PCB trace. The connector type sets the usable frequency range, size, and mating cycles.",
@@ -5570,6 +7824,11 @@ const TOPIC_DETAILS = {
       "U.FL (also called IPEX) is a small board-mount connector for compact modules and antennas.",
       "Unverified: typical rated limits are about 18 GHz for SMA, about 6 GHz for U.FL, and about 40 GHz for SMP. Check the datasheet of the exact part.",
       "The footprint and launch geometry on the PCB often limit performance more than the connector does.",
+    ],
+    useCases: [
+      "Selecting a U.FL connector for the antenna port of a compact Wi-Fi module.",
+      "Mounting an edge-launch SMA connector so the transition from its pin to the microstrip stays short and well grounded.",
+      "Checking the mating-cycle rating of a connector used for repeated lab characterization of a prototype.",
     ],
   },
   "31.14": {
@@ -5583,6 +7842,11 @@ const TOPIC_DETAILS = {
       "Tj = Ta + P x theta_JA  (Tj: junction temperature, Ta: ambient, P: dissipated power, theta_JA: junction-to-ambient thermal resistance in deg C/W)",
     ],
     example: "With Ta = 85 deg C, P = 2 W, and theta_JA = 25 deg C/W, Tj = 85 + 2 x 25 = 135 deg C.",
+    useCases: [
+      "Placing thermal vias under the exposed pad of a power amplifier to move heat to the board's inner ground planes.",
+      "Planning copper area around a high-power transmitter PA so its junction temperature stays within the datasheet limit.",
+      "Deciding whether a heatsink or a thicker copper pour is needed for a radio that transmits continuously in a sealed enclosure.",
+    ],
   },
   "31.15": {
     summary: "PCB material selection chooses the laminate by dielectric constant, loss, stability, and cost. The laminate sets impedance, loss, and how much the board performance varies.",
@@ -5590,6 +7854,11 @@ const TOPIC_DETAILS = {
       "Unverified: FR-4 is often quoted with a dielectric constant near 4.2 to 4.5 and a loss tangent near 0.02. These values vary by grade and lot, so use the laminate datasheet.",
       "PTFE-based and ceramic-filled RF laminates have lower loss and more stable dielectric constant, at higher cost and with harder fabrication.",
       "Match the laminate to the frequency, power, and budget. The choice affects both loss and the variation of impedance across the board.",
+    ],
+    useCases: [
+      "Choosing a low-loss laminate instead of standard FR-4 for a 5.8 GHz radar front end.",
+      "Comparing the dielectric constant and loss tangent of candidate laminates before committing to a stackup for a GNSS board.",
+      "Selecting a laminate whose dielectric constant stays stable across the temperature range of an outdoor radio.",
     ],
   },
   "31.16": {
@@ -5604,6 +7873,11 @@ const TOPIC_DETAILS = {
       "alpha_d (dB/m) = 8.686 x alpha_d (Np/m)",
     ],
     example: "At 10 GHz with er = 3.5 and tan_delta = 0.002 (low-loss laminate): alpha_d = pi x 1e10 x 1.871 x 0.002 / 3e8 = 0.392 Np/m, which is 3.4 dB/m. For FR-4 with er = 4.3 and tan_delta = 0.02 at the same frequency, alpha_d = 37.7 dB/m. The values are assumed for illustration.",
+    useCases: [
+      "Estimating how much a longer feed on an FR-4 board attenuates a 5 GHz signal before choosing a lower-loss laminate.",
+      "Deciding whether the loss of a filter built on the board is acceptable or whether the filter should move to a ceramic substrate.",
+      "Comparing the insertion loss of the same RF path on two laminates during a board revision.",
+    ],
   },
   "31.17": {
     summary: "Conductor loss is power lost in the copper of a trace or plane. It rises with the square root of frequency because current crowds into a thin layer at the surface.",
@@ -5617,6 +7891,11 @@ const TOPIC_DETAILS = {
       "mu0 = 4 x pi x 10^-7 H/m, sigma (copper) = 5.8 x 10^7 S/m",
     ],
     example: "At 1 GHz, delta = 1 / sqrt(pi x 1e9 x 4 pi x 1e-7 x 5.8e7) = 2.09 micrometers. Copper traces thicker than a few skin depths carry the current on their surface layer.",
+    useCases: [
+      "Choosing a thicker copper weight for a high-Q matching inductor on the board to reduce its series resistance.",
+      "Checking how skin effect at microwave frequencies concentrates current at the surface of a microstrip in a microwave link.",
+      "Estimating how the surface roughness of copper foil adds to the line loss of a long feed.",
+    ],
   },
   "31.18": {
     summary: "Manufacturing tolerances are the allowed variations in etch width, dielectric thickness, and copper thickness. These variations shift impedance, loss, and tuning from one board to the next.",
@@ -5624,6 +7903,11 @@ const TOPIC_DETAILS = {
       "Etch width varies with the process, and narrow traces vary by a larger percentage than wide ones.",
       "Dielectric thickness and dielectric constant also vary between laminate lots, which shifts impedance.",
       "Use the fabricator's stated tolerances, and ask for impedance test coupons or time-domain reflectometry (TDR) checks on production boards.",
+    ],
+    useCases: [
+      "Setting the trace-width tolerance on a 50 ohm feed so the fabricated impedance stays within the radio's matching budget.",
+      "Reviewing dielectric thickness variation from a fabricator before ordering a prototype panel.",
+      "Comparing a batch of fabricated boards against the design S-parameters to see whether fabrication spread explains a match shift.",
     ],
   },
   "32.1": {
@@ -5633,6 +7917,11 @@ const TOPIC_DETAILS = {
       "Unverified: exact transit frequencies depend on the node and device flavor. Check the process design kit for the target node.",
       "The silicon substrate is lossy and metal layers are thin, so on-chip inductors and transmission lines have lower Q than in other technologies.",
     ],
+    useCases: [
+      "Choosing a CMOS process for a low-cost 2.4 GHz transceiver that integrates the LNA, mixer, and synthesizer on one die.",
+      "Deciding whether a Wi-Fi front end can use CMOS instead of a SiGe process given its cost and power targets.",
+      "Evaluating the transit and maximum-oscillation frequencies of a CMOS node before committing to a 5 GHz design.",
+    ],
   },
   "32.2": {
     summary: "SiGe RFIC technology uses silicon-germanium heterojunction bipolar transistors (HBTs). It combines silicon manufacturing with transistor speed close to compound semiconductors.",
@@ -5640,6 +7929,11 @@ const TOPIC_DETAILS = {
       "SiGe HBTs have high transit and maximum oscillation frequencies, which suits high-speed and millimeter-wave circuits.",
       "The devices offer good noise performance and high output power per unit area in power amplifiers.",
       "The process costs more than standard CMOS and offers less digital integration density.",
+    ],
+    useCases: [
+      "Selecting a SiGe BiCMOS process for a high-linearity mixer in a base-station receiver.",
+      "Designing a low-noise front end for a satellite or radar receiver where SiGe HBT noise performance is needed.",
+      "Choosing SiGe over CMOS for a VCO that must hold its phase noise at a high output frequency.",
     ],
   },
   "32.3": {
@@ -5649,6 +7943,11 @@ const TOPIC_DETAILS = {
       "The semi-insulating substrate supports low-loss passive components and good isolation.",
       "GaAs is common in handset power amplifiers and RF switches. Its power density is lower than GaN.",
     ],
+    useCases: [
+      "Building a power amplifier MMIC for a microwave point-to-point link on a GaAs process.",
+      "Selecting a GaAs pHEMT LNA for a receiver front end where low noise and high gain are needed at microwave frequencies.",
+      "Specifying a GaAs switch for the transmit-receive path of an antenna in a handset front end.",
+    ],
   },
   "32.4": {
     summary: "GaN MMIC technology uses gallium nitride high-electron-mobility transistors (HEMTs) to build monolithic circuits. It offers high power density and high breakdown voltage.",
@@ -5656,6 +7955,11 @@ const TOPIC_DETAILS = {
       "GaN tolerates high drain voltage, so one device delivers high output power at a given area.",
       "GaN is used in base station and radar power amplifiers, where output power and efficiency matter most.",
       "Substrate cost and thermal management are the main challenges. Heat flows out of a small hot area, so the thermal path must be designed carefully.",
+    ],
+    useCases: [
+      "Choosing a GaN MMIC for a high-power radar transmitter that needs high output power from a single die.",
+      "Designing a wideband power amplifier for an electronic-warfare transmitter on a GaN process.",
+      "Comparing GaN and LDMOS for a cellular base-station PA where efficiency and bandwidth drive the decision.",
     ],
   },
   "32.5": {
@@ -5665,6 +7969,11 @@ const TOPIC_DETAILS = {
       "A large-signal (nonlinear) model describes behavior at high power, where distortion and compression matter. Examples include BSIM and the Angelov model family.",
       "Verify models by comparing simulated S-parameters with measured S-parameters across the operating range and bias points.",
     ],
+    useCases: [
+      "Extracting a small-signal model of a FET from S-parameter measurements to design an LNA input match.",
+      "Fitting a nonlinear transistor model so a PA simulation predicts gain compression and harmonic content.",
+      "Checking that the foundry's device model matches a test chip before taping out an RF block.",
+    ],
   },
   "32.6": {
     summary: "RF device layout arranges the transistor geometry to reduce parasitics. Layout choices often limit gain and noise more than the process does.",
@@ -5672,6 +7981,11 @@ const TOPIC_DETAILS = {
       "Split a wide transistor into many parallel fingers. This lowers gate resistance and keeps the device compact.",
       "Keep gate, drain, and source connections short and symmetric, and contact the fingers from both ends when the gate is long.",
       "Use guard rings and substrate contacts to limit coupling and latch-up risk.",
+    ],
+    useCases: [
+      "Laying out a multi-finger RF transistor so the gate and drain feeds are balanced and the parasitics stay small.",
+      "Placing ground vias around the source of a FET in a PA die to keep the source inductance low.",
+      "Choosing a layout that keeps the input and output of an amplifier stage physically separated to avoid feedback.",
     ],
   },
   "32.7": {
@@ -5685,6 +7999,11 @@ const TOPIC_DETAILS = {
       "Q = w x L / R, with w = 2 x pi x f",
     ],
     example: "A 2 nH inductor with a 5 ohm series loss at 5 GHz has w = 2 x pi x 5e9 = 3.14e10 rad/s. Its reactance is wL = 62.8 ohm, so Q = 62.8 / 5 = 12.6.",
+    useCases: [
+      "Designing a spiral inductor for the tank of an on-chip VCO in a 5 GHz CMOS transmitter.",
+      "Choosing inductor geometry for the matching network of an RFIC LNA, where the inductor's Q limits the noise figure.",
+      "Comparing the simulated self-resonance of a spiral inductor with the target operating frequency before committing the layout.",
+    ],
   },
   "32.8": {
     summary: "On-chip transformers are coupled coils that transform impedance, convert single-ended and differential signals, and provide DC isolation.",
@@ -5695,6 +8014,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Z_primary = (Np / Ns)^2 x Z_load  (ideal transformer)",
+    ],
+    useCases: [
+      "Using an on-chip transformer to convert a differential LNA output into a single-ended mixer input.",
+      "Designing a balun transformer between a single-ended PA output and a differential antenna feed on a transceiver die.",
+      "Checking the coupling of an on-chip transformer used for impedance transformation in a PA matching stage.",
     ],
   },
   "32.9": {
@@ -5708,6 +8032,11 @@ const TOPIC_DETAILS = {
       "C = eps0 x er x A / d  (parallel-plate estimate; eps0 = 8.854e-12 F/m)",
     ],
     example: "A MIM capacitor 100 um x 100 um (A = 1e-8 m^2) with a silicon nitride dielectric (er = 7, assumed) and a 50 nm gap has C = 8.854e-12 x 7 x 1e-8 / 5e-8 = 12.4 pF.",
+    useCases: [
+      "Choosing MIM capacitors for the DC-blocking and tuning capacitors in a 60 GHz RFIC.",
+      "Selecting a capacitor type for an on-chip LC tank in a VCO where the capacitor loss limits the tank Q.",
+      "Sizing a bypass capacitor on the bias line of a PA so the RF signal does not reach the supply.",
+    ],
   },
   "32.10": {
     summary: "RF parasitic extraction computes the resistance, capacitance, and inductance of the layout from its geometry. The extracted values feed a simulation to check the design after layout.",
@@ -5716,6 +8045,11 @@ const TOPIC_DETAILS = {
       "Post-layout simulation often shifts the center frequency, reduces the gain, and changes the match compared with the schematic simulation.",
       "Check layout-versus-schematic consistency before extraction, so that device connections match the intended circuit.",
     ],
+    useCases: [
+      "Running parasitic extraction on a completed LNA layout to confirm that post-layout gain matches the pre-layout simulation.",
+      "Extracting interconnect capacitance from an RFIC netlist before signing off a 28 GHz transmitter.",
+      "Comparing pre-layout and post-layout simulations to find the parasitic that shifts the oscillation frequency of a VCO.",
+    ],
   },
   "32.11": {
     summary: "Substrate coupling is the transfer of signals between circuit blocks through the silicon substrate. It is a major source of isolation failure in mixed-signal and RF chips.",
@@ -5723,6 +8057,11 @@ const TOPIC_DETAILS = {
       "A lightly doped substrate conducts signals from one block to another, and the coupling grows with frequency.",
       "Guard rings, deep trench isolation, and separating sensitive blocks reduce coupling.",
       "Model the substrate with an RC network or a full-wave tool when isolation matters for the design.",
+    ],
+    useCases: [
+      "Estimating how much digital switching noise on a mixed-signal RFIC couples through the substrate into the LNA.",
+      "Placing guard rings around a sensitive LNA to reduce substrate noise from a nearby clock driver.",
+      "Deciding whether deep trench isolation is needed between a transmitter PA and the receiver on a single die.",
     ],
   },
   "32.12": {
@@ -5737,6 +8076,11 @@ const TOPIC_DETAILS = {
       "k = 1.381 x 10^-23 J/K, T = 290 K",
     ],
     example: "For R = 50 ohm, T = 290 K, and B = 1 MHz: 4 x 1.381e-23 x 290 x 50 x 1e6 = 8.0e-13 V^2, so v_n = 0.89 microvolts rms.",
+    useCases: [
+      "Simulating the noise figure of an LNA stage with the foundry's noise model before the link budget is closed.",
+      "Checking the thermal and flicker noise contribution of a CMOS mixer to decide whether that noise matters at the system level.",
+      "Modeling the phase noise contributed by a VCO's active devices when estimating the noise at a synthesizer output.",
+    ],
   },
   "32.13": {
     summary: "RF circuit simulation predicts circuit behavior using small-signal and large-signal analysis. Engineers use it to verify gain, match, noise, and distortion before tape-out.",
@@ -5745,6 +8089,11 @@ const TOPIC_DETAILS = {
       "Harmonic balance computes steady-state response of nonlinear circuits driven by RF tones, such as compression and intermodulation.",
       "Transient and envelope simulation handle modulated signals and settling. Commercial tools include Cadence Spectre RF and Keysight ADS.",
     ],
+    useCases: [
+      "Running harmonic balance on a PA to predict compression and the output spectrum before tape-out.",
+      "Using an S-parameter simulation to check the stability of a two-stage LNA across a wide frequency range.",
+      "Setting up a transient simulation of VCO start-up to confirm the oscillator starts reliably over process corners.",
+    ],
   },
   "32.14": {
     summary: "Electromagnetic (EM) co-simulation runs a full-wave solver on layout structures and combines the result with the circuit simulation. It captures coupling and radiation effects that circuit models miss.",
@@ -5752,6 +8101,11 @@ const TOPIC_DETAILS = {
       "Use EM simulation for on-chip inductors, transformers, pads, bond wires, and package traces, where distributed effects matter.",
       "Full-wave solutions are slow, so simulate blocks separately and connect them through port-based S-parameter models.",
       "Define ports and de-embed test fixtures carefully. A wrong reference plane shifts the simulated impedance.",
+    ],
+    useCases: [
+      "Running an EM simulation on a spiral inductor and its pad layout to capture coupling into the substrate.",
+      "Co-simulating a packaged RFIC with its bond wires and package leads to check the input match as seen from the board.",
+      "Verifying the layout of an on-chip balun with a full-wave solver before committing to fabrication.",
     ],
   },
   "32.15": {
@@ -5762,6 +8116,11 @@ const TOPIC_DETAILS = {
       "The package thermal path carries heat from the die. Select the package and die attach with the total power dissipation in mind.",
     ],
     example: "A 0.5 mm bond wire, at about 1 nH per mm, has L = 0.5 nH. At 10 GHz its reactance is 2 x pi x 1e10 x 0.5e-9 = 31.4 ohm, which must be included in the match.",
+    useCases: [
+      "Choosing a flip-chip or wire-bond package for a 60 GHz transceiver, where bond-wire inductance shifts the match.",
+      "Modeling the package lead inductance and ground connections before finalizing the board footprint for a QFN RFIC.",
+      "Selecting an exposed-pad package for a PA IC that must move its heat into the board.",
+    ],
   },
   "32.16": {
     summary: "RFIC testing measures the RF performance of dies or packaged parts. Tests cover S-parameters, output power, noise figure, and linearity.",
@@ -5770,6 +8129,11 @@ const TOPIC_DETAILS = {
       "De-embedding removes the probe pads and test structures from the measurement, so the result describes only the device.",
       "Production test uses faster, cheaper measurements that cover the key specifications, and uses lab characterization for full characterization.",
     ],
+    useCases: [
+      "Writing a wafer-probe test plan for an LNA chip that checks gain, noise figure, and input match before dicing.",
+      "Using on-wafer probing to measure an oscillator's output frequency before the die is packaged.",
+      "Building a production test fixture that verifies output power and harmonic levels of a PA module.",
+    ],
   },
   "32.17": {
     summary: "Yield optimization designs an RFIC to meet specifications across process variation, so that a higher share of dies pass test.",
@@ -5777,6 +8141,11 @@ const TOPIC_DETAILS = {
       "Corner analysis checks the design at the slow, typical, and fast process corners and at the temperature and supply extremes.",
       "Monte Carlo analysis samples the random variation of device and passive parameters, and gives the probability that each specification is met.",
       "Center the design so the nominal performance sits in the middle of the allowed range, and add margin on the most sensitive specification.",
+    ],
+    useCases: [
+      "Simulating process variation of a VCO to see what fraction of die meet the tuning-range requirement.",
+      "Adjusting a matching network's component values so a PA's output power holds across fabrication spread.",
+      "Deciding whether a design with a narrow bias window should be redesigned to improve production yield.",
     ],
   },
   "33.1": {
@@ -5790,6 +8159,11 @@ const TOPIC_DETAILS = {
       "Av (magnitude) = gm x RL",
     ],
     example: "With gm = 50 mS and RL = 100 ohm, Av = 5, which is 20 x log10(5) = 14 dB.",
+    useCases: [
+      "Designing a single-transistor LNA for a 900 MHz receiver front end where a simple topology is enough.",
+      "Selecting a common-source LNA for a GNSS receiver where the device gain at the operating band is adequate.",
+      "Building a low-cost LNA stage on a CMOS receiver where the input is set by a source-degeneration inductor.",
+    ],
   },
   "33.2": {
     summary: "A common-gate LNA has the input at the source, with the gate held at AC ground. Its input impedance is low and set by the transconductance, which makes it a simple wideband match to 50 ohm.",
@@ -5802,6 +8176,11 @@ const TOPIC_DETAILS = {
       "Zin (ohm) = 1 / gm (approximate, ignores body effect)",
     ],
     example: "For a 50 ohm match, gm = 1 / 50 = 20 mS.",
+    useCases: [
+      "Designing the input stage of a software-defined receiver that must match 50 ohm across a broad band.",
+      "Choosing a common-gate stage for a receiver input that must tolerate a large blocker without the gate capacitance shifting the match.",
+      "Building an input stage for a multi-band receiver where a broadband match is preferred over a narrow matched LNA.",
+    ],
   },
   "33.3": {
     summary: "A cascode LNA stacks a common-source transistor on a common-gate transistor. The stack gives the gain of a common-source amplifier with much less Miller effect.",
@@ -5809,6 +8188,11 @@ const TOPIC_DETAILS = {
       "The common-gate device holds the drain voltage of the input device nearly constant, which removes most of the Miller effect.",
       "The stack raises output impedance and improves isolation and bandwidth. It reduces the usable output swing.",
       "The stack needs more supply headroom. Check that the bias leaves enough voltage across both devices.",
+    ],
+    useCases: [
+      "Using a cascode LNA to reduce Miller capacitance at the input of a 5 GHz receiver.",
+      "Choosing a cascode topology for an LNA whose output drives a mixer that needs high reverse isolation.",
+      "Designing a cascode stage with a separate bias for the common-gate device in a CMOS receiver.",
     ],
   },
   "33.4": {
@@ -5822,6 +8206,11 @@ const TOPIC_DETAILS = {
       "Re(Zin) = wT x Ls, with wT = gm / Cgs = 2 x pi x fT",
     ],
     example: "With fT = 100 GHz and Ls = 0.08 nH, Re(Zin) = 2 x pi x 1e11 x 0.08e-9 = 50.3 ohm.",
+    useCases: [
+      "Setting the source-degeneration inductor of a 2.4 GHz CMOS LNA so the real part of the input impedance equals 50 ohm.",
+      "Choosing an inductively degenerated LNA for a narrowband receiver where noise figure matters more than bandwidth.",
+      "Calculating the input match of a degenerated LNA, where the transistor transconductance sets the real part of the input impedance.",
+    ],
   },
   "33.5": {
     summary: "A noise-canceling LNA adds a second signal path that cancels the noise of the main amplifier. It gives a wideband input match with a low noise figure.",
@@ -5829,6 +8218,11 @@ const TOPIC_DETAILS = {
       "The main path amplifies the signal, and the auxiliary path produces an opposite-phase copy of the noise, so the noise cancels at the output.",
       "Cancellation depends on matching the two paths. Gain and phase mismatch limit the noise reduction in practice.",
       "The extra path uses more power and die area than a single-path LNA.",
+    ],
+    useCases: [
+      "Applying a noise-canceling LNA in a wideband receiver where a resistive input match would add too much noise.",
+      "Choosing a noise-canceling LNA for a wireless receiver with a broad tuning range that the matching network must cover.",
+      "Checking whether the extra bias power of a noise-canceling stage is acceptable in a battery-powered receiver.",
     ],
   },
   "33.6": {
@@ -5838,6 +8232,11 @@ const TOPIC_DETAILS = {
       "Resistive termination gives a broadband match but adds thermal noise, which raises the noise figure.",
       "Track the gain flatness and noise figure across the full band, not only at the center frequency.",
     ],
+    useCases: [
+      "Designing a front end for a receiver that covers 700 MHz to 2.7 GHz without switching input networks.",
+      "Choosing a resistive-feedback or distributed LNA for a cognitive radio that must scan several bands.",
+      "Using a wideband LNA in a test receiver where one fixed match across the full band reduces switching and cost.",
+    ],
   },
   "33.7": {
     summary: "A variable-gain LNA can change its gain to handle a wide range of input signal levels. Lowering the gain prevents compression with strong signals.",
@@ -5846,6 +8245,11 @@ const TOPIC_DETAILS = {
       "Linearity improves at low gain, while the noise figure rises because the front-end gain is lower.",
       "Place the variable-gain stage where the trade-off between noise and linearity is acceptable for the receiver chain.",
     ],
+    useCases: [
+      "Adding gain control to an LNA so a cellular receiver can handle both strong and weak signals.",
+      "Choosing a variable-gain stage for an AGC loop that adjusts receiver gain to keep the mixer out of compression.",
+      "Setting the gain steps of a variable-gain LNA so the receiver keeps its noise figure at maximum gain.",
+    ],
   },
   "33.8": {
     summary: "A differential LNA takes two complementary inputs and produces a balanced output. Balanced operation rejects common-mode noise and supply disturbances.",
@@ -5853,6 +8257,11 @@ const TOPIC_DETAILS = {
       "Even-order distortion products cancel in an ideal balanced amplifier, which improves second-order linearity.",
       "A balun or differential input stage is needed when the antenna or filter is single-ended.",
       "The two branches are matched halves, so a differential LNA needs about twice the devices and bias current of a single-ended LNA with the same per-branch design.",
+    ],
+    useCases: [
+      "Designing a differential LNA to feed a balanced mixer and reject common-mode noise from the supply.",
+      "Choosing a differential LNA in an RFIC where on-chip balun losses would otherwise reduce receiver sensitivity.",
+      "Checking the common-mode rejection of a differential LNA whose output drives a differential ADC through a filter.",
     ],
   },
   "33.9": {
@@ -5866,12 +8275,22 @@ const TOPIC_DETAILS = {
       "F_total = F1 + (F2 - 1) / G1 + (F3 - 1) / (G1 x G2) + ...  (linear noise factors and gains)",
     ],
     example: "Stage 1 has F1 = 2 (3 dB) and G1 = 10 (10 dB). Stage 2 has F2 = 5 (7 dB). F_total = 2 + (5 - 1) / 10 = 2.4, which is 10 x log10(2.4) = 3.8 dB.",
+    useCases: [
+      "Choosing the source impedance that gives the lowest noise figure for an LNA input device, which may differ from the 50 ohm power match.",
+      "Trading the noise-match point against the gain match when an LNA is the first stage of a weak-signal receiver.",
+      "Adjusting the input network of a GaAs LNA to move the noise-optimum impedance toward the antenna's impedance.",
+    ],
   },
   "33.10": {
     summary: "Gain matching sets the input or output network for maximum power gain. It differs from noise matching and from output power matching.",
     points: [
       "Maximum available gain occurs at the conjugate match of the input and output impedances, when the device is unconditionally stable.",
       "A gain match gives a higher noise figure than a noise match. The designer picks the match that meets the system target.",
+    ],
+    useCases: [
+      "Matching the output of an LNA to maximize gain into the next filter or mixer in the receiver chain.",
+      "Designing the output match of a cascode LNA so the stage delivers maximum gain into a 50 ohm load.",
+      "Choosing between a gain match and a noise match when the receiver's link budget is limited by noise figure.",
     ],
   },
   "33.11": {
@@ -5885,6 +8304,11 @@ const TOPIC_DETAILS = {
       "IIP3 (dBm) = Pin + (P_fund_out - P_IM3_out) / 2  (all values in dBm)",
     ],
     example: "With Pin = -20 dBm per tone, the output fundamental is +5 dBm and the third-order product is -35 dBm. IIP3 = -20 + (5 + 35) / 2 = 0 dBm.",
+    useCases: [
+      "Raising the IIP3 of an LNA so a strong nearby cellular blocker does not desensitize the receiver.",
+      "Biasing an LNA for higher linearity when the receiver must work in a high-interference environment.",
+      "Checking the 1 dB compression point of an LNA against the largest expected input signal in a base-station receiver.",
+    ],
   },
   "33.12": {
     summary: "Input protection shields an LNA from strong input signals, electrostatic discharge (ESD), and leakage from a nearby transmitter. The protection devices must not destroy the noise figure.",
@@ -5892,6 +8316,11 @@ const TOPIC_DETAILS = {
       "Limiters and shunt diodes clip large signals. ESD clamps protect the gate oxide from discharge events.",
       "Every protection element adds series loss and noise, so place it before the LNA with the least loss possible.",
       "Use a transmit/receive switch or a limiter ahead of the LNA when the receiver shares an antenna with a high-power transmitter.",
+    ],
+    useCases: [
+      "Adding a series resistor or diode limiter at an LNA input so an antenna-side surge does not damage the gate oxide.",
+      "Choosing a protection network for an LNA that sits behind a transmitter's antenna port during transmit leakage.",
+      "Designing ESD protection on an RF input pad that does not degrade the noise figure of the LNA.",
     ],
   },
   "33.13": {
@@ -5905,6 +8334,11 @@ const TOPIC_DETAILS = {
       "P_DC = Vdd x I",
     ],
     example: "A 1.2 V supply with 5 mA of bias current draws P_DC = 1.2 x 5 = 6 mW.",
+    useCases: [
+      "Reducing the bias current of an LNA in a battery-powered sensor receiver to extend runtime.",
+      "Choosing a lower-power LNA topology for a receiver that listens most of the time and rarely receives.",
+      "Trading the bias point of a wearable receiver's LNA between current draw and noise figure.",
+    ],
   },
   "33.14": {
     summary: "Millimeter-wave LNAs operate above roughly 30 GHz. At these frequencies device gain, interconnect loss, and packaging dominate the design.",
@@ -5912,6 +8346,11 @@ const TOPIC_DETAILS = {
       "The transistor maximum oscillation frequency (fmax) limits the usable gain, so the device must be well above the operating frequency.",
       "Interconnects, transmission lines, and passive components add loss that is significant compared with the amplifier gain.",
       "Antenna-in-package and on-chip antennas often tie the LNA input directly to the antenna, which removes a connector loss.",
+    ],
+    useCases: [
+      "Designing a 28 GHz LNA for a 5G mmWave front end where bond-wire and pad parasitics must be included in the match.",
+      "Choosing a transmission-line matching network for an LNA at 60 GHz, where lumped inductors lose Q.",
+      "Characterizing an mmWave LNA with on-wafer probes and a calibrated network analyzer before integration.",
     ],
   },
   "33.15": {
@@ -5926,6 +8365,11 @@ const TOPIC_DETAILS = {
       "K = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 x |S12 x S21|)",
     ],
     example: "Take S11 = 0.5, S22 = 0.4, S12 = 0.05, S21 = 3 (real values for simplicity). Delta = 0.2 - 0.15 = 0.05. K = (1 - 0.25 - 0.16 + 0.0025) / (2 x 0.15) = 1.98. Since K > 1 and |Delta| < 1, the amplifier is unconditionally stable.",
+    useCases: [
+      "Checking the Rollett K factor and delta of a two-stage LNA to confirm unconditional stability before release.",
+      "Testing an LNA on the bench for oscillation at out-of-band frequencies that a stability simulation might miss.",
+      "Adding a lossy resistor at the gate of a cascode LNA when out-of-band oscillation appears in the measured output.",
+    ],
   },
   "34.1": {
     summary: "A Class A amplifier conducts through the full input cycle, with the transistor biased near the middle of its load line. It has the lowest distortion of the classes and the lowest efficiency.",
@@ -5936,6 +8380,11 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Drain efficiency = Pout / Pdc, with a maximum of 50 percent (ideal, transformer-coupled)",
+    ],
+    useCases: [
+      "Choosing a Class A driver stage for a low-distortion pilot-tone transmitter where linearity matters more than efficiency.",
+      "Using a Class A amplifier as a low-noise gain block in a measurement setup where linearity is the priority.",
+      "Biasing a small-signal driver for a test signal source so its output stays linear.",
     ],
   },
   "34.2": {
@@ -5948,6 +8397,11 @@ const TOPIC_DETAILS = {
     formula: [
       "Maximum drain efficiency = pi / 4 = 78.5 percent (ideal)",
     ],
+    useCases: [
+      "Selecting a push-pull Class B output stage in which two devices each amplify one half of the signal cycle.",
+      "Choosing Class B over Class A for a transmitter stage that must dissipate less heat in its output devices.",
+      "Reviewing the crossover distortion of a Class B output before deciding whether a bias adjustment is needed.",
+    ],
   },
   "34.3": {
     summary: "A Class AB amplifier biases the transistor slightly above cutoff, so each device conducts a little more than half of the cycle. It trades some efficiency for lower crossover distortion.",
@@ -5955,6 +8409,11 @@ const TOPIC_DETAILS = {
       "Class AB is the standard choice for linear push-pull amplifiers, including audio and many RF power stages.",
       "Its efficiency falls between Class A and Class B, depending on the bias point.",
       "The conduction angle is between 180 and 360 degrees for each device.",
+    ],
+    useCases: [
+      "Biasing the final stage of a linear transmitter in Class AB to balance efficiency and linearity.",
+      "Choosing Class AB for a power amplifier carrying a modulated waveform with a high peak-to-average ratio.",
+      "Setting the idle current of a Class AB PA to reduce crossover distortion in an SSB transmitter.",
     ],
   },
   "34.4": {
@@ -5964,6 +8423,11 @@ const TOPIC_DETAILS = {
       "A tuned output network filters the pulses and selects the carrier frequency.",
       "Class C suits constant-envelope signals, such as FM, and it is not suitable for amplitude-modulated signals.",
     ],
+    useCases: [
+      "Using a Class C stage for an FM transmitter where the modulation is constant-envelope.",
+      "Designing a Class C driver for a constant-envelope transmitter where the output filter removes harmonics.",
+      "Choosing Class C for an oscillator-driven output stage where efficiency matters more than linearity.",
+    ],
   },
   "34.5": {
     summary: "A Class D amplifier uses transistors as switches that drive a low-pass filter. Its ideal efficiency is 100 percent because the switch dissipates almost no power.",
@@ -5971,6 +8435,11 @@ const TOPIC_DETAILS = {
       "Switching loss, gate drive, and dead time reduce the real efficiency.",
       "Class D is common in audio amplifiers and at lower RF frequencies, where switching loss stays small.",
       "The output filter removes the switching harmonics, and the filter design sets the bandwidth.",
+    ],
+    useCases: [
+      "Designing a Class D switching driver for a wireless power transmitter that needs high efficiency at a low frequency.",
+      "Choosing a switching output stage for a low-frequency driver where a linear amplifier would waste too much power.",
+      "Checking the switching losses of a Class D stage before selecting the gate driver for a power transfer coil.",
     ],
   },
   "34.6": {
@@ -5980,6 +8449,11 @@ const TOPIC_DETAILS = {
       "The load network is sensitive to component values. Small detuning raises the switch voltage and loss.",
       "Class E works up to several GHz, where it is used in transmitters that need high efficiency with one device.",
     ],
+    useCases: [
+      "Designing a Class E PA for a 13.56 MHz RFID reader transmitter, where zero-voltage switching keeps efficiency high.",
+      "Tuning the shunt capacitor and series network of a Class E stage so the switch voltage is near zero at turn-on.",
+      "Choosing Class E for an ISM-band transmitter whose load impedance is known and stable.",
+    ],
   },
   "34.7": {
     summary: "A Class F amplifier shapes the output voltage and current with harmonic terminations. Shorting the even harmonics and opening the odd harmonics gives a square-like drain voltage with a half-sine current.",
@@ -5988,6 +8462,11 @@ const TOPIC_DETAILS = {
       "Adding third-harmonic control gives most of the efficiency benefit over Class B.",
       "Harmonic loads must be accurate at each frequency, or the waveform and efficiency fall short.",
     ],
+    useCases: [
+      "Designing a Class F PA for a high-efficiency base-station transmitter that shapes the drain voltage with harmonic traps.",
+      "Terminating the second and third harmonics at the output of a power amplifier so the device voltage waveform becomes square.",
+      "Choosing Class F when the PA's harmonic impedances can be controlled across the operating band.",
+    ],
   },
   "34.8": {
     summary: "An inverse Class F amplifier swaps the harmonic terminations of Class F. The drain voltage becomes half-sine and the current becomes square-like.",
@@ -5995,6 +8474,11 @@ const TOPIC_DETAILS = {
       "The harmonic terminations are reversed: odd harmonics are shorted and even harmonics are opened.",
       "Unverified: the efficiency advantage over Class F depends on the device, the harmonic loading, and the bias point. Check it against the design target.",
       "Inverse Class F is an option when the device is limited by its peak drain voltage.",
+    ],
+    useCases: [
+      "Designing an inverse Class F PA that shapes the drain current waveform to keep the device efficient at high output power.",
+      "Choosing inverse Class F for a high-power transmitter whose harmonic terminations are set by a sharp output filter.",
+      "Tuning the harmonic network of an inverse Class F amplifier so the drain current takes a half-sine shape.",
     ],
   },
   "34.9": {
@@ -6005,6 +8489,11 @@ const TOPIC_DETAILS = {
       "Doherty amplifiers are common in LTE and 5G base station power stages, where signals have a high peak-to-average ratio.",
     ],
     example: "At 6 dB back-off, the output power is one quarter of the peak. A Doherty amplifier with a 40 W peak gives about 10 W at that back-off point, with high efficiency there.",
+    useCases: [
+      "Designing a Doherty PA for a 4G base station that must stay efficient at back-off power from a modulated signal.",
+      "Choosing a Doherty architecture for a transmitter whose signal has a high peak-to-average ratio.",
+      "Adjusting the offset line length between the carrier and peaking amplifiers of a Doherty PA.",
+    ],
   },
   "34.10": {
     summary: "An outphasing amplifier combines two constant-envelope amplifiers. Their phase difference sets the output amplitude, so the combined output can carry amplitude modulation.",
@@ -6017,6 +8506,11 @@ const TOPIC_DETAILS = {
       "Output amplitude = 2 x A x cos(theta), with theta the half phase offset between the two branches",
     ],
     example: "With theta = 60 deg, cos(60 deg) = 0.5, so the output is half of its maximum, which is 6 dB back-off.",
+    useCases: [
+      "Building an outphasing transmitter that combines two constant-envelope PAs to recover a varying amplitude signal.",
+      "Choosing an outphasing PA for a high-efficiency transmitter where the combiner loss is acceptable.",
+      "Designing the phase-control network that sets the phase of each PA in an outphasing amplifier.",
+    ],
   },
   "34.11": {
     summary: "Envelope tracking varies the PA supply voltage so that it follows the signal envelope. The amplifier then runs near saturation at every power level.",
@@ -6024,6 +8518,11 @@ const TOPIC_DETAILS = {
       "Efficiency stays high because the supply drops with the output power, which reduces the voltage across the device.",
       "The supply modulator must be fast and wideband to follow the envelope. Modulator efficiency and bandwidth limit the overall gain.",
       "Envelope tracking works best with wideband signals that have a high peak-to-average ratio.",
+    ],
+    useCases: [
+      "Applying envelope tracking to a handset PA so its supply voltage follows the signal envelope and raises efficiency at low output.",
+      "Choosing envelope tracking for a cellular transmitter whose modulated signal has a large envelope variation.",
+      "Designing the envelope amplifier bandwidth so the supply follows the modulation of an envelope-tracking PA.",
     ],
   },
   "34.12": {
@@ -6037,6 +8536,11 @@ const TOPIC_DETAILS = {
       "R_opt = Vpk^2 / (2 x Pout)  (Vpk: peak voltage across the load)",
     ],
     example: "With Vpk = 20 V and Pout = 20 W, R_opt = 400 / 40 = 10 ohm. Check: Vpk^2 / (2 x R) = 400 / 20 = 20 W.",
+    useCases: [
+      "Using load modulation in a Doherty-style PA to keep efficiency high as output power backs off.",
+      "Adjusting the load seen by a PA at each power level so the device stays near its efficiency peak.",
+      "Designing a load-modulated PA whose load impedance changes with the drive level.",
+    ],
   },
   "34.13": {
     summary: "Harmonic termination sets the impedance the device sees at harmonic frequencies. The harmonic impedances shape the drain voltage and current, which sets efficiency and output power.",
@@ -6044,6 +8548,11 @@ const TOPIC_DETAILS = {
       "In Class F, a short circuit at the second harmonic and an open circuit at the third harmonic set the waveform shape. Related modes use other terminations.",
       "Harmonic traps, stubs, or resonant networks implement the terminations on the PCB or in the package.",
       "Harmonic terminations must hold over frequency and bias, or the waveform and efficiency drift.",
+    ],
+    useCases: [
+      "Setting the second-harmonic load of a Class F PA with a short at twice the carrier frequency to shape the drain waveform.",
+      "Choosing a harmonic trap in the output matching network to reduce the third-harmonic spur of a transmitter.",
+      "Checking that the harmonic termination of a PA is preserved across temperature and part-to-part variation.",
     ],
   },
   "34.14": {
@@ -6053,6 +8562,11 @@ const TOPIC_DETAILS = {
       "The best load for maximum power is often different from the best load for maximum efficiency. The designer picks the target from the system need.",
       "Load-pull data feeds the design of the output matching network.",
     ],
+    useCases: [
+      "Running a load-pull measurement on a transistor to find the load impedance that maximizes output power at a given compression.",
+      "Using load-pull data to pick the output match for a PA that must meet a power target at the lowest supply current.",
+      "Comparing the efficiency contours from a load-pull test with the output network of a PA prototype.",
+    ],
   },
   "34.15": {
     summary: "Source-pull varies the source (input) impedance of a power amplifier to find the input match that gives the best gain, power, or linearity.",
@@ -6060,6 +8574,11 @@ const TOPIC_DETAILS = {
       "It uses the same tuner setup as load-pull, applied at the input.",
       "The input impedance affects gain compression, AM-PM conversion, and the noise figure.",
       "Source-pull data helps choose the driver stage and its match to the PA.",
+    ],
+    useCases: [
+      "Running a source-pull measurement on a PA input to find the source impedance that gives the best gain or efficiency.",
+      "Using source-pull data to design the input match of a driver stage that feeds a high-power PA.",
+      "Checking how sensitive a PA's output power is to changes in the source impedance of its drive.",
     ],
   },
   "34.16": {
@@ -6069,6 +8588,11 @@ const TOPIC_DETAILS = {
       "Memory polynomials and Volterra models describe PA behavior with memory. The fitted inverse is then applied to the input signal.",
       "DPD needs an observation receiver, an ADC, and periodic recalibration when temperature or load changes.",
     ],
+    useCases: [
+      "Applying digital predistortion to a PA in a 5G transmitter to reduce adjacent-channel leakage without backing off output power.",
+      "Training a DPD model on captured transmitter output to linearize an envelope-tracking PA.",
+      "Choosing the memory depth of a DPD model to match the PA's bandwidth and its memory effects.",
+    ],
   },
   "34.17": {
     summary: "PA memory effects are dependencies of the output on past input values. They appear with wideband signals, where thermal and bias-network time constants are comparable to the signal changes.",
@@ -6076,6 +8600,11 @@ const TOPIC_DETAILS = {
       "Memory produces asymmetric spectral regrowth, where the lower and upper adjacent channels differ.",
       "Die-level thermal memory acts over microseconds to sub-millisecond, package and heatsink thermal memory acts over milliseconds or longer, and electrical memory from bias networks and matching acts over nanoseconds.",
       "Memory-aware predistortion models are required when memory effects limit the linearity.",
+    ],
+    useCases: [
+      "Identifying memory effects in a PA from a wideband test signal that shows asymmetric sidebands.",
+      "Choosing a memory-polynomial model for a PA whose bias-network and thermal effects change its distortion over time.",
+      "Explaining to a firmware team why a PA's distortion changes after the device heats up during a long transmission.",
     ],
   },
   "34.18": {
@@ -6089,6 +8618,11 @@ const TOPIC_DETAILS = {
       "Tj = Ta + Rth x Pdiss",
     ],
     example: "With Ta = 85 deg C, Pdiss = 10 W, and Rth = 3 deg C/W, Tj = 85 + 30 = 115 deg C.",
+    useCases: [
+      "Modeling the junction temperature of a PA over a duty cycle to see whether the device stays within its rating.",
+      "Estimating the heat flow from a PA die through its package and board copper before selecting a heatsink.",
+      "Using thermal simulation to check a transmitter's output power after extended continuous operation.",
+    ],
   },
   "34.19": {
     summary: "Efficiency optimization raises the power-added efficiency (PAE) of a power amplifier. PAE counts the RF power the amplifier adds to the input, which is a better measure than drain efficiency for low-gain stages.",
@@ -6101,6 +8635,11 @@ const TOPIC_DETAILS = {
       "PAE = (Pout - Pin) / Pdc",
     ],
     example: "With Pout = 10 W, Pin = 0.5 W, and Pdc = 25 W, PAE = (10 - 0.5) / 25 = 38 percent. The drain efficiency is 10 / 25 = 40 percent.",
+    useCases: [
+      "Tuning the bias and load of a PA so its drain efficiency peaks at the average output power of a modulated signal.",
+      "Comparing the drain efficiency of two PA architectures at the back-off level where the transmitter spends most of its time.",
+      "Trading output power against efficiency during the design review of a battery-powered transmitter.",
+    ],
   },
   "34.20": {
     summary: "Linearity optimization reduces distortion in a power amplifier. The main measures are adjacent-channel power ratio (ACPR), error vector magnitude (EVM), and third-order intermodulation (IM3).",
@@ -6108,6 +8647,11 @@ const TOPIC_DETAILS = {
       "Backing off the output power improves linearity, but it lowers efficiency.",
       "Digital predistortion can restore linearity with little efficiency loss, if the PA memory is modest.",
       "Bias, load line, and harmonic terminations also change linearity. Measure ACPR and EVM with the real modulated signal.",
+    ],
+    useCases: [
+      "Reducing adjacent-channel power in a transmitter by choosing a bias point and load that keep the PA linear at the required output.",
+      "Setting the input drive level of a PA to hold its output spectrum within the emission mask.",
+      "Combining DPD with a PA bias adjustment when a single linearization method does not meet the ACPR target.",
     ],
   },
   "35.1": {
@@ -6122,6 +8666,11 @@ const TOPIC_DETAILS = {
       "Frequency step = f_ref / M",
     ],
     example: "With f_ref = 26 MHz, N = 100, and K/M = 0.25, f_out = 100.25 x 26 MHz = 2606.5 MHz.",
+    useCases: [
+      "Designing a synthesizer that produces a channel spacing finer than the phase detector's reference step for a cellular transmitter.",
+      "Choosing a fractional-N PLL for a Bluetooth radio where the channel grid is not an integer multiple of the reference frequency.",
+      "Setting the modulus and divider values of a fractional-N synthesizer so the output lands on a required channel frequency.",
+    ],
   },
   "35.2": {
     summary: "Sigma-delta modulation is a noise-shaping method. It moves quantization noise from the wanted band to higher frequencies, where the PLL loop filter removes it.",
@@ -6129,6 +8678,11 @@ const TOPIC_DETAILS = {
       "The modulator makes a sequence of integer divider values whose average matches the fractional target.",
       "An order-L modulator shapes the quantization noise with a slope of 20 x L dB per decade, so higher orders push more noise out of band.",
       "Higher orders produce larger out-of-band noise and can cause instability in the loop, so the loop filter must be designed with the modulator.",
+    ],
+    useCases: [
+      "Choosing a sigma-delta modulator order for a fractional-N PLL that pushes quantization noise out of the loop bandwidth.",
+      "Checking the in-band noise contributed by a sigma-delta modulator in a synthesizer with a narrow loop bandwidth.",
+      "Adjusting the dithering of a sigma-delta modulator to reduce fractional spurs in a receiver's local oscillator.",
     ],
   },
   "35.3": {
@@ -6138,6 +8692,11 @@ const TOPIC_DETAILS = {
       "Charge-pump mismatch and leakage create reference spurs. Balancing the pump currents and reducing leakage lowers them.",
       "Calibrate the cancellation over temperature and process, because the spur level changes with them.",
     ],
+    useCases: [
+      "Adding a spur-cancellation DAC to a fractional-N PLL to suppress the fractional spurs seen at a receiver's LO.",
+      "Checking the reference spurs of a synthesizer against the blocking mask of a receiver.",
+      "Trimming the charge pump current mismatch to reduce the reference spur level of a PLL.",
+    ],
   },
   "35.4": {
     summary: "A low-phase-noise PLL keeps the output noise low in-band and out-of-band. The loop bandwidth, reference noise, and VCO noise set the result.",
@@ -6145,6 +8704,11 @@ const TOPIC_DETAILS = {
       "In-band phase noise is set mainly by the reference, the phase detector, and the divider. The loop bandwidth sets where the noise changes over to VCO-dominated.",
       "Out-of-band phase noise is mainly the free-running VCO noise, which the loop suppresses only inside its bandwidth.",
       "Choose the loop bandwidth to balance reference noise against VCO noise.",
+    ],
+    useCases: [
+      "Designing a PLL local oscillator for a receiver whose close-in phase noise must stay low enough to hold its blocking performance.",
+      "Choosing a low-noise reference oscillator and a wide loop bandwidth for a satellite receiver's LO.",
+      "Checking the in-band phase noise of a PLL before accepting it as the local oscillator of a radar transmitter.",
     ],
   },
   "35.5": {
@@ -6154,6 +8718,11 @@ const TOPIC_DETAILS = {
       "The TDC resolution sets a quantization noise floor, so fine TDC resolution is needed for low phase noise.",
       "Digital loops can drive a digitally controlled oscillator (DCO) directly.",
     ],
+    useCases: [
+      "Using a digital PLL in a CMOS transmitter where a digital controller replaces the analog loop filter.",
+      "Designing the digital loop filter of a DPLL that sets the loop bandwidth and settling time of the synthesizer.",
+      "Choosing a DPLL for a multi-standard radio whose loop must be reprogrammed for each band.",
+    ],
   },
   "35.6": {
     summary: "An all-digital PLL (ADPLL) uses a TDC, digital loop filter, and digitally controlled oscillator (DCO). It has no analog loop filter, so it is compact and scales well with process.",
@@ -6161,6 +8730,11 @@ const TOPIC_DETAILS = {
       "The DCO frequency step sets the output resolution and the in-band noise contributed by quantization.",
       "The loop gain depends on the DCO gain and TDC gain, so these must be calibrated over temperature.",
       "ADPLLs suit low-power and integrated systems, where analog loop filters take large area.",
+    ],
+    useCases: [
+      "Implementing an all-digital PLL in a low-voltage CMOS chip where analog loop components are hard to scale.",
+      "Choosing an ADPLL for an IoT radio whose synthesizer must be built from a standard-cell digital flow.",
+      "Checking the time-to-digital converter resolution of an ADPLL, which sets its phase noise floor.",
     ],
   },
   "35.7": {
@@ -6174,6 +8748,11 @@ const TOPIC_DETAILS = {
       "Locking range (approximate): delta_f / f0 = (1 / (2 x Q)) x (I_inj / I_osc)",
     ],
     example: "With f0 = 5 GHz, Q = 10, and I_inj / I_osc = 0.1, the locking range is (1 / 20) x 0.1 x 5 GHz = 25 MHz (approximate).",
+    useCases: [
+      "Using an injection-locked oscillator as a divider or clock cleaner in a 60 GHz transmitter chain.",
+      "Designing the injection network that locks a free-running oscillator to a reference in a low-power receiver.",
+      "Checking the locking range of an injection-locked oscillator before relying on it to follow a reference across temperature.",
+    ],
   },
   "35.8": {
     summary: "A multiplying delay-locked loop (MDLL) uses a delay line inside a loop to lock an oscillator to a reference and multiply its frequency. It combines the low jitter of a DLL with the frequency multiplication of a PLL.",
@@ -6181,6 +8760,11 @@ const TOPIC_DETAILS = {
       "The delay line locks to the reference, and the ring oscillator output is multiplied by the number of delay stages.",
       "Unverified: reported phase noise is lower than a conventional PLL at the same reference, but the comparison depends on the specific design.",
       "MDLLs are used in low-jitter clock generation, where frequency multiplication is needed.",
+    ],
+    useCases: [
+      "Building a frequency multiplier with a delay-locked loop that generates a clock at a multiple of the reference.",
+      "Choosing an MDLL for a clock source in a SerDes or radio where a multiplied reference is needed.",
+      "Checking the delay-line matching over process and temperature in an MDLL that multiplies a crystal reference.",
     ],
   },
   "35.9": {
@@ -6194,6 +8778,11 @@ const TOPIC_DETAILS = {
       "L_out (dB) = L_in (dB) + 20 x log10(N)",
     ],
     example: "A x4 multiplier adds 20 x log10(4) = 12 dB to the phase-noise level at each offset.",
+    useCases: [
+      "Doubling a 2.5 GHz signal to produce a 5 GHz local oscillator.",
+      "Choosing a multiplier chain for a millimeter-wave LO where a fundamental oscillator cannot reach the target frequency.",
+      "Checking the harmonic spurs created by a frequency multiplier before routing its output to a receiver mixer.",
+    ],
   },
   "35.10": {
     summary: "Frequency distribution sends a reference or local oscillator signal to several blocks on a chip or board. The distribution must keep the phase and amplitude consistent at each destination.",
@@ -6201,6 +8790,11 @@ const TOPIC_DETAILS = {
       "Clock trees and buffers split the signal. Balance the path lengths to limit skew between destinations.",
       "Loss and crosstalk along long distribution lines reduce the signal amplitude and add noise.",
       "Phase-matched distribution is needed where multiple receivers use the same LO, such as in phased arrays.",
+    ],
+    useCases: [
+      "Distributing a single reference clock to several transceivers on one board with matched-length traces and buffers.",
+      "Choosing a clock buffer that drives a 10 MHz reference across a multi-channel receiver system.",
+      "Checking that the phase noise added by a clock distribution tree stays below the receiver's requirement.",
     ],
   },
   "35.11": {
@@ -6211,6 +8805,11 @@ const TOPIC_DETAILS = {
       "Crystal load capacitance, drive level, and duty cycle affect the frequency and noise of the oscillator.",
     ],
     example: "A 5 GHz output from a reference with a plus or minus 2 ppm error is off by 5e9 x 2e-6 = 10 kHz, so the output error is the reference error scaled by the output frequency.",
+    useCases: [
+      "Choosing a TCXO for the reference of a GNSS receiver where frequency stability over temperature matters.",
+      "Laying out the crystal oscillator circuit of a Bluetooth radio so its load capacitance and drive level match the crystal.",
+      "Setting the reference frequency so it divides cleanly into the channel grid of a cellular transceiver.",
+    ],
   },
   "35.12": {
     summary: "Jitter is the random timing variation of a clock edge. Jitter optimization lowers the integrated phase noise of the clock across the band that matters.",
@@ -6223,6 +8822,11 @@ const TOPIC_DETAILS = {
       "t_jitter (rms) = phi_rms / (2 x pi x f0)  (phi_rms in radians)",
     ],
     example: "A 1 degree rms phase error (0.01745 rad) at 1 GHz gives t_jitter = 0.01745 / (2 x pi x 1e9) = 2.78 ps.",
+    useCases: [
+      "Reducing the jitter of the clock that drives the high-speed data converter in a software-defined radio.",
+      "Choosing a low-jitter clock divider to protect the sampling clock of a receiver ADC.",
+      "Measuring the integrated jitter of a synthesizer to confirm it meets the EVM budget of a modulated transmitter.",
+    ],
   },
   "35.13": {
     summary: "Phase noise optimization lowers the noise sidebands of an oscillator or synthesizer at offsets from the carrier. Leeson's model describes how the oscillator's Q, power, and noise set the sidebands.",
@@ -6235,6 +8839,11 @@ const TOPIC_DETAILS = {
       "L(df) = 10 x log10 { (2 x F x k x T / Ps) x [1 + (f0 / (2 x Q x df))^2] x [1 + fc / df] }  (Leeson model; F is noise factor, k Boltzmann's constant, T temperature, Ps signal power, fc flicker corner)",
     ],
     example: "With f0 = 5 GHz, Q = 10, and offset df = 1 MHz, the resonator term is (5e9 / (20 x 1e6))^2 = 250^2 = 62,500, which is about 48 dB.",
+    useCases: [
+      "Tuning the loop bandwidth of a PLL to minimize the combined in-band and out-of-band phase noise of a transmitter's LO.",
+      "Choosing a VCO with lower close-in noise for a radar chain whose detection performance depends on LO phase noise.",
+      "Measuring the phase noise of a synthesizer at a chosen offset frequency to compare it against a customer specification.",
+    ],
   },
   "35.14": {
     summary: "Frequency agility is the ability to change the output frequency quickly and land accurately on the new frequency. The key measure is the settling or lock time after a frequency change.",
@@ -6243,6 +8852,11 @@ const TOPIC_DETAILS = {
       "Fast hopping often needs a pre-set VCO band or a frequency-to-control-voltage lookup table to start close to the target.",
       "Measure the settling time to a stated frequency error, because the settling depends on the size of the frequency step.",
     ],
+    useCases: [
+      "Designing a frequency-hopping radio whose synthesizer must switch channels within the hop time set by its protocol.",
+      "Choosing a synthesizer that tunes across a wide band for a cognitive radio that changes channel on demand.",
+      "Setting the lock time of a synthesizer for a radar that changes its pulse frequency between pulses.",
+    ],
   },
   "35.15": {
     summary: "Multi-band synthesis generates signals in several frequency bands from one synthesizer. Switched VCO bands or a wide-tuning VCO cover the required ranges.",
@@ -6250,6 +8864,11 @@ const TOPIC_DETAILS = {
       "Band switching selects one of several overlapping VCO tuning ranges. Overlap is needed so that every frequency falls inside a band.",
       "Each band needs its own calibration of the VCO tuning curve and the loop gain over temperature.",
       "A multi-band synthesizer must avoid spurs that land in a different band, such as harmonics of the reference.",
+    ],
+    useCases: [
+      "Covering both the 2.4 GHz and 5 GHz Wi-Fi bands with one synthesizer and a set of switchable VCOs.",
+      "Choosing a multi-band synthesizer for a cellular handset that must support several LTE bands with one LO path.",
+      "Planning the VCO tuning ranges so each band's LO stays locked across temperature.",
     ],
   },
   "36.1": {
@@ -6263,6 +8882,10 @@ const TOPIC_DETAILS = {
       "Ideal array gain (N in-phase elements) = 10 log10(N) dB",
     ],
     example: "A 16-element array of identical in-phase elements has an ideal gain increase of 10 log10(16) = 12 dB over one element.",
+    useCases: [
+      "Sizing a four-element patch array to fill a fixed aperture on a base station panel.",
+      "Choosing element spacing for a 28 GHz access point array so grating lobes stay outside the scan range.",
+    ],
   },
   "36.2": {
     summary: "A phased array is an array where each element has a controllable phase shifter. Changing the phase progression steers the beam electronically, with no moving parts.",
@@ -6275,6 +8898,10 @@ const TOPIC_DETAILS = {
       "Progressive phase per element: psi = -(2 pi d / lambda) sin(theta0)",
     ],
     example: "With d = lambda/2 and a beam steered to 30 degrees, psi = -pi x sin(30 degrees) = -pi/2, or 90 degrees of phase shift per element.",
+    useCases: [
+      "Steering the main beam of a radar front end electronically between scan angles without moving the antenna.",
+      "Setting phase-shifter states in a 5G user terminal to point the beam at the serving base station.",
+    ],
   },
   "36.3": {
     summary: "Beamforming combines the signals from several antenna elements with set weights, which controls the direction and shape of the received or transmitted beam.",
@@ -6286,6 +8913,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Array output: y = sum over n of w_n x x_n, where w_n is the complex weight and x_n is the signal at element n",
     ],
+    useCases: [
+      "Combining signals from several receive elements in a Wi-Fi access point to improve SNR toward a client.",
+      "Tuning digital beamforming weights in a massive MIMO base station to null interference from a neighboring cell.",
+    ],
   },
   "36.4": {
     summary: "Beam steering changes the direction where an array's main beam points. It can be mechanical, by rotating the antenna, or electronic, by changing element phases.",
@@ -6296,6 +8927,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Steering angle from phase step: sin(theta0) = -psi lambda / (2 pi d)",
+    ],
+    useCases: [
+      "Sweeping a satellite ground terminal beam across the sky to track a moving low-Earth-orbit satellite.",
+      "Checking that a handset mmWave beam stays aimed at the base station when the user rotates the phone.",
     ],
   },
   "36.5": {
@@ -6310,6 +8945,10 @@ const TOPIC_DETAILS = {
       "Normalized magnitude: |sin(N psi / 2) / (N sin(psi / 2))|",
     ],
     example: "For N = 4 and d = lambda/2 at broadside, psi = 0 and the array factor is 1. The first null is at psi = 2 pi / 4 = pi/2, which means sin(theta) = 0.5, so the null is at 30 degrees off broadside.",
+    useCases: [
+      "Predicting the radiation pattern of a linear array of dipoles before committing to an element layout.",
+      "Checking how amplitude taper on a small array changes sidelobe levels against a radar pattern requirement.",
+    ],
   },
   "36.6": {
     summary: "Mutual coupling is the energy exchanged between nearby array elements through their near fields and surface waves. It changes each element's impedance and radiation pattern.",
@@ -6321,6 +8960,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Active impedance of element m: Z_active,m = V_m / I_m = sum over n of Z_mn x (I_n / I_m)",
     ],
+    useCases: [
+      "Explaining why a compact MIMO handset array shows worse isolation and efficiency than its isolated-element model predicted.",
+      "Deciding whether decoupling structures are needed between adjacent patches on a phased-array tile.",
+    ],
   },
   "36.7": {
     summary: "Array calibration measures and corrects the amplitude and phase differences between array channels so the array's pattern matches its design.",
@@ -6328,6 +8971,10 @@ const TOPIC_DETAILS = {
       "Errors come from component tolerances, temperature drift, cable lengths, and mutual coupling.",
       "Calibration is done with built-in reference couplers, over-the-air measurements, or a factory measurement stored as a correction table.",
       "Uncorrected phase errors raise sidelobes and reduce gain, so calibration sets the achievable pattern quality.",
+    ],
+    useCases: [
+      "Measuring per-channel gain and phase errors on a phased-array module before it ships.",
+      "Building a lookup table that compensates temperature drift in the receive chains of a radar array.",
     ],
   },
   "36.8": {
@@ -6341,6 +8988,10 @@ const TOPIC_DETAILS = {
       "Error: e(n) = d(n) - w^H(n) x(n), where d(n) is the reference signal, x(n) the input vector, and w^H(n) the conjugate transpose of the weight vector",
       "LMS weight update: w(n+1) = w(n) + mu x(n) e*(n), where mu is the step size and e*(n) is the complex conjugate of the error",
     ],
+    useCases: [
+      "Configuring a base station antenna to adjust its pattern as interference from nearby users changes.",
+      "Evaluating whether adaptive null steering helps a tactical radio link operating under jamming.",
+    ],
   },
   "36.9": {
     summary: "Smart antenna is a general term for array systems that use signal processing to improve the link. It covers switched-beam and adaptive-array designs.",
@@ -6348,6 +8999,10 @@ const TOPIC_DETAILS = {
       "A switched-beam system selects one of several fixed beams. It is simple, but it cannot place a null in an arbitrary direction.",
       "An adaptive array sets its weights continuously. It rejects interference better but needs more processing and calibration.",
       "The term is used loosely in industry, so the exact design should be defined by the beam type and the algorithm.",
+    ],
+    useCases: [
+      "Choosing between switched-beam and adaptive-array options for a Wi-Fi router in a dense apartment building.",
+      "Estimating the capacity gain a smart antenna offers a cellular sector with heavy co-channel interference.",
     ],
   },
   "36.10": {
@@ -6361,6 +9016,10 @@ const TOPIC_DETAILS = {
       "Approximation (rich scattering, each stream sees the SNR in the formula): C = min(Nt, Nr) x log2(1 + SNR) bits/s/Hz",
     ],
     example: "A 4 x 4 MIMO link at SNR = 20 dB (linear 100) gives about 4 x log2(101) = 4 x 6.66 = 26.6 bits/s/Hz if each stream sees the full 20 dB. If the transmit power is split equally across four streams, each stream sees SNR/4 (linear 25, about 14 dB), and the same formula gives 4 x log2(26) = 4 x 4.70 = 18.8 bits/s/Hz.",
+    useCases: [
+      "Designing a 2x2 antenna pair for a laptop Wi-Fi card that must keep correlation low inside a small chassis.",
+      "Specifying antenna count and spacing for a 4x4 LTE router that must support spatial multiplexing.",
+    ],
   },
   "36.11": {
     summary: "Massive MIMO uses a base station array with many antennas, often 64 or more, to serve several users at the same time on the same frequency.",
@@ -6369,6 +9028,10 @@ const TOPIC_DETAILS = {
       "Time-division duplex (TDD) lets the base station estimate the channel from uplink pilots, using channel reciprocity.",
       "Large arrays reduce the effect of small-scale fading on the total received signal, a property called channel hardening.",
     ],
+    useCases: [
+      "Planning a 64-element antenna panel for a macro cell that serves many users on the same time-frequency resource.",
+      "Assessing pilot contamination risk when a massive MIMO cell reuses pilot sequences from neighboring cells.",
+    ],
   },
   "36.12": {
     summary: "A reconfigurable antenna can change its frequency, radiation pattern, or polarization during operation. This is done with switches, varactors, or tunable materials.",
@@ -6376,6 +9039,10 @@ const TOPIC_DETAILS = {
       "Switch types include PIN diodes, RF MEMS switches, and FET switches. Each adds loss and nonlinearity.",
       "Varactors give continuous tuning but limit power handling.",
       "A single antenna that covers several bands can replace several fixed antennas, but the control circuit adds size, cost, and loss.",
+    ],
+    useCases: [
+      "Switching a handset antenna between LTE bands using switches built into the radiating structure.",
+      "Retuning a cognitive radio antenna when the licensed band assignment changes across a region.",
     ],
   },
   "36.13": {
@@ -6390,6 +9057,10 @@ const TOPIC_DETAILS = {
       "Chu lower bound on Q: Q = 1/(ka)^3 + 1/(ka)",
     ],
     example: "A sphere of radius a = 0.1 m at lambda = 1 m has ka = 0.628. Then Q = 1/0.628^3 + 1/0.628 = 4.04 + 1.59 = 5.6, so the fractional bandwidth is roughly 1/5.6, or about 18%, before losses.",
+    useCases: [
+      "Fitting a 433 MHz tracker antenna inside a sealed housing that is small compared with a wavelength.",
+      "Estimating the bandwidth penalty of a compact loop antenna in a battery-powered IoT sensor tag.",
+    ],
   },
   "36.14": {
     summary: "A wideband antenna works over a large range of frequencies, often a frequency ratio of 2:1 or more. Bandwidth is usually defined by the impedance match.",
@@ -6403,6 +9074,10 @@ const TOPIC_DETAILS = {
       "Return loss (dB) = -20 log10(|Gamma|)",
     ],
     example: "VSWR = 2 gives |Gamma| = 1/3, so the return loss is -20 log10(1/3) = 9.5 dB.",
+    useCases: [
+      "Covering both 2.4 GHz and 5 GHz Wi-Fi with one antenna on an access point to avoid a second radiating element.",
+      "Selecting a log-periodic antenna for a spectrum monitoring site that sweeps across several bands.",
+    ],
   },
   "36.15": {
     summary: "An ultra-wideband (UWB) antenna covers the very wide bandwidth required by UWB systems. It must meet the same impedance, pattern, and group delay requirements as other wideband antennas.",
@@ -6410,6 +9085,10 @@ const TOPIC_DETAILS = {
       "The FCC defines a UWB signal as one with at least 500 MHz of bandwidth, or 20% fractional bandwidth.",
       "The FCC indoor UWB allocation is 3.1 to 10.6 GHz, so antennas for that band must cover this range.",
       "Group delay must stay nearly constant across the band, or pulses will distort. Monopoles, Vivaldi antennas, and planar disks are common choices.",
+    ],
+    useCases: [
+      "Choosing a planar monopole for a UWB ranging tag that must radiate a short pulse without heavy distortion.",
+      "Checking group delay flatness of a UWB antenna pair used for time-of-arrival measurements.",
     ],
   },
   "36.16": {
@@ -6420,6 +9099,10 @@ const TOPIC_DETAILS = {
       "High-gain arrays with electronic steering are common, because path loss at mmWave frequencies is high.",
     ],
     example: "At 28 GHz, the wavelength is 3e8 / 28e9 = 10.7 mm, so half-wave element spacing is about 5.4 mm.",
+    useCases: [
+      "Designing a small patch array for a 60 GHz short-range data link inside a consumer device.",
+      "Choosing between a lens and a planar array for a 77 GHz automotive radar sensor.",
+    ],
   },
   "36.17": {
     summary: "Antenna-in-package (AiP) integrates the antenna into the IC package. This removes the long interconnect between the chip and an external antenna.",
@@ -6428,6 +9111,10 @@ const TOPIC_DETAILS = {
       "The package substrate and its dielectric loss limit efficiency. Surface waves in the substrate can also reduce gain.",
       "Designers trade antenna performance against packaging cost, thermal behavior, and yield.",
     ],
+    useCases: [
+      "Integrating the antenna into the package substrate of a 60 GHz transceiver module to avoid board-level feed losses.",
+      "Deciding whether a module can use an AiP design given the height allowed above the chip.",
+    ],
   },
   "36.18": {
     summary: "Antenna-on-chip (AoC) puts the antenna directly on the silicon die. It is the most integrated option, but the lossy silicon substrate limits performance.",
@@ -6435,6 +9122,10 @@ const TOPIC_DETAILS = {
       "Low-resistivity silicon absorbs much of the radiated power. Designers use high-resistivity substrates, trenches, or SOI to reduce the loss.",
       "Unverified: typical AoC gain values in published work are only a few dBi. Confirm against a specific design before using a number.",
       "AoC is mainly used for short-range links, such as within a chip-to-chip or on-chip radar system.",
+    ],
+    useCases: [
+      "Placing a small on-die antenna beside a sub-THz transmitter on a test chip for early radiation tests.",
+      "Comparing the efficiency loss of an on-chip antenna against an AiP design for a low-power sensor link.",
     ],
   },
   "36.19": {
@@ -6448,6 +9139,10 @@ const TOPIC_DETAILS = {
       "Far-field distance (Fraunhofer): R = 2 D^2 / lambda, where D is the largest antenna dimension",
     ],
     example: "At 10 GHz (lambda = 0.03 m), an antenna with D = 0.5 m needs R = 2 x 0.25 / 0.03 = 16.7 m for far-field measurement.",
+    useCases: [
+      "Running a far-field pattern measurement in an anechoic chamber to confirm a base station antenna's gain before deployment.",
+      "Measuring total radiated power of a handset antenna in a reverberation chamber during product certification.",
+    ],
   },
   "36.20": {
     summary: "Antenna optimization adjusts antenna geometry or parameters with an algorithm until the design meets its targets, such as gain, bandwidth, and match.",
@@ -6459,6 +9154,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Cost = sum over targets of weight_i x penalty_i, where each penalty is zero when that target is met",
     ],
+    useCases: [
+      "Tuning the feed position and slot dimensions of a PCB antenna in an EM solver to meet a return-loss target across the band.",
+      "Running a gradient or genetic optimizer over array weights to meet a sidelobe mask for a radar beam.",
+    ],
   },
   "37.1": {
     summary: "A front-end module (FEM) combines the power amplifier, low-noise amplifier, switches, and filters in one package between the transceiver and the antenna.",
@@ -6466,6 +9165,10 @@ const TOPIC_DETAILS = {
       "Transmit path: power amplifier, filter, switch, antenna. Receive path: antenna, switch, filter, low-noise amplifier, transceiver.",
       "Integration reduces board area and tuning effort, but each block must be matched to the others inside the module.",
       "The module is controlled by a digital interface, such as MIPI RFFE, which sets band selection and power levels.",
+    ],
+    useCases: [
+      "Partitioning the transmit and receive paths of a 4G handset front end into separate switches, filters, LNAs, and PAs.",
+      "Choosing a module-level or discrete front-end layout for a compact IoT gateway.",
     ],
   },
   "37.2": {
@@ -6476,6 +9179,10 @@ const TOPIC_DETAILS = {
       "Isolation between the transmit and receive ports protects the receiver from the strong transmitter output.",
     ],
     example: "Band 1 FDD uses 1920 to 1980 MHz for uplink and 2110 to 2170 MHz for downlink. The duplex spacing is 2110 - 1920 = 190 MHz, which the duplexer must separate.",
+    useCases: [
+      "Isolating transmit and receive paths in an FDD LTE handset so a high-power transmit does not desensitize the receiver.",
+      "Specifying a band-specific duplexer when a new band is added to an existing handset design.",
+    ],
   },
   "37.3": {
     summary: "A diplexer is a three-port passive filter network that splits or combines two frequency bands on one antenna. Unlike a duplexer, its two bands are usually unrelated, not a transmit and receive pair.",
@@ -6483,6 +9190,10 @@ const TOPIC_DETAILS = {
       "Each port passes one band and blocks the other, so both bands can be used at the same time.",
       "Diplexers are used to combine a low band and a high band, for example 700 MHz and 2.4 GHz, on one antenna feed.",
       "Filter skirts must be steep enough that the two bands do not load each other.",
+    ],
+    useCases: [
+      "Combining a cellular band and a GNSS band onto one antenna feed in a vehicle telematics unit.",
+      "Splitting 2.4 GHz and 5 GHz Wi-Fi paths from one antenna on a gateway board.",
     ],
   },
   "37.4": {
@@ -6492,6 +9203,10 @@ const TOPIC_DETAILS = {
       "Each filter must present a good match at the common node. Otherwise the filters interact and the passband ripple increases.",
       "Multiplexers add insertion loss, so each one is a design trade-off between band count and loss.",
     ],
+    useCases: [
+      "Routing several cellular bands through one antenna port on a multi-band handset using a filter bank.",
+      "Designing a channel-selection multiplexer for a base station receiver that monitors several adjacent carriers.",
+    ],
   },
   "37.5": {
     summary: "An RF switch routes the signal between paths, such as between antennas, bands, or the transmit and receive chains.",
@@ -6499,6 +9214,10 @@ const TOPIC_DETAILS = {
       "Key specifications are insertion loss, isolation between off paths, linearity (P1dB or IIP3), and switching time.",
       "GaAs pHEMT, SOI CMOS, PIN diode, and MEMS switches trade off loss, power handling, and cost.",
       "Insertion loss in the on path adds to the noise figure when the switch is in the receive path.",
+    ],
+    useCases: [
+      "Selecting an SP4T switch to route a handset antenna between LTE band paths, Wi-Fi, and Bluetooth.",
+      "Checking insertion loss and isolation of a switch placed between the PA and the antenna in a transmit path.",
     ],
   },
   "37.6": {
@@ -6512,6 +9231,10 @@ const TOPIC_DETAILS = {
       "Friis formula: F_total = F1 + (F2 - 1) / G1, using linear noise factor F and gain G",
     ],
     example: "An LNA with NF = 1 dB (F = 1.26) and gain 15 dB (G = 31.6), followed by a stage with NF = 10 dB (F = 10): F_total = 1.26 + (10 - 1) / 31.6 = 1.54, which is an NF of 1.9 dB.",
+    useCases: [
+      "Selecting an LNA for the first stage of a GNSS receiver, where noise figure sets the sensitivity.",
+      "Choosing an LNA with enough linearity to survive a nearby cellular transmitter leaking into the receive input.",
+    ],
   },
   "37.7": {
     summary: "A power amplifier (PA) raises the transmit signal to the power needed at the antenna. Its main trade-off is efficiency against linearity.",
@@ -6525,6 +9248,10 @@ const TOPIC_DETAILS = {
       "Power-added efficiency = (P_out - P_in) / P_DC",
     ],
     example: "A PA with P_out = 1 W and P_DC = 4 W has a drain efficiency of 25%.",
+    useCases: [
+      "Choosing a PA for a Wi-Fi 6 transmitter that must meet an EVM requirement at a given output power.",
+      "Designing the output match and harmonic filter of a handset PA for a band with strict spurious emission limits.",
+    ],
   },
   "37.8": {
     summary: "Antenna tuning adjusts the matching network so the antenna stays matched when its impedance changes. The changes come from the user's hand, the case, or the environment.",
@@ -6538,6 +9265,10 @@ const TOPIC_DETAILS = {
       "Mismatch loss (dB) = -10 log10(1 - |Gamma|^2)",
     ],
     example: "With |Gamma| = 0.5 (VSWR 3), 25% of the power is reflected and 75% is delivered. Mismatch loss = -10 log10(0.75) = +1.25 dB.",
+    useCases: [
+      "Adding an adaptive tuner to a handset so the antenna stays matched when the user's hand changes the load.",
+      "Compensating for detuning of a wearable antenna caused by body proximity.",
+    ],
   },
   "37.9": {
     summary: "Diversity switching selects between two or more antennas or RF paths to pick the one with the best signal. It reduces the effect of fading.",
@@ -6545,6 +9276,10 @@ const TOPIC_DETAILS = {
       "Selection diversity uses the strongest path. Maximal-ratio combining (MRC) adds the signals in proportion to their quality for a higher gain.",
       "The antennas must be separated or differently polarized so their fading is largely uncorrelated.",
       "Switching must be fast enough for the link's fading rate, and switch loss adds to the receiver noise figure.",
+    ],
+    useCases: [
+      "Switching between two handset antennas based on which one gives better received signal strength.",
+      "Configuring receive diversity on an LTE router to reduce fading losses in a cluttered building.",
     ],
   },
   "37.10": {
@@ -6555,6 +9290,10 @@ const TOPIC_DETAILS = {
       "Carriers may be contiguous or non-contiguous, and non-contiguous aggregation is harder to filter.",
     ],
     example: "Three contiguous 20 MHz component carriers give 60 MHz of aggregated bandwidth.",
+    useCases: [
+      "Designing a front end that receives two LTE component carriers in different bands at the same time.",
+      "Checking intermodulation products from aggregated uplink carriers that land in a receive band.",
+    ],
   },
   "37.11": {
     summary: "Multi-band operation lets one front end work on several frequency bands. It is needed for cellular devices, which must support dozens of LTE and 5G bands.",
@@ -6562,6 +9301,10 @@ const TOPIC_DETAILS = {
       "Each band needs its own filter path or a wideband match, plus switches to select it.",
       "Multiband PAs and LNAs trade off performance across bands, so each band often needs its own matching network.",
       "Antenna tuning and diversity add to the number of paths the front end must manage.",
+    ],
+    useCases: [
+      "Supporting a long list of LTE and 5G bands in one handset with a limited number of PA and LNA paths.",
+      "Building a test plan that covers each band and mode combination a multi-band module must support.",
     ],
   },
   "37.12": {
@@ -6571,6 +9314,10 @@ const TOPIC_DETAILS = {
       "A sharp filter adds insertion loss in its passband. The filter choice is a trade-off between loss and rejection.",
       "Blocking filters in the receive path protect the LNA from strong transmitter leakage.",
     ],
+    useCases: [
+      "Selecting SAW or BAW filters to reject out-of-band blockers in a cellular receive path.",
+      "Adding a notch filter ahead of a GNSS LNA to suppress a nearby cellular transmitter.",
+    ],
   },
   "37.13": {
     summary: "RF shielding encloses noisy or sensitive circuits in metal to limit coupling between them and to the outside.",
@@ -6578,6 +9325,10 @@ const TOPIC_DETAILS = {
       "Shields are usually metal cans or compartments on the board, grounded through many vias.",
       "Gaps, seams, and vias spaced too far apart leak energy at high frequency, because the shield acts as a waveguide.",
       "Shielding adds cost, height, and heat resistance issues, so it is used only where isolation is needed.",
+    ],
+    useCases: [
+      "Adding metal shield cans over a PA and LNA on a phone board to limit coupling between transmit and receive sections.",
+      "Diagnosing a spurious emission traced to switching regulator noise coupling into the RF board.",
     ],
   },
   "37.14": {
@@ -6591,6 +9342,10 @@ const TOPIC_DETAILS = {
       "Junction temperature: T_j = T_a + R_th x P_diss",
     ],
     example: "With T_a = 85 degrees C, R_th = 20 degrees C/W, and P_diss = 2 W, T_j = 85 + 20 x 2 = 125 degrees C.",
+    useCases: [
+      "Placing thermal vias under a PA on a module to keep junction temperature within the datasheet limit during sustained transmit.",
+      "Checking that a metal enclosure can sink heat from a high-power radio without the PA throttling its output.",
+    ],
   },
   "37.15": {
     summary: "Package parasitics are the unwanted inductance and capacitance of bond wires, leads, and pads. They change the match, isolation, and gain of the front end at high frequency.",
@@ -6603,6 +9358,10 @@ const TOPIC_DETAILS = {
       "Inductive reactance: X_L = 2 pi f L",
     ],
     example: "A 1 nH bond wire at 2.4 GHz has X_L = 2 pi x 2.4e9 x 1e-9 = 15 ohms, which is large compared with a 50 ohm system.",
+    useCases: [
+      "Modeling bond-wire inductance in a QFN package to correct a predicted match at a 2.4 GHz LNA input.",
+      "Accounting for pad capacitance of a flip-chip PA when simulating its output network.",
+    ],
   },
   "37.16": {
     summary: "Front-end calibration adjusts gain, phase, matching, or power levels so the front end meets its specifications across parts, temperature, and voltage.",
@@ -6610,6 +9369,10 @@ const TOPIC_DETAILS = {
       "Calibration is done at the factory and sometimes in the field, using stored correction values.",
       "Power detectors and closed-loop power control compensate for PA gain variation over temperature and load.",
       "Digital predistortion corrects PA nonlinearity, which improves the adjacent-channel leakage.",
+    ],
+    useCases: [
+      "Measuring insertion loss and gain of each front-end path at the factory and storing correction values in the phone.",
+      "Running a power calibration routine that compensates PA gain variation across temperature in a cellular radio.",
     ],
   },
   "38.1": {
@@ -6623,6 +9386,10 @@ const TOPIC_DETAILS = {
       "Free-space path loss (dB) = 20 log10(d in km) + 20 log10(f in MHz) + 32.44",
     ],
     example: "At 28 GHz and 100 m (0.1 km): 20 log10(0.1) + 20 log10(28000) + 32.44 = -20 + 88.9 + 32.4 = 101.4 dB.",
+    useCases: [
+      "Estimating the range of a 60 GHz indoor link given oxygen absorption and the walls and people in the room.",
+      "Deciding whether a 28 GHz outdoor link needs line of sight or can rely on reflections off buildings.",
+    ],
   },
   "38.2": {
     summary: "Semiconductor device limits set the maximum gain, noise, and output power of active devices at millimeter-wave frequencies. The unity current-gain frequency fT and the unity power-gain frequency fmax mark the limits of useful device gain.",
@@ -6630,6 +9397,10 @@ const TOPIC_DETAILS = {
       "Above fmax, a device gives no power gain. Above the transition frequencies, gain falls by about 20 dB per decade of frequency, while gain is roughly flat well below them.",
       "Noise figure rises as the frequency approaches fT.",
       "Technology choices include SiGe, GaAs, GaN, and advanced CMOS, each with different fT, fmax, and output power.",
+    ],
+    useCases: [
+      "Choosing between SiGe, GaAs, and CMOS for a 77 GHz transmitter based on the fmax and noise each process offers.",
+      "Explaining to a product team why a circuit that works at 5 GHz loses gain and efficiency at 40 GHz.",
     ],
   },
   "38.3": {
@@ -6639,6 +9410,10 @@ const TOPIC_DETAILS = {
       "Transmission-line and transformer matching networks are built on chip or in the package, because lumped components lose accuracy at these frequencies.",
       "GaN and SiGe devices are used for higher output power, and the PA efficiency falls as frequency rises.",
     ],
+    useCases: [
+      "Designing a driver amplifier chain for a 60 GHz transmitter that must deliver enough output power after the mixer.",
+      "Selecting a low-noise amplifier for the first stage of a 94 GHz imaging receiver.",
+    ],
   },
   "38.4": {
     summary: "A millimeter-wave mixer converts a signal between frequencies by multiplying it with a local oscillator. Its performance is set by conversion loss, LO drive, and linearity.",
@@ -6646,6 +9421,10 @@ const TOPIC_DETAILS = {
       "Passive mixers (diode or ring types) have no gain but are linear and need high LO drive.",
       "Active mixers (such as the Gilbert cell) have conversion gain and need less LO power, but they add noise and consume power.",
       "Image rejection matters in mixers used for upconversion and downconversion in receivers.",
+    ],
+    useCases: [
+      "Choosing a subharmonic mixer for a 77 GHz radar receiver to relax the LO frequency requirement.",
+      "Checking conversion loss and LO drive level of the mixer in a 39 GHz backhaul up-converter.",
     ],
   },
   "38.5": {
@@ -6659,6 +9438,10 @@ const TOPIC_DETAILS = {
       "Leeson phase noise: L(df) = 10 log10{ (2 F k T / P_s) x [1 + (f0 / (2 Q_L df))^2] x (1 + f_c / df) }",
     ],
     example: "A x4 multiplier raises phase noise by 20 log10(4) = 12 dB compared with its input source.",
+    useCases: [
+      "Designing a VCO for a 60 GHz transceiver that must hold phase noise across the channel plan.",
+      "Selecting a frequency multiplier chain instead of a fundamental oscillator for a 140 GHz LO source.",
+    ],
   },
   "38.6": {
     summary: "A millimeter-wave phase-locked loop (PLL) locks the output oscillator to a stable reference. It provides the frequency synthesis for mmWave transmitters and receivers.",
@@ -6671,6 +9454,10 @@ const TOPIC_DETAILS = {
       "Integer-N PLL output: f_out = N x f_ref",
     ],
     example: "With f_ref = 100 MHz and f_out = 28 GHz, N = 280.",
+    useCases: [
+      "Setting up a fractional-N PLL to generate the LO frequencies for a 28 GHz beamformer channel.",
+      "Choosing the loop bandwidth of a mmWave PLL so reference spurs stay below the system limit.",
+    ],
   },
   "38.7": {
     summary: "A millimeter-wave phase shifter sets the phase of each element signal in a beamformer. The phase resolution determines how finely the beam can be steered.",
@@ -6680,6 +9467,10 @@ const TOPIC_DETAILS = {
       "Phase and amplitude error for each state adds to beam pointing error and sidelobe level.",
     ],
     example: "A 6-bit phase shifter has an LSB of 360 / 64 = 5.625 degrees.",
+    useCases: [
+      "Setting per-element phase states in a 28 GHz beam-steering array that uses a vector-modulator phase shifter.",
+      "Checking phase error across temperature in the phase shifter used for beam steering.",
+    ],
   },
   "38.8": {
     summary: "A beamforming IC integrates several RF channels on one chip. Each channel has a phase shifter, attenuator, and LNA or PA, and a digital interface sets the beam.",
@@ -6687,6 +9478,10 @@ const TOPIC_DETAILS = {
       "Chips often include four or eight channels, so one chip can drive a small subarray.",
       "Gain and phase must be matched across channels, because mismatches raise the sidelobes.",
       "Serial control is used to load beam states and calibration values.",
+    ],
+    useCases: [
+      "Using a four-channel beamformer chip to drive a 5G mmWave patch array on a phone-sized module.",
+      "Bringing up the register interface that sets gain and phase states on a commercial beamforming IC.",
     ],
   },
   "38.9": {
@@ -6697,6 +9492,10 @@ const TOPIC_DETAILS = {
       "Surface tolerance and feed-network loss limit the gain that can be realized.",
     ],
     example: "An 8 x 8 array of 5 dBi elements has an ideal gain of about 5 + 10 log10(64) = 23 dBi before feed losses.",
+    useCases: [
+      "Designing a 60 GHz lens or patch antenna that fits inside a small consumer device enclosure.",
+      "Selecting a horn antenna for a 94 GHz test setup that needs a narrow beam for measurements.",
+    ],
   },
   "38.10": {
     summary: "At millimeter-wave frequencies, antenna-in-package integrates the array into the package substrate, which removes the lossy chip-to-antenna interconnect.",
@@ -6704,6 +9503,10 @@ const TOPIC_DETAILS = {
       "The package dielectric and its thickness set the antenna bandwidth and efficiency.",
       "Substrate losses and surface waves reduce efficiency, so designs use low-loss materials and thick substrates where possible.",
       "AiP is used in 5G mmWave and automotive radar modules.",
+    ],
+    useCases: [
+      "Building a 60 GHz radio module where the antenna and transceiver share one package substrate.",
+      "Trading package height against radiated power when choosing an AiP design for a wearable mmWave link.",
     ],
   },
   "38.11": {
@@ -6713,6 +9516,10 @@ const TOPIC_DETAILS = {
       "Transmission lines should be short, controlled-impedance, and low-loss.",
       "Transition loss and return loss are measured to verify the interconnect before system tests.",
     ],
+    useCases: [
+      "Routing LO and RF signals on a 77 GHz board with low-loss substrate and short transmission lines.",
+      "Choosing a waveguide-to-microstrip transition to connect a 94 GHz module to a test instrument.",
+    ],
   },
   "38.12": {
     summary: "Millimeter-wave packaging encloses the chip and provides the signal, ground, and thermal paths. The package must have low loss and controlled electrical behavior.",
@@ -6720,6 +9527,10 @@ const TOPIC_DETAILS = {
       "Common package types include LTCC, organic laminate, and molded packages. Each has a different loss and cost.",
       "Cavities, lids, and grounding affect isolation and resonances inside the package.",
       "Thermal paths must remove heat from high-power PAs without changing the RF performance.",
+    ],
+    useCases: [
+      "Selecting a flip-chip or wafer-level package for a 60 GHz chip to limit bond-wire parasitics.",
+      "Specifying a sealed package for a 77 GHz radar sensor that is exposed to weather.",
     ],
   },
   "38.13": {
@@ -6729,6 +9540,10 @@ const TOPIC_DETAILS = {
       "On-wafer probing measures devices before packaging, but probe contact and cable effects must be removed by calibration.",
       "Measurements must be referenced to the calibration plane, or the results include fixture errors.",
     ],
+    useCases: [
+      "Using a VNA with frequency extenders to measure S-parameters of a 110 GHz device on wafer.",
+      "Measuring EIRP of a 60 GHz access point in an anechoic chamber before certification.",
+    ],
   },
   "38.14": {
     summary: "Millimeter-wave calibration removes the errors of cables, probes, and fixtures, so measured results refer to the device plane.",
@@ -6736,6 +9551,10 @@ const TOPIC_DETAILS = {
       "Thru-reflect-line (TRL) calibration is common at mmWave. It uses a thru, a reflect standard, and a line of known length.",
       "On-chip calibration structures allow the probes to be de-embedded from device data.",
       "The calibration must be repeated when the setup or frequency range changes.",
+    ],
+    useCases: [
+      "Performing a TRL calibration before measuring an on-wafer 140 GHz amplifier so the reference planes are accurate.",
+      "Building a phased-array calibration routine that corrects element gain and phase errors at mmWave frequencies.",
     ],
   },
   "38.15": {
@@ -6745,6 +9564,10 @@ const TOPIC_DETAILS = {
       "Interference between digital and RF circuits can limit sensitivity, so shielding and grounding are part of the integration.",
       "Final testing uses over-the-air measurements of the complete module, because the antenna and package are part of the result.",
     ],
+    useCases: [
+      "Combining a mmWave front end, baseband, and antenna into one radar module that must fit a size and heat budget.",
+      "Coordinating power sequencing of a mmWave transceiver with the host processor in a 5G handset.",
+    ],
   },
   "39.1": {
     summary: "SPICE is a general-purpose circuit simulator. It solves nonlinear circuit equations in DC, AC, and transient analyses, and it is the base for most circuit simulators.",
@@ -6752,6 +9575,10 @@ const TOPIC_DETAILS = {
       "SPICE models lumped components and transistors. It does not simulate distributed structures such as transmission lines without extra models.",
       "Standard RF analyses in SPICE include AC (small signal), transient, and noise. Harmonic balance is added for periodic RF circuits.",
       "Open-source versions such as ngspice and proprietary versions use the same netlist approach.",
+    ],
+    useCases: [
+      "Running a transient simulation of oscillator startup before committing to a PCB layout.",
+      "Checking the bias point and DC operating region of a transistor amplifier in a circuit simulator.",
     ],
   },
   "39.2": {
@@ -6762,6 +9589,10 @@ const TOPIC_DETAILS = {
       "Harmonic balance is the standard tool for PAs, mixers, and oscillators.",
     ],
     example: "With two tones at 1000 MHz and 1010 MHz, the third-order intermodulation product at 2 x 1000 - 1010 = 990 MHz is one of the products harmonic balance reports, along with 2 x 1010 - 1000 = 1020 MHz.",
+    useCases: [
+      "Simulating the output spectrum and compression behavior of a PA driven by a modulated signal.",
+      "Predicting intermodulation products of a mixer driven by two tones.",
+    ],
   },
   "39.3": {
     summary: "Periodic steady-state (PSS) analysis finds the steady response of a circuit driven by a periodic signal, such as an LO. It is the starting point for periodic AC and periodic noise.",
@@ -6770,6 +9601,10 @@ const TOPIC_DETAILS = {
       "Shooting methods suit circuits with sharp switching. Harmonic balance suits circuits with smooth nonlinearity.",
       "A correct PSS solution is required before any periodic noise or periodic transfer analysis.",
     ],
+    useCases: [
+      "Simulating the steady-state response of a switching mixer driven by a large LO waveform.",
+      "Checking the gain and noise of a frequency divider in its periodic operating state.",
+    ],
   },
   "39.4": {
     summary: "Periodic noise analysis (PNOISE) computes the noise of a circuit driven by a periodic signal. It captures noise folding that a plain small-signal noise analysis misses.",
@@ -6777,6 +9612,10 @@ const TOPIC_DETAILS = {
       "In a mixer, noise near the LO harmonics folds into the IF band, which raises the noise figure.",
       "PNOISE output at an IF includes contributions from the noise at f_LO + f and f_LO - f.",
       "PNOISE is needed for accurate noise figure in mixers, samplers, and oscillators.",
+    ],
+    useCases: [
+      "Computing the noise figure of a mixer whose LO drive makes its noise time-varying.",
+      "Finding which device contributes most output phase noise in a VCO under periodic excitation.",
     ],
   },
   "39.5": {
@@ -6790,6 +9629,10 @@ const TOPIC_DETAILS = {
       "Reflection coefficient: Gamma = (Z - Z0) / (Z + Z0)",
     ],
     example: "A load of Z = 100 ohms in a 50 ohm system gives Gamma = (100 - 50) / (100 + 50) = 0.33.",
+    useCases: [
+      "Finding the optimal load impedance for output power and efficiency of a PA before fabricating the output match.",
+      "Checking how PA output power changes across the load mismatches an antenna might present.",
+    ],
   },
   "39.6": {
     summary: "Source-pull simulation varies the source impedance seen by a device to find the best noise, gain, or stability. It is the input-side counterpart of load-pull.",
@@ -6797,6 +9640,10 @@ const TOPIC_DETAILS = {
       "The optimum source impedance for minimum noise figure is usually different from the source that gives maximum gain.",
       "Source-pull results guide the input matching network of an LNA.",
       "The trade-off between noise match and power match is set by the design goals.",
+    ],
+    useCases: [
+      "Finding the source impedance that gives the lowest noise figure for an LNA input match.",
+      "Evaluating how an LNA's noise performance shifts when its input sees a mismatched antenna.",
     ],
   },
   "39.7": {
@@ -6812,6 +9659,10 @@ const TOPIC_DETAILS = {
       "Rollett factor: k = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 |S12 x S21|)",
     ],
     example: "|S11| = 0.1 gives a return loss of -20 log10(0.1) = 20 dB.",
+    useCases: [
+      "Checking return loss and insertion loss of a filter in a simulator before sending the layout for fabrication.",
+      "Verifying the stability factor of a two-port amplifier across the operating band.",
+    ],
   },
   "39.8": {
     summary: "EM simulation solves Maxwell's equations numerically for a 3D structure. It gives S-parameters, currents, and fields for structures that lumped models cannot describe.",
@@ -6819,6 +9670,10 @@ const TOPIC_DETAILS = {
       "Common methods are finite element (FEM), method of moments (MoM), and finite-difference time-domain (FDTD).",
       "Accuracy depends on the mesh size, boundary conditions, and port definitions.",
       "EM results should be checked against a measured prototype before a design is released.",
+    ],
+    useCases: [
+      "Simulating a microstrip matching network with the fields around a via and a connector included.",
+      "Extracting the radiation pattern of a PCB antenna in a full-wave solver before building a prototype.",
     ],
   },
   "39.9": {
@@ -6828,6 +9683,10 @@ const TOPIC_DETAILS = {
       "The method needs an absorbing or radiation boundary around open structures, which adds to the mesh size.",
       "Frequency-domain FEM is used for resonators, filters, and packages.",
     ],
+    useCases: [
+      "Computing the field distribution inside a cavity resonator during a filter design.",
+      "Modeling heat conduction in a high-loss waveguide component.",
+    ],
   },
   "39.10": {
     summary: "The method of moments (MoM) solves integral equations for the currents on metal surfaces. It is well suited to antennas and other open radiating structures.",
@@ -6835,6 +9694,10 @@ const TOPIC_DETAILS = {
       "Only the metal surfaces need meshing, which keeps the problem smaller than volume methods for open structures.",
       "MoM creates a dense matrix, so memory and solve time grow fast with the number of unknowns.",
       "Fast multipole and related methods reduce the cost of large problems.",
+    ],
+    useCases: [
+      "Simulating radiation from a wire antenna array in a solver that meshes only the conductors.",
+      "Analyzing a planar antenna over an infinite ground plane when the full enclosure is not needed.",
     ],
   },
   "39.11": {
@@ -6848,6 +9711,10 @@ const TOPIC_DETAILS = {
       "Courant limit for cubic cells in 3D: dt <= dx / (c x sqrt(3))",
     ],
     example: "For dx = 1 mm, dt must be at most 1e-3 / (3e8 x 1.732) = 1.9 ps.",
+    useCases: [
+      "Simulating the time-domain response of a UWB antenna pulse passing through a dielectric radome.",
+      "Modeling a metamaterial structure with complex geometry in a time-domain solver.",
+    ],
   },
   "39.12": {
     summary: "Circuit-EM co-simulation runs a circuit simulator and an EM solver together. It lets an EM-modeled structure interact with a nonlinear circuit.",
@@ -6856,6 +9723,10 @@ const TOPIC_DETAILS = {
       "Full co-simulation iterates between the two solvers, which can take longer to converge.",
       "Co-simulation catches coupling between the circuit and the layout that a separate analysis misses.",
     ],
+    useCases: [
+      "Simulating an LNA together with its package and PCB EM model to catch layout-induced mismatch.",
+      "Checking how a PA output network interacts with the radiating structure of an antenna.",
+    ],
   },
   "39.13": {
     summary: "Parametric optimization automatically adjusts design variables, such as component values or line dimensions, to meet performance goals.",
@@ -6863,6 +9734,10 @@ const TOPIC_DETAILS = {
       "Gradient methods converge quickly but can stop at a local minimum. Genetic algorithms and simulated annealing search more widely.",
       "Goals are written as weighted targets, and conflicting goals need a clear priority.",
       "An optimized design can be very sensitive to tolerances, so it should be checked with Monte Carlo analysis.",
+    ],
+    useCases: [
+      "Sweeping stub lengths and line widths in a simulator to hit a return-loss target at two frequencies.",
+      "Running an optimizer over matching component values to meet a gain flatness requirement across a band.",
     ],
   },
   "39.14": {
@@ -6876,6 +9751,10 @@ const TOPIC_DETAILS = {
       "Standard error of yield estimate: sqrt(p (1 - p) / N), where p is the yield and N the number of trials",
     ],
     example: "With p = 0.9 and N = 100, the standard error is sqrt(0.9 x 0.1 / 100) = 0.03, so the yield estimate is 90% plus or minus 3%.",
+    useCases: [
+      "Estimating the fraction of manufactured boards whose LNA gain stays within spec under component tolerances.",
+      "Checking how filter center frequency varies with dielectric tolerance across a production lot.",
+    ],
   },
   "39.15": {
     summary: "Statistical yield analysis estimates the fraction of manufactured units that meet all specifications. It combines the performance distribution with the specification limits.",
@@ -6888,6 +9767,10 @@ const TOPIC_DETAILS = {
       "Yield = number of passing units / total number of units",
     ],
     example: "If 920 of 1000 simulated units pass, the estimated yield is 92%.",
+    useCases: [
+      "Predicting the yield of a mmWave PA after process variation to decide whether the design can go to production.",
+      "Tightening a capacitor tolerance spec when the yield analysis shows a large fraction of failing boards.",
+    ],
   },
   "39.16": {
     summary: "PVT analysis simulates a design at the corners of process, voltage, and temperature. It checks that the design works across the expected manufacturing and operating range.",
@@ -6897,6 +9780,10 @@ const TOPIC_DETAILS = {
       "Worst-case corners are the simplest check, but they can be too pessimistic compared with statistical analysis.",
     ],
     example: "A 1.2 V supply with plus or minus 10% tolerance gives a supply range of 1.08 V to 1.32 V for the corner simulations.",
+    useCases: [
+      "Verifying that a PLL still locks at the slowest process corner at high temperature and low supply voltage.",
+      "Checking LNA noise figure and gain at the worst-case corner before signing off the design.",
+    ],
   },
   "40.1": {
     summary: "Cellular RF systems cover base station and handset radios for 2G through 5G. They must meet strict limits on linearity, emissions, and frequency accuracy.",
@@ -6904,6 +9791,10 @@ const TOPIC_DETAILS = {
       "Duplexing is FDD (separate bands for uplink and downlink) or TDD (one band, time-shared).",
       "Key RF measures are error vector magnitude (EVM) for modulation quality and adjacent-channel leakage ratio (ACLR) for spectral leakage.",
       "A handset front end has many bands, so multi-band filtering and PA design dominate the RF cost.",
+    ],
+    useCases: [
+      "Specifying transmit power, linearity, and band support for a new LTE handset radio.",
+      "Diagnosing dropped calls traced to receiver desensitization in a 5G base station front end.",
     ],
   },
   "40.2": {
@@ -6914,6 +9805,10 @@ const TOPIC_DETAILS = {
       "Receiver sensitivity and adjacent-channel rejection set the usable range in a crowded band.",
     ],
     example: "Channel 6 in the 2.4 GHz band is centered at 2412 + 5 x (6 - 1) = 2437 MHz.",
+    useCases: [
+      "Designing a dual-band Wi-Fi 6 radio for a home router that must meet a throughput target at a given range.",
+      "Choosing transmit power and channel bonding settings for a Wi-Fi 6E access point in a dense office.",
+    ],
   },
   "40.3": {
     summary: "Bluetooth RF design covers the 2.4 GHz radio used for short-range, low-power links. Classic Bluetooth uses frequency hopping, and Bluetooth Low Energy (BLE) uses a separate channel plan.",
@@ -6923,6 +9818,10 @@ const TOPIC_DETAILS = {
       "The transmitter and receiver must be low power and low cost, so the design trades output power against battery life.",
     ],
     example: "Classic Bluetooth channel k (0 to 78) is centered at 2402 + k MHz, so channel 78 is at 2480 MHz.",
+    useCases: [
+      "Designing a low-power Bluetooth LE radio for a battery-operated wearable whose link must hold through the body.",
+      "Debugging packet loss in a Bluetooth audio earbud caused by coexistence with a nearby Wi-Fi radio.",
+    ],
   },
   "40.4": {
     summary: "Satellite RF systems link ground stations and satellites over large distances. The link budget and Doppler shift set the design.",
@@ -6936,6 +9835,10 @@ const TOPIC_DETAILS = {
       "Doppler shift: f_d = (v / c) x f",
     ],
     example: "With EIRP = 50 dBW, path loss = 200 dB, and G/T = 10 dB/K, C/N0 = 50 - 200 + 10 + 228.6 = 88.6 dBHz. A satellite moving at 7.5 km/s at 12 GHz gives f_d = (7.5e3 / 3e8) x 12e9 = 300 kHz.",
+    useCases: [
+      "Designing the downlink receiver of a LEO satellite ground terminal for a given elevation angle and Doppler range.",
+      "Calculating the link margin of a satellite uplink that has to survive rain fade.",
+    ],
   },
   "40.5": {
     summary: "A GNSS receiver (for GPS, Galileo, GLONASS, and BeiDou) detects satellite signals that arrive far below the thermal noise floor, then computes position and time from them.",
@@ -6945,6 +9848,10 @@ const TOPIC_DETAILS = {
       "Common GPS frequencies are L1 at 1575.42 MHz, L2 at 1227.60 MHz, and L5 at 1176.45 MHz.",
     ],
     example: "Thermal noise in 2 MHz at 290 K is -174 + 10 log10(2e6) = -111 dBm, so a -130 dBm GPS signal sits 19 dB below the noise.",
+    useCases: [
+      "Designing the RF front end of a multi-constellation GNSS receiver for a car navigation unit.",
+      "Diagnosing jamming in a GNSS receiver by examining the noise floor across the L1 band.",
+    ],
   },
   "40.6": {
     summary: "A radar transmits a signal and detects the echo from a target. Range, speed, and angle are measured from the echo's delay, Doppler shift, and direction.",
@@ -6959,6 +9866,10 @@ const TOPIC_DETAILS = {
       "Radar equation: Pr = Pt G^2 lambda^2 sigma / ((4 pi)^3 R^4)",
     ],
     example: "A 1 microsecond pulse gives a range resolution of 3e8 x 1e-6 / 2 = 150 m.",
+    useCases: [
+      "Designing a 77 GHz automotive radar front end to detect a vehicle at a required range and relative speed.",
+      "Selecting a chirp bandwidth for a short-range radar that must resolve nearby targets.",
+    ],
   },
   "40.7": {
     summary: "A software-defined radio (SDR) performs radio functions such as filtering, modulation, and demodulation in software on general hardware, such as an FPGA, DSP, or CPU. The radio is reconfigured by changing software.",
@@ -6971,6 +9882,10 @@ const TOPIC_DETAILS = {
       "Ideal ADC SQNR (dB) = 6.02 N + 1.76",
     ],
     example: "A 12-bit ADC has an ideal SQNR of 6.02 x 12 + 1.76 = 74 dB.",
+    useCases: [
+      "Using an SDR platform to prototype a new modulation before committing to a custom transceiver chip.",
+      "Choosing ADC sample rate and decimation strategy for a wideband SDR receiver.",
+    ],
   },
   "40.8": {
     summary: "A cognitive radio senses the radio spectrum and changes its transmit parameters to avoid interference. It can use licensed spectrum when the primary user is absent.",
@@ -6978,6 +9893,10 @@ const TOPIC_DETAILS = {
       "Spectrum sensing detects whether a band is occupied. Detection is hard when the signal is weak or the channel is fading.",
       "The secondary user must vacate the band quickly when the primary user returns.",
       "Databases of occupied channels are an alternative to sensing and are used in TV white space.",
+    ],
+    useCases: [
+      "Building a receiver that senses unused spectrum and moves its transmission when a licensed user appears.",
+      "Setting sensing thresholds for a cognitive radio that shares a TV band with incumbent broadcasters.",
     ],
   },
   "40.9": {
@@ -6988,6 +9907,10 @@ const TOPIC_DETAILS = {
       "Full duplex can double the spectral efficiency in theory, but the residual interference limits the practical gain.",
     ],
     example: "With 23 dBm transmit power, a 20 MHz channel, and a 5 dB noise figure, the noise floor is -174 + 73 + 5 = -96 dBm. Cancelling the self-interference to the noise floor needs about 23 + 96 = 119 dB.",
+    useCases: [
+      "Designing self-interference cancellation for a radio that transmits and receives on the same frequency at once.",
+      "Evaluating how much transmitter leakage a full-duplex receiver can tolerate before its sensitivity drops.",
+    ],
   },
   "40.10": {
     summary: "At the system level, massive MIMO uses a large base station array to serve many users at once. Its performance depends on channel estimation, precoding, and pilot quality.",
@@ -6995,6 +9918,10 @@ const TOPIC_DETAILS = {
       "Pilot contamination occurs when users in different cells reuse the same pilot sequences, which corrupts the channel estimates.",
       "Zero-forcing precoding nulls inter-user interference. MMSE precoding reduces it and approaches zero-forcing at high SNR. Both need accurate channel state information.",
       "The gain comes from many users served in the same time-frequency resource, not from a single fast link.",
+    ],
+    useCases: [
+      "Deploying a 64-antenna base station panel in a dense urban cell to serve many users at the same time.",
+      "Estimating the uplink spectral efficiency gain from added array elements in a cell with high user density.",
     ],
   },
   "40.11": {
@@ -7004,6 +9931,10 @@ const TOPIC_DETAILS = {
       "The system can serve several operators and bands through the same antennas.",
       "Uplink noise adds from every remote unit, so the number of units and their gain setting must be planned.",
     ],
+    useCases: [
+      "Designing an indoor distributed antenna system with remote radio heads that cover a stadium concourse.",
+      "Balancing the output power of remote units in a DAS so each floor gets similar coverage.",
+    ],
   },
   "40.12": {
     summary: "RF sensing uses radio signals reflected from people and objects, or changes in the radio channel, to detect motion, presence, or vital signs.",
@@ -7011,6 +9942,10 @@ const TOPIC_DETAILS = {
       "Radar at 24 GHz or 60 GHz detects small motion, such as breathing, by measuring the phase of the reflection.",
       "Wi-Fi and cellular signals can sense presence by measuring channel changes, without extra hardware.",
       "Multipath and interference limit the accuracy, so sensing systems need careful signal processing.",
+    ],
+    useCases: [
+      "Detecting a person's breathing from Wi-Fi channel state changes in a home monitoring system.",
+      "Using radar returns from a 60 GHz sensor to detect presence in a room without a camera.",
     ],
   },
   "40.13": {
@@ -7024,6 +9959,10 @@ const TOPIC_DETAILS = {
       "Log-distance path loss: PL(d) = PL(d0) + 10 n log10(d / d0), where n is the path loss exponent",
     ],
     example: "With n = 2, doubling the distance adds 10 x 2 x log10(2) = 6 dB of path loss.",
+    useCases: [
+      "Estimating the position of a BLE tag from signal strength measurements taken by several anchors.",
+      "Using time-of-flight between UWB anchors to locate a warehouse asset.",
+    ],
   },
   "40.14": {
     summary: "High-reliability wireless links keep a link available for the required fraction of time. They use margins, diversity, and redundancy to reduce outages.",
@@ -7033,6 +9972,10 @@ const TOPIC_DETAILS = {
       "Redundant links only help when their failures are independent, so the paths must be physically and electrically separated.",
     ],
     example: "Three independent links, each with 1% outage probability, fail together only when all three fail: 0.01^3 = 1e-6, or 99.9999% availability.",
+    useCases: [
+      "Designing a telemetry link for an industrial machine that must keep packet errors under a set limit in a harsh plant.",
+      "Adding frequency hopping and a redundant path to a remote control link for a factory crane.",
+    ],
   },
   "40.15": {
     summary: "RF interference mitigation reduces or removes unwanted signals that degrade a receiver. It starts with finding the source, then applies filtering, shielding, or frequency planning.",
@@ -7040,6 +9983,10 @@ const TOPIC_DETAILS = {
       "A spectrum analyzer identifies the interferer's frequency, level, and time pattern before any fix is chosen.",
       "Filters, notch filters, and shielding remove interference at the source or in the receiver path.",
       "Frequency planning avoids placing carriers at harmonics or intermodulation products of strong signals.",
+    ],
+    useCases: [
+      "Identifying a spur from a switching power supply that desensitizes a receiver, then adding filtering or shielding.",
+      "Choosing a notch filter or adaptive canceller to suppress a nearby transmitter that blocks a weak-signal receiver.",
     ],
   },
   "41.1": {
@@ -7057,6 +10004,10 @@ const TOPIC_DETAILS = {
       "curl H = J + dD/dt",
       "D = eps E, B = mu H",
     ],
+    useCases: [
+      "Checking that a full-wave solver's field solution around a microstrip substrate satisfies div B = 0 and the curl equations at each mesh cell.",
+      "Explaining to a student why a changing magnetic field in a loop induces a voltage across a sense resistor during an EMC test.",
+    ],
   },
   "41.2": {
     summary: "The integral form applies Maxwell's equations to a finite surface or closed loop. It relates the flux and circulation of the fields to the enclosed charge and current, which is often the easier form for problems with symmetry.",
@@ -7072,6 +10023,10 @@ const TOPIC_DETAILS = {
       "closed integral of H . dl = I_enc + (d/dt) integral of D . dS",
     ],
     example: "A long straight wire carries 1 A. Ampere's law around a circle of radius 0.1 m gives H x 2 x pi x 0.1 = 1 A, so H = 1 / (2 x pi x 0.1) = 1.59 A/m.",
+    useCases: [
+      "Estimating the magnetic field around a current-carrying wire with Ampere's law to judge coupling into a nearby trace during pre-compliance testing.",
+      "Computing the total charge enclosed by a closed surface when checking a shielded enclosure's electric flux in a simple model.",
+    ],
   },
   "41.3": {
     summary: "Boundary conditions are the rules that the field components must obey at an interface between two media. They follow from Maxwell's equations applied to a thin pillbox or thin loop that straddles the boundary.",
@@ -7086,6 +10041,10 @@ const TOPIC_DETAILS = {
       "n x (H2 - H1) = Js, with n pointing from medium 1 into medium 2",
       "B1n = B2n",
       "n . (D2 - D1) = rho_s",
+    ],
+    useCases: [
+      "Setting tangential E to zero on the walls of a metal cavity or waveguide model before solving for its resonant modes.",
+      "Predicting how much of a wave reflects at a dielectric-to-air interface when estimating the mismatch of a radome wall.",
     ],
   },
   "41.4": {
@@ -7102,6 +10061,10 @@ const TOPIC_DETAILS = {
       "Lorenz gauge: div A + mu eps (dphi/dt) = 0",
       "Wave equation: laplacian(A) - mu eps (d2A/dt2) = -mu J",
     ],
+    useCases: [
+      "Computing the far-field radiation of a wire antenna from the magnetic vector potential of its current distribution.",
+      "Choosing the vector potential form of a method-of-moments code when modeling a dipole array.",
+    ],
   },
   "41.5": {
     summary: "The scalar potential phi, together with A, describes the electric field. In static problems, E = -grad(phi) alone, and phi satisfies Poisson's equation.",
@@ -7115,6 +10078,10 @@ const TOPIC_DETAILS = {
       "E = -grad(phi) (static case)",
       "laplacian(phi) = -rho_v / eps (Poisson's equation)",
       "phi_a - phi_b = -integral from b to a of E . dl",
+    ],
+    useCases: [
+      "Finding the quasi-static potential between two electrodes to estimate the fringe field of a capacitive touch or proximity sensor.",
+      "Applying a gauge choice when deriving the potentials of a short dipole radiator in an antenna analysis.",
     ],
   },
   "41.6": {
@@ -7130,6 +10097,10 @@ const TOPIC_DETAILS = {
       "G = exp(-j k R) / (4 pi R)",
       "u(r) = integral of G(r, r') f(r') dV'",
     ],
+    useCases: [
+      "Using the free-space Green's function inside a method-of-moments solver to compute surface currents on a patch antenna.",
+      "Computing the field from a point source placed above a ground plane with an image-based Green's function.",
+    ],
   },
   "41.7": {
     summary: "A dyadic Green's function is a 3 by 3 tensor that maps a current source to the electric or magnetic field it produces. Vector problems need it because the field direction depends on the direction of the source.",
@@ -7142,6 +10113,10 @@ const TOPIC_DETAILS = {
     formula: [
       "E(r) = -j omega mu integral of [I + grad(grad) / k^2] g(r, r') J(r') dV'",
       "g = exp(-j k R) / (4 pi R)",
+    ],
+    useCases: [
+      "Modeling the field of an electric dipole buried in a layered dielectric, such as a ground-penetrating radar antenna over soil.",
+      "Evaluating coupling between two antennas on a multilayer substrate where a simple free-space Green's function is not accurate.",
     ],
   },
   "41.8": {
@@ -7156,6 +10131,10 @@ const TOPIC_DETAILS = {
       "S21 = S12 (reciprocal two-port)",
       "Z12 = Z21 and Y12 = Y21 (reciprocal network)",
     ],
+    useCases: [
+      "Arguing that a base station antenna has the same receive pattern as its transmit pattern when characterizing it for a customer.",
+      "Checking a two-port full-wave simulation for reciprocity by confirming that S21 equals S12.",
+    ],
   },
   "41.9": {
     summary: "Electromagnetic duality is a symmetry of the source-free Maxwell equations. Swapping E with H, eps with mu, and electric with magnetic currents turns one valid solution into another valid solution.",
@@ -7164,6 +10143,10 @@ const TOPIC_DETAILS = {
       "A physical electric dipole has a magnetic dual, a magnetic dipole, with the fields exchanged.",
       "Magnetic currents do not exist as physical sources. They are used in image theory and the equivalence principle because they simplify some problems.",
       "Under duality, impedance maps to admittance in the dual circuit, so a short circuit corresponds to an open circuit.",
+    ],
+    useCases: [
+      "Converting a magnetic-current source in an aperture coupling model into an equivalent electric-current source before solving it.",
+      "Using electric-magnetic duality to relate the results of a slot antenna to those of a complementary dipole.",
     ],
   },
   "41.10": {
@@ -7180,6 +10163,10 @@ const TOPIC_DETAILS = {
       "fc = kc / (2 pi sqrt(mu eps))",
     ],
     example: "A WR-90 rectangular guide has a = 22.86 mm. The TE10 cutoff is fc = c / (2a) = 3e8 / (2 x 0.02286) = 6.56 GHz.",
+    useCases: [
+      "Finding the cutoff frequency and allowed propagating modes of a rectangular waveguide feed before choosing the horn's operating band.",
+      "Solving for the propagating modes of a ridged waveguide section before selecting its dimensions for a wideband feed.",
+    ],
   },
   "41.11": {
     summary: "Waveguide modes are orthogonal over the guide cross-section. The z-component of the cross product of two different mode fields, e_m x h_n*, integrates to zero over the cross-section when m is not equal to n, so any field in the guide can be written as a sum of modes.",
@@ -7194,6 +10181,10 @@ const TOPIC_DETAILS = {
       "integral over cross-section of (e_m x h_m*) . z_hat dA = 2 P_m",
       "P_m = (1/2) Re integral over cross-section of (e_m x h_m*) . z_hat dA (power of mode m)",
     ],
+    useCases: [
+      "Decomposing the fields at a waveguide step into orthogonal modes when computing the mode-matching result for a filter junction.",
+      "Using orthogonal polarization modes to separate the two feed ports of a dual-mode horn.",
+    ],
   },
   "41.12": {
     summary: "A field singularity is a point or edge where the ideal model predicts an infinite field. Real structures have rounded edges and finite conductivity, so the field there is large but finite.",
@@ -7205,6 +10196,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Edge field proportional to r^(pi/alpha - 1)",
+    ],
+    useCases: [
+      "Recognizing that a field spike at a sharp metal edge in a patch antenna simulation is a real singularity and not a solver error.",
+      "Choosing mesh refinement or an edge-singularity treatment for a microstrip corner that dominates the simulated current.",
     ],
   },
   "41.13": {
@@ -7220,6 +10215,10 @@ const TOPIC_DETAILS = {
       "alpha (dB/m) = 8.686 x alpha (Np/m)",
     ],
     example: "A line with alpha = 0.1 Np/m attenuates by 0.1 x 8.686 = 0.869 dB/m. Over 10 m, the loss is 8.69 dB.",
+    useCases: [
+      "Computing the attenuation of a lossy coaxial line or waveguide from the imaginary part of its complex propagation constant.",
+      "Estimating the loss of a copper trace on a PCB at a given frequency when choosing its length for a delay line.",
+    ],
   },
   "41.14": {
     summary: "Dispersion means the phase velocity or group velocity of a guided wave depends on frequency. In a waveguide, the cutoff of each mode makes beta a nonlinear function of frequency, so pulses spread as they travel.",
@@ -7236,6 +10235,10 @@ const TOPIC_DETAILS = {
       "beta = sqrt(k^2 - kc^2)",
     ],
     example: "A WR-90 guide (fc = 6.56 GHz) at 10 GHz has k = 209.4 rad/m, kc = 137.4 rad/m, and beta = 158 rad/m. Then vp = omega / beta is about 3.98 x 10^8 m/s, and vg = c^2 / vp is about 2.26 x 10^8 m/s.",
+    useCases: [
+      "Predicting how the effective permittivity of a microstrip line changes with frequency when designing a wideband matched line.",
+      "Checking the pulse distortion that dispersion in a PCB trace adds to a high-speed serial link.",
+    ],
   },
   "41.15": {
     summary: "An anisotropic medium has properties that depend on direction. Permittivity or permeability becomes a tensor, so the field direction and wave velocity depend on polarization and propagation direction.",
@@ -7248,6 +10251,10 @@ const TOPIC_DETAILS = {
       "D = [eps] E",
       "B = [mu] H",
       "Gyrotropic medium (Polder tensor): [mu] = [[mu, -j kappa, 0], [j kappa, mu, 0], [0, 0, mu0]]",
+    ],
+    useCases: [
+      "Modeling a ferrite phase shifter whose permeability is a tensor and depends on the bias magnetic field.",
+      "Accounting for the anisotropic dielectric of a laminate when simulating a stripline for precise impedance control.",
     ],
   },
   "41.16": {
@@ -7262,6 +10269,10 @@ const TOPIC_DETAILS = {
       "P = eps0 (chi1 E + chi2 E^2 + chi3 E^3)",
     ],
     example: "Tones at 1.00 GHz and 1.01 GHz produce third-order mixing products at 2 x 1.00 - 1.01 = 0.99 GHz and 2 x 1.01 - 1.00 = 1.02 GHz.",
+    useCases: [
+      "Predicting harmonic generation in a varactor-based frequency multiplier that relies on a nonlinear dielectric.",
+      "Investigating passive intermodulation from ferromagnetic hardware in a high-power antenna feed.",
+    ],
   },
   "41.17": {
     summary: "A time-varying medium has properties, such as permittivity or permeability, that change with time, often through an external pump. The wave equation then has time-dependent coefficients, and a wave can gain new frequency components.",
@@ -7274,6 +10285,10 @@ const TOPIC_DETAILS = {
       "eps(t) = eps0 (1 + m cos(omega_m t))",
       "Sideband frequencies: omega0 +/- n omega_m",
     ],
+    useCases: [
+      "Analyzing a parametric amplifier whose capacitance varies in time under a pump signal.",
+      "Modeling frequency translation in a switched-capacitor element used as a time-modulated filter.",
+    ],
   },
   "41.18": {
     summary: "An electromagnetic inverse problem finds the source, scatterer, or material properties from measured field data. The forward problem predicts the field from a known source; the inverse problem reverses that direction and is usually ill-posed.",
@@ -7285,6 +10300,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Tikhonov regularization: minimize ||A x - b||^2 + lambda ||x||^2",
+    ],
+    useCases: [
+      "Reconstructing an antenna's far-field pattern from measured near-field samples in a near-field scanner.",
+      "Locating the source of an EMI emission from field samples taken around a device under test.",
     ],
   },
   "41.19": {
@@ -7300,6 +10319,10 @@ const TOPIC_DETAILS = {
       "FDTD Courant limit (3D, cubic cells): dt <= dx / (c sqrt(3))",
     ],
     example: "With dx = 1 mm, dt <= 1e-3 / (3e8 x 1.732) = 1.92 ps.",
+    useCases: [
+      "Choosing between FDTD, FEM, and method-of-moments solvers for a phased array element with a fine dielectric feature.",
+      "Setting mesh density and absorbing boundary conditions in a full-wave simulation of a packaged antenna.",
+    ],
   },
   "41.20": {
     summary: "Electromagnetic optimization adjusts design variables, such as geometry and dimensions, to meet performance targets. Each step runs an EM solver, which is slow, so surrogate models and adjoint gradients reduce the number of solver runs.",
@@ -7308,6 +10331,10 @@ const TOPIC_DETAILS = {
       "Gradient-based methods need sensitivities. Adjoint methods compute all sensitivities with about one extra solver run.",
       "Surrogate-based methods, such as space mapping and kriging models, replace most solver calls.",
       "Global methods, such as genetic algorithms and particle swarm optimization, search more widely but need many more evaluations.",
+    ],
+    useCases: [
+      "Tuning the slot geometry of a patch antenna in an EM solver to hit a target resonance and bandwidth.",
+      "Running a parameter sweep over via fence spacing to reduce coupling between traces on a multilayer PCB.",
     ],
   },
   "42.1": {
@@ -7324,6 +10351,10 @@ const TOPIC_DETAILS = {
       "D = mu kT / q",
     ],
     example: "Electrons in lightly doped silicon have a mobility of about 1400 cm^2/(V s). At E = 1 kV/cm, the drift velocity is 1400 x 1000 = 1.4 x 10^6 cm/s.",
+    useCases: [
+      "Estimating electron mobility in a silicon MOSFET channel to set the transconductance of a CMOS LNA device.",
+      "Explaining how the noise and gain of a SiGe HBT change with collector current during bias selection.",
+    ],
   },
   "42.2": {
     summary: "At high electric fields, carrier velocity stops rising in proportion to the field. Carriers gain energy faster than the lattice removes it, so the field-velocity relation becomes nonlinear.",
@@ -7335,6 +10366,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Caughey-Thomas: mu(E) = mu0 / [1 + (mu0 E / v_sat)^beta]^(1/beta)",
+    ],
+    useCases: [
+      "Predicting drain current saturation in a GaAs pHEMT operating at high drain bias in a power stage.",
+      "Explaining why the drain current of a short-gate transistor stops scaling linearly with applied field in an RF amplifier model.",
     ],
   },
   "42.3": {
@@ -7350,6 +10385,10 @@ const TOPIC_DETAILS = {
       "fT ~ v_sat / (2 pi L) (short-channel approximation)",
     ],
     example: "For L = 100 nm and v_sat = 1 x 10^5 m/s, fT is about 1e5 / (2 pi x 1e-7) = 1.6 x 10^11 Hz, or about 160 GHz. This uses the approximation above.",
+    useCases: [
+      "Estimating the output current and transit-limited gain of a short-channel CMOS device driven to maximum current.",
+      "Explaining why the fT of an RF CMOS transistor flattens at high current density during bias optimization.",
+    ],
   },
   "42.4": {
     summary: "Hot carriers have energies well above thermal energy because of high electric fields. Some carriers gain enough energy to enter the gate oxide or create interface traps, which shifts device parameters over time.",
@@ -7358,6 +10397,10 @@ const TOPIC_DETAILS = {
       "Hot-carrier injection into the gate oxide shifts the threshold voltage over time.",
       "For NMOS, substrate current and hot-carrier damage peak at high drain voltage and moderate gate voltage.",
       "Lightly doped drain (LDD) structures reduce the peak lateral field near the drain.",
+    ],
+    useCases: [
+      "Setting a maximum supply voltage for a CMOS PA to limit hot-carrier degradation over the product life.",
+      "Checking whether a stress test at elevated drain bias will shift the threshold voltage of a CMOS LNA device.",
     ],
   },
   "42.5": {
@@ -7370,6 +10413,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Id = (1/2) k (Vgs - Vt)^2 (1 + lambda Vds) (channel-length modulation)",
+    ],
+    useCases: [
+      "Choosing a gate length for a 60 GHz CMOS amplifier that balances fT against drain-induced barrier lowering.",
+      "Using a short-channel model to explain the output conductance of the switching transistors in a CMOS mixer.",
     ],
   },
   "42.6": {
@@ -7384,6 +10431,10 @@ const TOPIC_DETAILS = {
       "Infinite well energy: E_n = n^2 h^2 / (8 m* L^2)",
     ],
     example: "For the ground state of a 10 nm GaAs well (m* = 0.067 m0), E1 = h^2 / (8 m* L^2). With the free-electron mass, h^2 / (8 m0 L^2) = 3.76 meV, so E1 = 3.76 / 0.067 = 56 meV.",
+    useCases: [
+      "Accounting for quantum confinement of electrons in a thin-channel FinFET when modeling the gate capacitance of a VCO.",
+      "Modeling the two-dimensional subband structure of a nanosheet device used in a millimeter-wave radar front end.",
+    ],
   },
   "42.7": {
     summary: "A heterojunction joins two semiconductors with different bandgaps. The band offsets at the interface create barriers or wells that control carrier flow in HBTs and HEMTs.",
@@ -7392,6 +10443,10 @@ const TOPIC_DETAILS = {
       "A wide-bandgap emitter in an HBT blocks hole injection back into the emitter, which raises current gain.",
       "AlGaAs/GaAs and AlGaN/GaN are common RF heterojunctions.",
       "Lattice mismatch strains the layers and creates defects, so growth must be lattice-matched or strain-managed.",
+    ],
+    useCases: [
+      "Selecting an AlGaAs/GaAs or SiGe/Si heterojunction to get a high-speed HBT for a power amplifier.",
+      "Setting the band offset in an HBT base to raise current gain in a broadband driver stage.",
     ],
   },
   "42.8": {
@@ -7407,6 +10462,10 @@ const TOPIC_DETAILS = {
       "n_s in m^-2 and mu in m^2/(V s)",
     ],
     example: "With n_s = 1 x 10^13 cm^-2 (1 x 10^17 m^-2) and mu = 2000 cm^2/(V s) (0.2 m^2/(V s)), Rsh = 1 / (1.602e-19 x 1e17 x 0.2) = 312 ohms per square.",
+    useCases: [
+      "Explaining the high electron mobility of an AlGaN/GaN HEMT channel when choosing a device for a base-station PA.",
+      "Estimating the sheet carrier density of a pHEMT channel from its epitaxial layer stack for a low-noise design.",
+    ],
   },
   "42.9": {
     summary: "A high-electron-mobility transistor (HEMT) uses a 2DEG as its channel. Electrons avoid ionized-impurity scattering, so the device gets high transconductance and high frequency response.",
@@ -7419,6 +10478,10 @@ const TOPIC_DETAILS = {
     formula: [
       "fT ~ gm / (2 pi Cgs)",
     ],
+    useCases: [
+      "Choosing between a pHEMT and an mHEMT for a low-noise amplifier operating at a given frequency.",
+      "Interpreting the gate-voltage dependence of transconductance in a HEMT during bias-point selection.",
+    ],
   },
   "42.10": {
     summary: "GaN devices use a wide bandgap, about 3.4 eV, and a high breakdown field, which gives high power density and high voltage operation at RF. Polarization in AlGaN/GaN creates a high-density 2DEG without doping.",
@@ -7428,6 +10491,10 @@ const TOPIC_DETAILS = {
       "Traps at the surface and in the buffer cause dispersion and current collapse. Passivation and field plates reduce them.",
       "Substrate choice trades thermal performance against cost. SiC has high thermal conductivity, while Si and sapphire are lower cost.",
     ],
+    useCases: [
+      "Selecting a GaN HEMT for a high-power radar transmitter where breakdown voltage and power density drive the choice.",
+      "Explaining the current collapse and trapping effects that appear in GaN PA measurements after a high-voltage pulse.",
+    ],
   },
   "42.11": {
     summary: "SiGe is a silicon-germanium alloy whose bandgap narrows as the germanium fraction rises. In SiGe HBTs, a graded germanium profile in the base creates a built-in field that speeds up electrons.",
@@ -7436,6 +10503,10 @@ const TOPIC_DETAILS = {
       "Strain from the lattice mismatch with silicon changes the band structure and carrier mobility.",
       "Unverified: advanced SiGe HBT processes report fT and fmax above 300 GHz. Exact values depend on the process and vendor.",
       "SiGe is compatible with silicon CMOS processing, so BiCMOS integration is practical.",
+    ],
+    useCases: [
+      "Choosing a SiGe HBT for a 77 GHz automotive radar front end where fT and fmax set the usable band.",
+      "Modeling the base-doping profile of a SiGe transistor in a BiCMOS transceiver design.",
     ],
   },
   "42.12": {
@@ -7449,6 +10520,10 @@ const TOPIC_DETAILS = {
     formula: [
       "fT ~ gm / (2 pi Cgg)",
       "Intrinsic gain A0 = gm ro",
+    ],
+    useCases: [
+      "Deciding whether a 28 nm CMOS node provides enough fT for a 5 GHz transceiver or a more advanced node is needed.",
+      "Comparing how the noise figure and supply voltage of a CMOS LNA change when moving to a smaller process.",
     ],
   },
   "42.13": {
@@ -7465,6 +10540,10 @@ const TOPIC_DETAILS = {
       "MOSFET channel: i_n^2 = 4 k T gamma gm",
     ],
     example: "A 50 ohm resistor at 290 K has v_n = sqrt(4 x 1.38e-23 x 290 x 50) = 0.9 nV/sqrt(Hz).",
+    useCases: [
+      "Identifying channel thermal noise and induced gate noise as the largest contributors in a CMOS LNA noise budget.",
+      "Choosing device width and bias to limit flicker noise in the first stage of a direct-conversion receiver.",
+    ],
   },
   "42.14": {
     summary: "Nonlinear device models describe how a transistor's current and charge depend on voltage at large signal. They predict compression, harmonics, and intermodulation, which are needed for PA and mixer design.",
@@ -7473,6 +10552,10 @@ const TOPIC_DETAILS = {
       "Charge functions give Qg and Qd, so the voltage-dependent capacitances Cgs and Cgd follow from them.",
       "Derivatives of the I-V and charge functions give the small-signal parameters at each bias point.",
       "Models are checked against DC, S-parameter, and large-signal load-pull measurements.",
+    ],
+    useCases: [
+      "Building a large-signal nonlinear model of a GaN transistor for a power amplifier harmonic-balance simulation.",
+      "Extracting nonlinear capacitances from measurements to predict intermodulation in a mixer or LNA.",
     ],
   },
   "42.15": {
@@ -7487,6 +10570,10 @@ const TOPIC_DETAILS = {
       "Cij = dQi / dVj",
       "Qg + Qd + Qs + Qb = 0 (four-terminal device)",
     ],
+    useCases: [
+      "Writing the charge model of a MOSFET used in a circuit simulator for a CMOS RF switch.",
+      "Using charge conservation to model the gate capacitance of a CMOS transistor in a high-frequency amplifier.",
+    ],
   },
   "42.16": {
     summary: "Compact models are simplified device equations, physics-based or empirical, with a set of fitted parameters. Circuit simulators use them to design ICs without solving device physics in every simulation.",
@@ -7495,6 +10582,10 @@ const TOPIC_DETAILS = {
       "Bipolar and HBT models include VBIC and HICUM. HEMT and GaN models include Angelov-type models.",
       "Parameter extraction from measured DC, S-parameter, noise, and load-pull data sets the model accuracy.",
       "A model must scale correctly across device sizes and bias ranges.",
+    ],
+    useCases: [
+      "Selecting the BSIM-based or HBT compact model in the PDK for a SiGe power amplifier design.",
+      "Checking that the compact model for an RF transistor covers the bias range a mixer will use.",
     ],
   },
   "42.17": {
@@ -7509,6 +10600,10 @@ const TOPIC_DETAILS = {
       "Tch = Ta + Rth x Pdiss",
     ],
     example: "With Ta = 85 C, Rth = 10 K/W, and Pdiss = 5 W, Tch = 85 + 10 x 5 = 135 C.",
+    useCases: [
+      "Checking the junction temperature of a GaN PA under continuous-wave operation before setting its bias point.",
+      "Modeling how self-heating in an HBT reduces gain during a long high-power transmit burst.",
+    ],
   },
   "42.18": {
     summary: "Breakdown is the voltage or field at which a device conducts a large current, usually through avalanche multiplication at a junction. Breakdown voltage limits the operating voltage and therefore the output power of a PA.",
@@ -7522,6 +10617,10 @@ const TOPIC_DETAILS = {
       "Pout = (Vmax - Vknee)^2 / (2 Ropt), with Ropt = (Vmax - Vknee) / Imax",
     ],
     example: "A device with a 20 V peak voltage swing and 2 A peak current delivers P = 0.5 x 20 x 2 = 20 W.",
+    useCases: [
+      "Setting the maximum drain voltage of a GaN PA from its breakdown voltage and the required output swing.",
+      "Checking the collector-emitter breakdown of a SiGe HBT before choosing the supply voltage for a driver stage.",
+    ],
   },
   "42.19": {
     summary: "Reliability mechanisms are the physical processes that degrade RF transistors slowly under bias, temperature, and RF stress. The main ones are hot-carrier degradation, bias temperature instability (BTI), electromigration, and charge trapping in GaN.",
@@ -7533,6 +10632,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Black's equation: MTTF = A J^(-n) exp(Ea / (k T))",
+    ],
+    useCases: [
+      "Predicting the time to failure of a GaN HEMT at its operating temperature for a base-station product qualification.",
+      "Sizing the output metal lines of a power amplifier so current density stays within reliability limits.",
     ],
   },
   "42.20": {
@@ -7547,6 +10650,10 @@ const TOPIC_DETAILS = {
       "Pelgrom model: sigma(Vt) = A_Vt / sqrt(W L)",
     ],
     example: "With A_Vt = 3 mV x um (an assumed value for this example), W = 1 um, and L = 0.1 um, sigma(Vt) = 3 / sqrt(0.1) = 9.5 mV.",
+    useCases: [
+      "Setting Monte Carlo corners for threshold voltage and gain spread in a CMOS LNA before tape-out.",
+      "Estimating yield loss of a VCO caused by transistor variation across wafer lots.",
+    ],
   },
   "43.1": {
     summary: "A complete RF transceiver chip combines the transmit and receive chains, the local oscillator, the frequency synthesizer, and often the data converters and digital control on one die or package. The architecture sets how the chip is split between analog and digital.",
@@ -7555,6 +10662,10 @@ const TOPIC_DETAILS = {
       "A frequency synthesizer (a PLL with a VCO) generates the LO for both paths.",
       "Power management, calibration, and digital control interfaces such as SPI and MIPI RFFE are also integrated.",
       "The PA, SAW or BAW filters, and the antenna switch often remain off-chip.",
+    ],
+    useCases: [
+      "Partitioning a single-chip Wi-Fi radio into LNA, mixer, PLL, and PA blocks before starting the RFIC layout.",
+      "Selecting the IF and LO frequency plan for a full transceiver chip in a cellular handset.",
     ],
   },
   "43.2": {
@@ -7565,6 +10676,10 @@ const TOPIC_DETAILS = {
       "The LO generator needs several VCO sub-bands or a wide tuning range to cover all bands.",
       "Switches add loss and parasitics, and each added band adds calibration work.",
     ],
+    useCases: [
+      "Designing one receiver chip that covers 700 MHz to 2.7 GHz for a multi-band cellular modem.",
+      "Choosing switchable matching networks so one PA serves several LTE bands.",
+    ],
   },
   "43.3": {
     summary: "A wideband RFIC covers a large fractional bandwidth with one signal path, as in software-defined radios and spectrum monitors. It uses broadband matching, distributed amplifiers, and wideband mixers, and it trades off noise and linearity.",
@@ -7574,6 +10689,10 @@ const TOPIC_DETAILS = {
       "Wideband mixers and sampling front ends trade conversion gain for bandwidth.",
       "Strong out-of-band signals can compress or desensitize the front end, so wideband receivers need high dynamic range.",
     ],
+    useCases: [
+      "Designing a cognitive-radio receiver front end that must tune across a wide IF range.",
+      "Choosing a wideband LNA topology for a software-defined radio that covers a decade of frequency.",
+    ],
   },
   "43.4": {
     summary: "A highly integrated radio places most of the RF, analog, and digital functions on one chip with few external parts. This reduces size, cost, and power, but makes isolation and calibration harder.",
@@ -7582,6 +10701,10 @@ const TOPIC_DETAILS = {
       "High-Q filters (SAW or BAW), the crystal reference, and a high-power PA often stay off-chip.",
       "Transmit and receive paths can couple through the substrate and supply, so isolation is a central design problem.",
       "Bluetooth, Wi-Fi, and low-power IoT transceivers are typical examples.",
+    ],
+    useCases: [
+      "Integrating the PLL, VCO, and transceiver on one die to reduce the bill of materials for an IoT node.",
+      "Deciding which functions stay off-chip when designing a system-on-chip radio for a smartwatch.",
     ],
   },
   "43.5": {
@@ -7596,6 +10719,10 @@ const TOPIC_DETAILS = {
       "SNR limit from clock jitter = -20 log10(2 pi f_in sigma_t)",
     ],
     example: "For a 1 GHz input with 100 fs rms jitter, SNR = -20 log10(2 pi x 1e9 x 1e-13) = 64 dB.",
+    useCases: [
+      "Placing the clock and ADC away from the RF front end so digital switching noise does not couple into the receiver.",
+      "Sharing one reference clock between the digital baseband and the RF PLL in a single package.",
+    ],
   },
   "43.6": {
     summary: "Noise-cancellation LNAs use an auxiliary path so that the noise of the input device is canceled at the output. The total noise figure ends up lower than that of a simple common-source or common-gate stage.",
@@ -7605,6 +10732,10 @@ const TOPIC_DETAILS = {
       "Cancellation depends on matching between the two paths. Mismatch limits how much noise is canceled.",
       "The cost is extra power and area, and the auxiliary path adds some noise of its own.",
     ],
+    useCases: [
+      "Using a noise-cancelling LNA input stage to lower the noise figure of a wideband receiver while keeping a 50 ohm input match.",
+      "Comparing a noise-cancelling CMOS LNA with a common-gate input for a receiver that must handle a strong blocker.",
+    ],
   },
   "43.7": {
     summary: "Feedforward linearization subtracts the distortion of a main amplifier from its output. An auxiliary path carries only the distortion, so the method avoids the stability problems of feedback, but it needs precise gain and phase matching.",
@@ -7613,6 +10744,10 @@ const TOPIC_DETAILS = {
       "The delay and amplitude of the two paths must match closely, usually to a fraction of a dB and a few degrees.",
       "Efficiency is low because the error amplifier and delay line consume power.",
       "The method has been used in base-station amplifiers.",
+    ],
+    useCases: [
+      "Adding a feedforward cancellation loop to a PA driver to suppress third-order intermodulation products.",
+      "Linearizing a broadband amplifier with feedforward where feedback gain is limited by stability.",
     ],
   },
   "43.8": {
@@ -7628,6 +10763,10 @@ const TOPIC_DETAILS = {
       "Distortion with feedback ~ open-loop distortion / (1 + T)",
     ],
     example: "A loop gain T = 10 (20 dB) reduces distortion by a factor of 11 and lowers the gain by the same factor of 11, about 21 dB (20.8 dB exactly, since 20 log10(11) = 20.8).",
+    useCases: [
+      "Applying negative feedback around a driver amplifier to reduce its distortion in a transmit chain.",
+      "Using a feedback loop in a mixer to flatten gain and improve linearity across a wide input range.",
+    ],
   },
   "43.9": {
     summary: "Calibration-aware architectures include sensors, injection points, and control logic so that the chip can measure and correct its own errors, such as offset, gain, phase, and LO leakage. This relaxes analog tolerances and raises yield.",
@@ -7636,6 +10775,10 @@ const TOPIC_DETAILS = {
       "The architecture needs test access points and a digital engine that applies corrections, often stored in a lookup table.",
       "Calibration takes time and power, so it usually runs at startup or in idle periods.",
       "Calibration corrects static errors and slow drift. Fast effects need other techniques.",
+    ],
+    useCases: [
+      "Planning on-chip calibration points for the PLL and IQ balance in a production RFIC test flow.",
+      "Designing test access into a multi-band receiver so its gain and phase can be calibrated at startup.",
     ],
   },
   "43.10": {
@@ -7646,6 +10789,10 @@ const TOPIC_DETAILS = {
       "Digital IQ correction and digital predistortion are common examples.",
       "The circuits are less sensitive to process and temperature, and each analog block needs less design effort.",
     ],
+    useCases: [
+      "Using a digital correction loop to trim LO phase and IQ imbalance in a receiver after power-up.",
+      "Offloading I/Q gain mismatch correction to DSP in a direct-conversion receiver.",
+    ],
   },
   "43.11": {
     summary: "A self-calibrating transceiver measures its own performance in the field and corrects it without external test equipment. It uses on-chip loopback paths, built-in sensors, and digital correction algorithms.",
@@ -7655,6 +10802,10 @@ const TOPIC_DETAILS = {
       "Calibration runs at startup and periodically, often triggered by temperature changes or elapsed time.",
       "Loopback covers only part of the signal chain, so errors in the antenna path and switches are not corrected.",
     ],
+    useCases: [
+      "Building a transceiver that recalibrates its PA bias and LO leakage when temperature drifts in the field.",
+      "Designing a self-test mode that sweeps the VCO band and measures output power without external instruments.",
+    ],
   },
   "43.12": {
     summary: "A reconfigurable RFIC changes its standard, band, bandwidth, or power mode under software control. It uses switched or tunable building blocks, so one chip can serve several radio standards.",
@@ -7663,6 +10814,10 @@ const TOPIC_DETAILS = {
       "Software-defined radio is the main use case, where the mode changes with a firmware update.",
       "Switches and control logic add parasitics, which can reduce performance compared with a fixed design.",
       "Switching time and the calibration needed after a mode change must be considered in the design.",
+    ],
+    useCases: [
+      "Choosing a reconfigurable receiver chip that switches between GSM, LTE, and 5G NR bands in software.",
+      "Designing tunable filters and LNAs that reconfigure for different standards in a cognitive radio.",
     ],
   },
   "43.13": {
@@ -7676,6 +10831,10 @@ const TOPIC_DETAILS = {
       "Average power = P_active x D + P_sleep x (1 - D), where D is the duty cycle",
     ],
     example: "A radio drawing 10 mW when active, at a 1% duty cycle, with 1 uW sleep power, averages 10 x 0.01 + 0.001 x 0.99 = 0.101 mW, or about 101 uW.",
+    useCases: [
+      "Designing a Bluetooth LE radio whose receive current is set by the battery life target of a sensor node.",
+      "Choosing duty-cycled RF blocks and low-power bias points for a wireless sensor node.",
+    ],
   },
   "43.14": {
     summary: "RFIC floorplanning places blocks on the die to control coupling, supply drop, and wire length. Sensitive blocks such as LNAs and VCOs are kept away from digital and power blocks, and signal and supply routes are planned early.",
@@ -7685,6 +10844,10 @@ const TOPIC_DETAILS = {
       "Use separate supply domains and decoupling for the PA, the LNA, and the digital blocks.",
       "Guard rings and substrate contacts around sensitive blocks reduce coupling.",
     ],
+    useCases: [
+      "Placing the LNA and PA far apart on an RFIC die so transmit energy does not couple into the receiver.",
+      "Deciding where the VCO and LO distribution go on the die to limit pulling and routing loss.",
+    ],
   },
   "43.15": {
     summary: "Substrate isolation reduces coupling through the silicon substrate between blocks. Noise and signals spread through the conductive substrate, so guard rings, deep trenches, and high-resistivity substrates limit this path.",
@@ -7693,6 +10856,10 @@ const TOPIC_DETAILS = {
       "Deep trench isolation and buried layers block the substrate path more strongly than surface guard rings.",
       "High-resistivity substrates reduce substrate loss and coupling at RF.",
       "Isolation in dB is the aggressor-to-victim power ratio, so a larger number means less coupling from the aggressor into the victim.",
+    ],
+    useCases: [
+      "Adding guard rings and deep trench isolation between a PA and a sensitive LNA on the same silicon die.",
+      "Estimating substrate coupling from a digital block into an RF oscillator on a mixed-signal chip.",
     ],
   },
   "43.16": {
@@ -7707,6 +10874,10 @@ const TOPIC_DETAILS = {
       "k = M / sqrt(L1 L2)",
     ],
     example: "Two 1 nH spirals with M = 0.2 nH have k = 0.2 / sqrt(1 x 1) = 0.2.",
+    useCases: [
+      "Checking mutual inductance between two on-chip spiral inductors in a VCO to avoid frequency pulling.",
+      "Simulating coupling through the metal stack and ground shield of an on-chip transformer balun.",
+    ],
   },
   "43.17": {
     summary: "Design for manufacturability (DFM) chooses layouts, rules, and tolerances so that the design yields well in fabrication. For RF, the focus is on metal density, device matching, and layout rules that keep passive values within the process spread.",
@@ -7715,6 +10886,10 @@ const TOPIC_DETAILS = {
       "Metal fill and its density affect inductor values and substrate loss, so fill rules matter for passives.",
       "Matched pairs use multi-finger, common-centroid layouts to reduce gradient-induced mismatch.",
       "Post-layout EM and parasitic extraction confirm that the design still meets its targets.",
+    ],
+    useCases: [
+      "Applying wider metal spacing and fill rules to a PA's output inductors so they hold up under foundry process variation.",
+      "Following the foundry's metal density rules when laying out a large on-chip inductor.",
     ],
   },
   "43.18": {
@@ -7729,6 +10904,10 @@ const TOPIC_DETAILS = {
       "One-sided yield at n sigma = Phi(n), where Phi is the standard normal CDF",
       "Phi(3) = 0.99865",
     ],
+    useCases: [
+      "Estimating the fraction of die that meet the LNA gain spec after process variation for a production cost model.",
+      "Choosing the trim range of a VCO so that yield meets the product volume target.",
+    ],
   },
   "43.19": {
     summary: "Reliability-aware design sets bias, current density, temperature, and layout so that the chip meets its lifetime target. It uses stress models for hot carriers, electromigration, and thermal effects during design, not only after failures appear.",
@@ -7737,6 +10916,10 @@ const TOPIC_DETAILS = {
       "Keep transistor bias inside the safe operating area, and limit hot-carrier stress at peak voltage and current.",
       "Place power devices away from sensitive circuits and provide heat-spreading paths.",
       "Use lifetime models, such as Black's equation and the Arrhenius law, to estimate MTTF at the operating temperature.",
+    ],
+    useCases: [
+      "Checking current density and temperature margins in a PA's power bus for an automotive-grade RFIC.",
+      "Setting derating for supply voltage and junction temperature in a high-power MMIC.",
     ],
   },
   "43.20": {
@@ -7751,6 +10934,10 @@ const TOPIC_DETAILS = {
       "Friis: F_total = F1 + (F2 - 1) / G1 + (F3 - 1) / (G1 G2) + ...",
     ],
     example: "An LNA with NF = 2 dB (F = 1.585) and gain 15 dB (G = 31.6), followed by a mixer with NF = 10 dB (F = 10): F_total = 1.585 + 9 / 31.6 = 1.87, or 2.72 dB.",
+    useCases: [
+      "Trading power against noise figure across candidate receiver architectures before committing to a chip design.",
+      "Choosing the receiver architecture that meets a dynamic range target at the lowest power.",
+    ],
   },
   "44.1": {
     summary: "At large signal, a transistor's current and charge do not follow a straight line. This nonlinearity causes gain compression, harmonics, and intermodulation, which set the linearity and efficiency limits of a PA.",
@@ -7763,6 +10950,10 @@ const TOPIC_DETAILS = {
     formula: [
       "IM3 products at 2f1 - f2 and 2f2 - f1",
     ],
+    useCases: [
+      "Explaining why a class AB PA's gain compresses as input drive increases during a link-budget test.",
+      "Predicting the output power compression of a GaN transistor when it is driven near saturation.",
+    ],
   },
   "44.2": {
     summary: "Large-signal device models predict transistor behavior over the full voltage and current range of a PA, including compression, harmonics, and thermal effects. They are used in harmonic balance simulation.",
@@ -7771,6 +10962,10 @@ const TOPIC_DETAILS = {
       "Model extraction uses pulsed I-V, load-pull, and multi-harmonic measurements.",
       "The model is reliable only within the bias and frequency range where it was measured. Extrapolation is unreliable.",
       "GaN devices can need extra model terms for traps and thermal effects.",
+    ],
+    useCases: [
+      "Extracting a large-signal LDMOS model from load-pull data for a base-station PA design.",
+      "Simulating a PA's output waveform in a large-signal model before fabricating the amplifier.",
     ],
   },
   "44.3": {
@@ -7783,6 +10978,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "F(V) = I_linear(V) + I_nonlinear(V) = 0, at each harmonic",
+    ],
+    useCases: [
+      "Running a two-tone harmonic-balance simulation of a PA to check its intermodulation products.",
+      "Predicting the output spectrum of a mixer driven by a large LO with harmonic balance.",
     ],
   },
   "44.4": {
@@ -7798,6 +10997,10 @@ const TOPIC_DETAILS = {
       "Pout = (Vmax - Vknee) x Imax / 2",
     ],
     example: "With Vmax = 28 V, Vknee = 2 V, and Imax = 4 A, Ropt = 26 / 4 = 6.5 ohms and Pout = 26 x 4 / 2 = 52 W.",
+    useCases: [
+      "Drawing the dynamic load line of a class A amplifier to set its bias point and output swing.",
+      "Finding the optimum load impedance for a PA from its load line to get maximum output power.",
+    ],
   },
   "44.5": {
     summary: "Harmonic impedance engineering sets the impedance the transistor sees at 2f, 3f, and higher, which shapes the voltage and current waveforms and raises efficiency. Class F and inverse class F depend on this approach.",
@@ -7809,6 +11012,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Ideal class F: Z(2f) = 0 and Z(3f) = infinity",
+    ],
+    useCases: [
+      "Setting the second- and third-harmonic terminations of a class F PA to shape its drain voltage waveform.",
+      "Designing an output matching network that presents a short at the second harmonic to suppress harmonic emissions.",
     ],
   },
   "44.6": {
@@ -7824,6 +11031,10 @@ const TOPIC_DETAILS = {
       "Class B maximum efficiency = pi/4 = 78.5%",
     ],
     example: "A class B stage delivering 10 W at its maximum efficiency draws 10 / 0.785 = 12.7 W from the supply and dissipates 2.7 W.",
+    useCases: [
+      "Choosing a class F or inverse class F continuous-mode PA for a high-efficiency transmitter at a fixed frequency.",
+      "Comparing continuous-mode and class B PA efficiency for a constant-envelope transmitter.",
+    ],
   },
   "44.7": {
     summary: "A Doherty amplifier pairs a carrier amplifier with a peaking amplifier and uses load modulation to keep high efficiency at back-off power. The peaking amplifier turns on at higher drive, which keeps the carrier amplifier near saturation.",
@@ -7835,6 +11046,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Ideal Doherty efficiency at 6 dB back-off = pi/4 = 78.5%",
+    ],
+    useCases: [
+      "Designing a two-stage Doherty PA for an LTE base station that must hold efficiency at 6 dB back-off.",
+      "Choosing the peaking amplifier's bias and the combiner offset of a Doherty amplifier for a modulated signal.",
     ],
   },
   "44.8": {
@@ -7848,6 +11063,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Last ideal peak back-off for N-way Doherty = 20 log10(N) dB (N = 3 gives 9.5 dB)",
     ],
+    useCases: [
+      "Designing a three-way Doherty PA for a wideband 5G signal with a high peak-to-average ratio.",
+      "Extending a two-way Doherty to more stages to keep efficiency up at deeper back-off for a wideband carrier.",
+    ],
   },
   "44.9": {
     summary: "A load-modulated balanced amplifier (LMBA) combines two identical amplifiers through 90-degree hybrids. Load modulation through the combiner keeps efficiency high at back-off, as in a Doherty, but both devices are the same size.",
@@ -7855,6 +11074,10 @@ const TOPIC_DETAILS = {
       "Two identical PAs are fed by a 90-degree input hybrid and combined by an output hybrid.",
       "At low drive, one PA carries the signal. At high drive, both PAs are active, and the load they see is modulated.",
       "The balanced topology is more tolerant of load mismatch than a Doherty, because the reflected power is directed to an isolated port.",
+    ],
+    useCases: [
+      "Building a load-modulated balanced amplifier that keeps two transistors efficient over a wide output power range.",
+      "Choosing a 90-degree hybrid coupler and output network for a balanced PA in a macro cell.",
     ],
   },
   "44.10": {
@@ -7868,6 +11091,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Bode-Fano limit for a parallel RC load: integral of ln(1 / |Gamma|) d(omega) <= pi / (R C)",
     ],
+    useCases: [
+      "Designing a PA that covers 1.7 to 2.7 GHz without retuning its output match for a multi-band base station.",
+      "Choosing a broadband matching topology for a PA used across a decade-wide test band.",
+    ],
   },
   "44.11": {
     summary: "Envelope tracking (ET) modulates the PA supply voltage so that it follows the signal envelope. The transistor then stays near saturation at every instant, which raises efficiency at back-off power, at the cost of a supply modulator.",
@@ -7877,6 +11104,10 @@ const TOPIC_DETAILS = {
       "Modulator efficiency and bandwidth limit the overall efficiency. The tracking bandwidth must exceed the envelope bandwidth of the signal.",
       "ET is used in 4G and 5G handsets, where the signals have high peak-to-average power ratio (PAPR).",
     ],
+    useCases: [
+      "Designing a supply modulator that tracks the envelope of a 5G NR signal to raise PA efficiency.",
+      "Deciding whether the efficiency gain of envelope tracking justifies the extra modulator circuit in a handset PA.",
+    ],
   },
   "44.12": {
     summary: "Digital predistortion (DPD) applies the inverse of the PA's nonlinearity to the baseband signal, so the combined chain is more linear. An adaptive algorithm updates the DPD coefficients from measurements of the PA output.",
@@ -7885,6 +11116,10 @@ const TOPIC_DETAILS = {
       "The indirect learning architecture estimates the inverse PA model from the PA input and output samples.",
       "Coefficients are updated with least squares, LMS, or recursive least squares (RLS).",
       "The feedback receiver must be linear enough and sample the PA output at a bandwidth wide enough for the signal.",
+    ],
+    useCases: [
+      "Choosing a generalized memory polynomial DPD algorithm to linearize a 5G PA to its ACLR requirement.",
+      "Updating DPD coefficients over temperature in a base-station transmitter so adjacent-channel emissions stay within spec.",
     ],
   },
   "44.13": {
@@ -7897,6 +11132,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "y(t) = sum over n of integral of h_n(tau_1, ..., tau_n) x(t - tau_1) ... x(t - tau_n) d(tau_1) ... d(tau_n)",
+    ],
+    useCases: [
+      "Modeling the memory behavior of a wideband PA with a Volterra series for use in a predistorter design.",
+      "Using a Volterra-based behavioral model to predict third-order intermodulation in a multi-carrier amplifier.",
     ],
   },
   "44.14": {
@@ -7912,6 +11151,10 @@ const TOPIC_DETAILS = {
       "Number of coefficients = K (M + 1)",
     ],
     example: "A model with K = 5 and M = 3 has 5 x 4 = 20 complex coefficients.",
+    useCases: [
+      "Fitting a memory polynomial model to PA measurements to build a DPD for a cellular transmitter.",
+      "Choosing the memory depth and nonlinear order of a model for a mid-band 5G PA.",
+    ],
   },
   "44.15": {
     summary: "Thermal memory effects occur when the PA's junction temperature follows the signal envelope. Gain and phase then depend on past power, through a thermal time constant that is much slower than the electrical response.",
@@ -7921,6 +11164,10 @@ const TOPIC_DETAILS = {
       "A thermal memory term in the model, or a temperature sensor with compensation, reduces these errors.",
       "The effect is strongest for signals with long bursts of high envelope power.",
     ],
+    useCases: [
+      "Explaining why a PA's linearity shifts after a long high-power burst as die temperature drifts.",
+      "Including thermal time constants in a PA behavioral model used for a long-duration transmitter test.",
+    ],
   },
   "44.16": {
     summary: "Electrical memory effects come from bias networks, traps, and reactive elements that respond on time scales comparable to the signal envelope. They make the PA output depend on past input samples, which distorts wideband signals.",
@@ -7929,6 +11176,10 @@ const TOPIC_DETAILS = {
       "Memory at the envelope frequency appears as asymmetry between the two IM3 products.",
       "Better bias-line decoupling and electrical memory terms in the DPD model reduce the effect.",
       "Electrical memory generally grows as the signal bandwidth grows.",
+    ],
+    useCases: [
+      "Modeling bias-network and trap-related memory that shifts a GaN PA's distortion under a wideband signal.",
+      "Explaining sideband asymmetry in a PA caused by bias-line impedance at low frequency.",
     ],
   },
   "44.17": {
@@ -7942,6 +11193,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Rollett K factor: K = (1 - |S11|^2 - |S22|^2 + |Delta|^2) / (2 |S12 S21|), with Delta = S11 S22 - S12 S21. Unconditional stability needs K > 1 and |Delta| < 1.",
     ],
+    useCases: [
+      "Checking a PA for low-frequency and out-of-band oscillation before releasing its bias design.",
+      "Adding a stabilizing resistor or RC network to suppress an instability that appears only at high drive.",
+    ],
   },
   "44.18": {
     summary: "PA design trades efficiency against linearity. High efficiency requires operation near saturation, where compression and distortion increase, and backing off from saturation improves linearity at a cost in efficiency.",
@@ -7954,6 +11209,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Output back-off OBO (dB) = P_sat - P_out",
     ],
+    useCases: [
+      "Choosing the back-off point that balances PA efficiency against the ACLR requirement of a base-station link.",
+      "Deciding whether a linear class AB PA with DPD or a saturated class E PA suits a given standard.",
+    ],
   },
   "44.19": {
     summary: "Wideband PA optimization adjusts matching, bias, and harmonic terminations to maximize efficiency and output power over a broad band. It uses EM and nonlinear simulation together with numerical optimizers.",
@@ -7963,6 +11222,10 @@ const TOPIC_DETAILS = {
       "Multi-objective optimizers, such as genetic algorithms or gradient methods, explore the trade-off surface.",
       "Results must be checked against load-pull measurements, because simulation models may not match the device at every frequency.",
     ],
+    useCases: [
+      "Using a gradient optimizer to tune matching element values so a broadband PA meets output power across its band.",
+      "Running an EM-plus-nonlinear optimization for a GaN PA before committing to a PCB layout.",
+    ],
   },
   "44.20": {
     summary: "PA co-design with digital baseband develops the PA, its predistortion, and the baseband processing as one system. The DPD model, PA bias, and signal crest factor are chosen together to meet efficiency and linearity specifications.",
@@ -7971,6 +11234,10 @@ const TOPIC_DETAILS = {
       "Crest factor reduction (CFR) lowers the PAPR before the PA, at a cost in EVM.",
       "The DPD and PA parameters are chosen jointly, and the feedback path is part of the design.",
       "Co-design also covers supply modulation (envelope tracking) control and sample-rate planning.",
+    ],
+    useCases: [
+      "Setting the CFR threshold and DPD model order together so an LTE transmitter meets its EVM and ACLR specs.",
+      "Planning sample-rate and feedback-path bandwidth with the baseband team for an envelope-tracking transmitter.",
     ],
   },
   "45.1": {
@@ -7986,6 +11253,10 @@ const TOPIC_DETAILS = {
       "sigma_t = sigma_phi / (2 pi f0)",
     ],
     example: "Assume a flat L = -120 dBc/Hz from 1 kHz to 1 MHz on a 1 GHz carrier. The integral is 1e-12 x 999000 = 9.99e-7 rad^2, so sigma_phi = sqrt(2 x 9.99e-7) = 1.41 mrad. Jitter = 1.41e-3 / (2 pi x 1e9) = 225 fs rms.",
+    useCases: [
+      "Specifying the maximum phase noise of a local oscillator so a receiver's blocking performance meets the standard.",
+      "Comparing two VCO designs by their phase noise at a given offset frequency from the datasheet.",
+    ],
   },
   "45.2": {
     summary: "Leeson's model gives a simple closed-form estimate of oscillator phase noise. It shows how noise factor, signal power, tank Q, and the flicker corner frequency set L(f).",
@@ -7999,6 +11270,10 @@ const TOPIC_DETAILS = {
       "k = 1.38e-23 J/K, T in kelvin, Ps = signal power in watts",
     ],
     example: "F = 2, T = 300 K, Ps = 1 mW, f0 = 1 GHz, Q = 10, offset 1 MHz, flicker term ignored. The bracket is 1 + (1e9 / (2 x 10 x 1e6))^2 = 1 + 2500 = 2501. The prefactor is 2 x 4.14e-21 / (2 x 1e-3) = 4.14e-18. The product is 1.04e-14, or about -139.8 dBc/Hz.",
+    useCases: [
+      "Estimating the phase noise of a new LC VCO from its loaded Q and noise factor before building the circuit.",
+      "Checking whether the phase noise at a 100 kHz offset meets the system target using Leeson's relation.",
+    ],
   },
   "45.3": {
     summary: "Noise upconversion is the process that moves low-frequency device noise, mainly flicker (1/f) noise, to offsets near the carrier. It is one of the main reasons oscillators have close-in phase noise.",
@@ -8007,6 +11282,10 @@ const TOPIC_DETAILS = {
       "Upconversion sets the 1/f^3 region of phase noise, so the flicker corner frequency is a key design number.",
       "Symmetric circuit topologies and large oscillation swing reduce how much 1/f noise is converted.",
     ],
+    useCases: [
+      "Explaining why a low-frequency noise corner in a transistor raises the close-in phase noise of an oscillator.",
+      "Reducing close-in phase noise by choosing a device and bias that lower the upconversion of flicker noise.",
+    ],
   },
   "45.4": {
     summary: "Flicker noise conversion is the step where a device's 1/f noise becomes oscillator phase noise. In an oscillator, the converted noise has a 1/f^3 slope near the carrier.",
@@ -8014,6 +11293,10 @@ const TOPIC_DETAILS = {
       "Flicker noise has a power spectrum that falls as 1/f. After conversion to phase, the close-in slope is steeper, around 1/f^3.",
       "The flicker corner is where the 1/f^3 region meets the 1/f^2 region on a phase-noise plot. Designers read it from measured plots.",
       "Lower flicker noise in the active devices and a larger, more symmetric oscillation waveform lower the close-in phase noise.",
+    ],
+    useCases: [
+      "Estimating how the 1/f noise of a tail current source sets the close-in phase noise of a differential VCO.",
+      "Choosing a tail-current bias and device size that reduce flicker noise conversion in an oscillator.",
     ],
   },
   "45.5": {
@@ -8027,6 +11310,10 @@ const TOPIC_DETAILS = {
       "AM-to-PM coefficient k = change in output phase (degrees) / change in input power (dB)",
     ],
     example: "A power amplifier's output phase shifts by 3 degrees when its input power changes by 6 dB. The AM-to-PM coefficient is 3 / 6 = 0.5 degrees per dB.",
+    useCases: [
+      "Predicting how PA amplitude variation creates phase distortion in a transmitter that relies on an AM-to-PM-sensitive chain.",
+      "Checking that a limiter's amplitude-to-phase conversion does not degrade the EVM of a modulated carrier.",
+    ],
   },
   "45.6": {
     summary: "The impulse sensitivity function (ISF) describes how strongly a current impulse at each point in an oscillator's cycle shifts its phase. It is the basis of the Hajimiri-Lee phase-noise theory.",
@@ -8039,6 +11326,10 @@ const TOPIC_DETAILS = {
       "Phase shift from a current impulse: delta_phi = (1 / q_max) x integral of Gamma(omega0 x tau) i(tau) d tau",
       "q_max = maximum charge swing on the node capacitance",
     ],
+    useCases: [
+      "Using the impulse sensitivity function to find where noise injection in a ring oscillator creates the most phase error.",
+      "Predicting how the timing of noise injection in an oscillator changes its phase noise in a simulation.",
+    ],
   },
   "45.7": {
     summary: "In an LC oscillator, phase noise depends mainly on the tank Q, the oscillation power, and the noise of the active devices. The Leeson model is the usual starting point for estimating it.",
@@ -8047,6 +11338,10 @@ const TOPIC_DETAILS = {
       "Larger oscillation amplitude lowers phase noise, but supply voltage and device breakdown limit the amplitude.",
       "Unverified: typical on-chip spiral inductor Q values are often cited around 5 to 20. Confirm with the process design kit for the actual technology and frequency.",
     ],
+    useCases: [
+      "Choosing inductor Q and tank voltage headroom to meet the phase noise target of a 5 GHz LC VCO.",
+      "Estimating the phase noise contribution of the tank losses in a differential LC oscillator design.",
+    ],
   },
   "45.8": {
     summary: "Ring oscillators are made of an odd number of delay stages connected in a loop. They have no high-Q resonator, so their phase noise is usually higher than that of LC oscillators at the same power.",
@@ -8054,6 +11349,10 @@ const TOPIC_DETAILS = {
       "Each delay stage adds noise. Phase noise generally rises with more stages and falls with more power per stage.",
       "Ring oscillators give wide tuning range and small area, which suit clocks and synthesizers with relaxed phase-noise targets.",
       "Their phase noise is set by the stage design, not by a resonator Q, so an LC oscillator is usually preferred when phase noise is critical.",
+    ],
+    useCases: [
+      "Deciding whether a ring oscillator's phase noise is acceptable for a clock that feeds a low-jitter ADC.",
+      "Using a ring oscillator as a clock source on a digital test chip where phase noise is less critical.",
     ],
   },
   "45.9": {
@@ -8067,6 +11366,10 @@ const TOPIC_DETAILS = {
       "Open-loop gain G(s); closed-loop reference-to-output transfer H(s) = G(s) / (1 + G(s))",
       "VCO-to-output transfer = 1 / (1 + G(s)) = 1 - H(s)",
     ],
+    useCases: [
+      "Plotting the PLL's reference and VCO noise transfer functions to pick the loop bandwidth for a synthesizer.",
+      "Determining whether the in-band noise of a PLL is dominated by the reference or by the divider.",
+    ],
   },
   "45.10": {
     summary: "Charge-pump noise is the current noise from switching and mismatch in the charge pump. It is injected into the loop filter, so it reaches the PLL output after the loop filter and the VCO gain.",
@@ -8074,6 +11377,10 @@ const TOPIC_DETAILS = {
       "Charge-pump current noise produces in-band phase noise that rises with the divider ratio N.",
       "A larger charge-pump current lowers its effect on phase noise, but it can increase reference spurs and power.",
       "Mismatch between the up and down currents also causes reference spurs, so matching is part of the noise design.",
+    ],
+    useCases: [
+      "Reducing charge-pump noise in a PLL by choosing a larger charge current to meet the in-band noise target.",
+      "Estimating the in-band phase noise contribution of a charge pump when designing a fractional-N synthesizer.",
     ],
   },
   "45.11": {
@@ -8084,6 +11391,10 @@ const TOPIC_DETAILS = {
       "Divider noise is in-band, so it cannot be removed by the loop filter.",
     ],
     example: "A divider with -150 dBc/Hz noise at its input, used at N = 1000, adds about 20 log10(1000) = 60 dB. The in-band output noise is about -150 + 60 = -90 dBc/Hz.",
+    useCases: [
+      "Choosing a low-noise prescaler for the feedback divider of a high-frequency PLL.",
+      "Estimating how the noise of a frequency divider adds to the in-band phase noise of a synthesizer.",
+    ],
   },
   "45.12": {
     summary: "Reference noise is the phase noise of the PLL's reference oscillator. Inside the loop bandwidth, it reaches the output multiplied by the divider ratio N.",
@@ -8093,6 +11404,10 @@ const TOPIC_DETAILS = {
       "Outside the loop bandwidth, reference noise is attenuated by the loop filter.",
     ],
     example: "A reference with -160 dBc/Hz noise and N = 100 gives in-band output noise of about -160 + 40 = -120 dBc/Hz.",
+    useCases: [
+      "Selecting a low-noise crystal oscillator for the PLL reference to keep synthesizer output phase noise low.",
+      "Calculating how reference phase noise is scaled by the divide ratio N inside a PLL.",
+    ],
   },
   "45.13": {
     summary: "Fractional-N quantization noise comes from switching the divide ratio between integer values to reach a fractional average ratio. The rounding error in that switching becomes phase noise at the output.",
@@ -8105,6 +11420,10 @@ const TOPIC_DETAILS = {
       "fout = fref x (N + F/M)",
     ],
     example: "fref = 26 MHz, N = 100, F/M = 0.25. fout = 26 MHz x 100.25 = 2606.5 MHz.",
+    useCases: [
+      "Choosing a fractional-N modulus and sigma-delta order so quantization noise stays below the channel spacing.",
+      "Estimating the in-band noise floor of a fractional-N synthesizer for a channel-select application.",
+    ],
   },
   "45.14": {
     summary: "A sigma-delta modulator controls the divider's fractional ratio. It pushes its quantization noise to high offset frequencies, where the PLL loop filter can attenuate it.",
@@ -8117,6 +11436,10 @@ const TOPIC_DETAILS = {
       "Quantization noise shaping at frequency f: |NTF|^2 = (2 sin(pi f / fs))^(2L), where fs is the modulator clock rate and L is the order",
     ],
     example: "For L = 2 at f = fs / 100, |NTF|^2 = (2 sin(pi / 100))^4 = (0.0628)^4 = 1.56e-5, or about -48.1 dB.",
+    useCases: [
+      "Choosing the sigma-delta order and loop filter bandwidth so quantization noise is filtered out beyond the PLL bandwidth.",
+      "Checking the noise-shaping behavior of a delta-sigma modulator in a fractional-N PLL used as a cellular LO.",
+    ],
   },
   "45.15": {
     summary: "Fractional spurs are discrete tones at the output that appear when the fractional error repeats in a pattern. They appear at offsets tied to the fractional step and are a main limit in fractional-N synthesizers.",
@@ -8125,6 +11448,10 @@ const TOPIC_DETAILS = {
       "Common causes include charge-pump and DAC mismatch, nonlinear effects in the phase detector, and reference feedthrough.",
       "Dithering, higher-order modulation, charge-pump linearization, and calibration reduce spurs.",
     ],
+    useCases: [
+      "Identifying a fractional spur at a fixed offset from the carrier in a PLL-based LO for a receiver.",
+      "Adding a dithering or spur-cancellation scheme to a fractional-N synthesizer that shows spurs near the channel.",
+    ],
   },
   "45.16": {
     summary: "Deterministic jitter is timing jitter from repeatable, bounded sources. It has a fixed peak-to-peak value and can often be predicted or reduced by finding and removing the cause.",
@@ -8132,6 +11459,10 @@ const TOPIC_DETAILS = {
       "Common sources are periodic supply noise from switching regulators, crosstalk from nearby clocks, data-dependent effects, and duty-cycle distortion.",
       "It appears in the spectrum as discrete spurs, not as broadband noise.",
       "It is measured as a peak-to-peak value, and it adds directly to random jitter in a total jitter budget.",
+    ],
+    useCases: [
+      "Tracing a periodic jitter spike in a SerDes clock back to the switching frequency of a regulator.",
+      "Separating deterministic jitter from random jitter in a bit-error-rate budget for a high-speed link.",
     ],
   },
   "45.17": {
@@ -8146,6 +11477,10 @@ const TOPIC_DETAILS = {
       "For BER = 1e-12, Q is about 7.03",
     ],
     example: "With DJ = 10 ps and RJ = 1 ps rms, TJ at BER 1e-12 = 10 + 2 x 7.03 x 1 = 24.1 ps.",
+    useCases: [
+      "Estimating random jitter of a clock from thermal and flicker noise when budgeting a receiver's sampling jitter.",
+      "Computing rms random jitter from integrated phase noise for an ADC clock specification.",
+    ],
   },
   "45.18": {
     summary: "Integrated phase noise is the total rms phase error over a chosen offset band. It converts L(f) into a single number that can be compared with system requirements such as jitter limits.",
@@ -8159,6 +11494,10 @@ const TOPIC_DETAILS = {
       "Jitter = sigma_phi / (2 pi f0)",
     ],
     example: "Assume a flat L = -110 dBc/Hz from 1 kHz to 10 MHz on a 2 GHz carrier. The integral is 1e-11 x 9.999e6 = 9.999e-5 rad^2, so sigma_phi = sqrt(2 x 9.999e-5) = 14.1 mrad. Jitter = 0.0141 / (2 pi x 2e9) = 1.13 ps rms.",
+    useCases: [
+      "Integrating phase noise from 10 kHz to 10 MHz to check a synthesizer against an rms phase-error spec.",
+      "Reporting integrated phase noise over the offset range a standard specifies for a local oscillator.",
+    ],
   },
   "45.19": {
     summary: "Low-jitter clocks are clock sources and distribution networks designed to keep timing error small. Clock jitter limits the signal-to-noise ratio of data converters and the error rate of high-speed links.",
@@ -8171,6 +11510,10 @@ const TOPIC_DETAILS = {
       "SNR_jitter = -20 log10(2 pi x fin x sigma_t)",
     ],
     example: "A 1 GHz input sampled with 100 fs rms clock jitter has SNR_jitter = -20 log10(2 pi x 1e9 x 1e-13) = 64.0 dB.",
+    useCases: [
+      "Selecting a low-jitter clock generator for an ADC or DAC where sampling jitter limits SNR.",
+      "Choosing a clock distribution buffer that adds little additive jitter to a sampling clock.",
+    ],
   },
   "45.20": {
     summary: "Frequency synthesis optimization is the process of choosing loop bandwidth, reference frequency, divider ratio, VCO, and filter values to meet phase-noise, spur, lock-time, and power targets together.",
@@ -8178,6 +11521,10 @@ const TOPIC_DETAILS = {
       "A wider loop bandwidth suppresses VCO noise but passes more reference and charge-pump noise. A narrower loop does the reverse.",
       "Lower spurs need more filtering, which usually slows lock time.",
       "Lock time is roughly inversely proportional to loop bandwidth, so the bandwidth choice links phase noise, spurs, and settling time.",
+    ],
+    useCases: [
+      "Choosing PLL loop bandwidth, VCO gain, and divider ratio together to meet both phase noise and switching speed targets.",
+      "Optimizing the frequency plan of a synthesizer to minimize spurs and lock time for a multi-band radio.",
     ],
   },
   "46.1": {
@@ -8192,6 +11539,10 @@ const TOPIC_DETAILS = {
       "A_eff = aperture efficiency x physical aperture area",
     ],
     example: "A 0.5 m^2 aperture with 100 percent efficiency at 10 GHz (lambda = 0.03 m) has D = 4 pi x 0.5 / 0.03^2 = 6981, or about 38.4 dBi.",
+    useCases: [
+      "Estimating the gain of a horn or reflector antenna from its physical aperture and assumed illumination efficiency.",
+      "Checking how much taper a feed needs to bring the sidelobes of a reflector antenna under a pattern limit.",
+    ],
   },
   "46.2": {
     summary: "Integral-equation methods solve for the currents on a surface or wire by enforcing boundary conditions with an integral over the Green's function. Only the surfaces are discretized, not the whole volume.",
@@ -8199,6 +11550,10 @@ const TOPIC_DETAILS = {
       "The electric field integral equation (EFIE) and magnetic field integral equation (MFIE) are the standard forms.",
       "Unknowns exist only on conductors and surfaces, which reduces the problem size compared with volume methods.",
       "The resulting matrices are dense, so memory and solve time grow fast with the number of unknowns.",
+    ],
+    useCases: [
+      "Solving the surface currents on a printed patch antenna before building a prototype.",
+      "Modeling a wire dipole or a metal reflector in a solver that meshes only the conductors.",
     ],
   },
   "46.3": {
@@ -8211,6 +11566,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Uniform linear array factor: AF = sin(N psi / 2) / sin(psi / 2), with psi = k d cos(theta) + beta",
     ],
+    useCases: [
+      "Setting element weights for a base station array so that its sidelobes stay below a required level.",
+      "Designing a radar array that must meet a fixed sidelobe mask over its full scan range.",
+    ],
   },
   "46.4": {
     summary: "Nonuniform arrays use element spacing, sizes, or excitations that vary across the aperture. This shapes the pattern beyond what a uniform array can do.",
@@ -8218,6 +11577,10 @@ const TOPIC_DETAILS = {
       "Changing the spacing can lower sidelobes, but unequal spacing also changes the grating-lobe behavior.",
       "Element patterns and mutual coupling differ between elements in a nonuniform array, so the simple array-factor model is less accurate.",
       "Designs are usually checked with full-wave simulation or measurement.",
+    ],
+    useCases: [
+      "Tapering element excitations on a phased array to reduce sidelobes in a satellite ground terminal.",
+      "Spacing elements unevenly to control the sidelobe pattern of a wide-angle scanning array.",
     ],
   },
   "46.5": {
@@ -8227,6 +11590,10 @@ const TOPIC_DETAILS = {
       "Minimum-redundancy layouts place elements so that all spacings are different, which spreads the sidelobe energy.",
       "The trade-off is fewer elements and lower cost against higher sidelobes and lower total array gain and directivity.",
     ],
+    useCases: [
+      "Reducing the number of active transmit modules in a radar array to cut cost and weight.",
+      "Choosing element positions for a sparse array that keeps sidelobes low with fewer RF channels.",
+    ],
   },
   "46.6": {
     summary: "Conformal arrays place elements on a curved surface, such as an aircraft fuselage or a radome. Their pattern depends on the local surface orientation of each element.",
@@ -8234,6 +11601,10 @@ const TOPIC_DETAILS = {
       "Each element has its own pattern, set by the local surface normal, so the array factor alone is not enough.",
       "Mutual coupling and curvature change the impedance and pattern, so the design needs element patterns from simulation or measurement.",
       "Conformal arrays avoid protruding antennas, which lowers drag and radar cross section.",
+    ],
+    useCases: [
+      "Placing antennas on an aircraft nose or missile body where a flat array will not fit.",
+      "Modeling the radiation pattern of an array printed on a cylindrical radome wall.",
     ],
   },
   "46.7": {
@@ -8246,6 +11617,10 @@ const TOPIC_DETAILS = {
     formula: [
       "V = Z I, so the compensated currents are I = Z^-1 V",
     ],
+    useCases: [
+      "Correcting beam pointing errors in a phased array caused by coupling between neighboring patch elements.",
+      "Adjusting element excitations in a closely spaced array to recover the intended sidelobe level.",
+    ],
   },
   "46.8": {
     summary: "Active impedance is the impedance an array element presents when every element is driven. It differs from the isolated element impedance because of mutual coupling.",
@@ -8257,6 +11632,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Z_active,n = V_n / I_n, measured or computed with all elements excited",
     ],
+    useCases: [
+      "Predicting the input match of each element in a phased array when all elements scan together.",
+      "Checking whether the reflection of a scanned element stays within the stability limit of its power amplifier.",
+    ],
   },
   "46.9": {
     summary: "An embedded element pattern is the radiation pattern of one element when all the other elements are present and excited. It includes the effects of mutual coupling and the surrounding structure.",
@@ -8264,6 +11643,10 @@ const TOPIC_DETAILS = {
       "It differs from the isolated element pattern, especially at wide scan angles.",
       "The array pattern is the weighted sum of the embedded element patterns with their phase terms.",
       "It is found from full-wave simulation or from an active element pattern measurement.",
+    ],
+    useCases: [
+      "Building an array model from element patterns that were simulated or measured inside the array environment.",
+      "Predicting the full array pattern from embedded element data instead of isolated element patterns.",
     ],
   },
   "46.10": {
@@ -8275,6 +11658,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "Active reflection coefficient: Gamma_a = (Z_active - Z0) / (Z_active + Z0)",
+    ],
+    useCases: [
+      "Checking a wide-scan phased array for blind angles where the beam collapses at the edge of its scan range.",
+      "Confirming that the planned scan range of a 5G array avoids the impedance mismatch caused by scan blindness.",
     ],
   },
   "46.11": {
@@ -8288,6 +11675,10 @@ const TOPIC_DETAILS = {
       "d_max = lambda / (1 + |sin(theta0)|)",
     ],
     example: "For scan to 40 degrees, d_max = lambda / (1 + sin 40) = lambda / 1.643 = 0.609 lambda. A spacing of 0.6 lambda is just inside the limit.",
+    useCases: [
+      "Choosing element spacing small enough that a scanning array has no grating lobes over its scan range.",
+      "Diagnosing a false beam that appears in a phased array when the element spacing is too large for the scan angle.",
+    ],
   },
   "46.12": {
     summary: "Wideband beamforming must keep the beam pointed correctly across a wide band. Phase-shifter beamforming works at one frequency but causes beam squint, where the beam angle changes with frequency.",
@@ -8300,6 +11691,10 @@ const TOPIC_DETAILS = {
       "Phase-shifted array steered to theta0 at f0: sin(theta(f)) = (f0 / f) x sin(theta0)",
     ],
     example: "An array steered to 30 degrees at 10 GHz points at sin(theta) = (10 / 11) x 0.5 = 0.455, or 27.0 degrees, at 11 GHz.",
+    useCases: [
+      "Keeping the beam direction stable across a wide channel in a radar or ultra-wideband link.",
+      "Evaluating beam squint in a phase-shifter array that carries a wide-bandwidth signal.",
+    ],
   },
   "46.13": {
     summary: "True-time-delay arrays steer the beam with time delays instead of phase shifts. Because delay is independent of frequency, the beam direction stays fixed across the band.",
@@ -8312,6 +11707,10 @@ const TOPIC_DETAILS = {
       "Delay per element step: tau = d sin(theta0) / c",
     ],
     example: "With element spacing d = 15 mm and scan angle 30 degrees, the delay step is 0.015 x 0.5 / 3e8 = 25 ps per element.",
+    useCases: [
+      "Designing a wideband array that must hold its beam direction across a large bandwidth.",
+      "Selecting delay-line beamformers for a radar that transmits short wideband chirps.",
+    ],
   },
   "46.14": {
     summary: "Hybrid beamforming combines analog beamforming on subarrays with digital beamforming across subarray outputs. It reduces the number of RF chains and converters compared with full digital beamforming.",
@@ -8320,6 +11719,10 @@ const TOPIC_DETAILS = {
       "The number of simultaneous beams is limited by the number of RF chains.",
       "Hybrid beamforming is common in millimeter-wave 5G and massive MIMO systems, where full digital arrays would be too costly in power.",
     ],
+    useCases: [
+      "Choosing a hybrid front end for a 5G millimeter-wave base station to reduce the count of RF chains.",
+      "Dividing a large array into subarrays that each have analog phase shifters and one digital channel.",
+    ],
   },
   "46.15": {
     summary: "Digital beamforming gives each element its own ADC and DAC. Weights are applied in the digital domain, which allows multiple simultaneous beams and adaptive nulls.",
@@ -8327,6 +11730,10 @@ const TOPIC_DETAILS = {
       "Full flexibility: several beams can be formed at once, and each can be reshaped in software.",
       "Power, cost, and data rate grow with the number of elements.",
       "Every channel must be calibrated, since channel errors appear directly in the beam pattern.",
+    ],
+    useCases: [
+      "Forming several simultaneous beams in a radar or satellite receiver using per-element converters.",
+      "Implementing null steering in a digital array to reject interference at a ground station.",
     ],
   },
   "46.16": {
@@ -8340,6 +11747,10 @@ const TOPIC_DETAILS = {
       "MVDR weights: w = R^-1 a / (a^H R^-1 a)",
       "R = covariance matrix of the received snapshots, a = steering vector of the desired direction",
     ],
+    useCases: [
+      "Suppressing a jammer in a radar receiver by adapting the array weights to the received interference.",
+      "Tuning the weights of a GNSS antenna array to null interference from a nearby transmitter.",
+    ],
   },
   "46.17": {
     summary: "Array calibration measures the amplitude and phase error of each channel and corrects them. It is needed because channel errors and mutual coupling change the pattern from the design.",
@@ -8347,6 +11758,10 @@ const TOPIC_DETAILS = {
       "Errors include element gain and phase differences, cable and component mismatch, and drift with temperature and age.",
       "Calibration methods include far-field measurement, near-field scanning, built-in couplers, and noise injection.",
       "Calibration must be repeated when temperature or aging changes the channel response.",
+    ],
+    useCases: [
+      "Measuring the amplitude and phase of each channel in a phased array transmitter during factory test.",
+      "Recalibrating a base station array after temperature changes shift its channel phases.",
     ],
   },
   "46.18": {
@@ -8356,6 +11771,10 @@ const TOPIC_DETAILS = {
       "Common methods include gradient search, genetic algorithms, particle swarm optimization, and convex optimization for the weights.",
       "Optimized designs must be checked with full-wave simulation, because the array-factor model ignores coupling.",
     ],
+    useCases: [
+      "Trading element count against gain and sidelobe level when sizing a phased array for a radar.",
+      "Optimizing element spacing and layout for a handset MIMO array within a fixed board area.",
+    ],
   },
   "46.19": {
     summary: "Antenna-in-package co-design designs the antenna and the RF circuit together inside the package. The package substrate and the interconnect become part of the antenna and the matching network.",
@@ -8364,6 +11783,10 @@ const TOPIC_DETAILS = {
       "The antenna impedance and the chip's input or output impedance are matched as one design.",
       "Dielectric loss in the package stack-up reduces efficiency, so material choice matters.",
     ],
+    useCases: [
+      "Designing a millimeter-wave antenna-in-package together with its PA and LNA to preserve the link budget.",
+      "Modeling the package substrate and bond wires with the antenna so that the match holds after assembly.",
+    ],
   },
   "46.20": {
     summary: "Large-scale array architectures are designs for arrays with hundreds to thousands of elements. They split the array into subarrays and distribute beamforming, power, and calibration across the structure.",
@@ -8371,6 +11794,10 @@ const TOPIC_DETAILS = {
       "Subarray tiling reduces design and test complexity, because one tile is repeated across the aperture.",
       "Thermal management, power distribution, and interconnect often limit the design more than the RF performance does.",
       "Calibration and data bandwidth must scale with the number of elements.",
+    ],
+    useCases: [
+      "Planning a satellite or radio telescope array with thousands of elements split into subarrays.",
+      "Partitioning a large base station array into modules that can each be tested and replaced.",
     ],
   },
   "47.1": {
@@ -8384,6 +11811,10 @@ const TOPIC_DETAILS = {
       "[Z][I] = [V], where Z is the impedance matrix, I the unknown current coefficients, and V the excitation",
     ],
     example: "With N = 1000 unknowns, a dense complex double-precision matrix needs 1000 x 1000 x 16 bytes = 16 MB.",
+    useCases: [
+      "Simulating a wire antenna or printed dipole with a surface mesh and a matrix solve.",
+      "Computing the input impedance of a dipole to check its match at the design frequency.",
+    ],
   },
   "47.2": {
     summary: "The finite-element method (FEM) divides a volume into small elements and solves for the fields in each element. It handles complex geometry and inhomogeneous materials well.",
@@ -8391,6 +11822,10 @@ const TOPIC_DETAILS = {
       "Each element uses a local basis function, and the global system is sparse.",
       "Open problems need an absorbing boundary, such as a perfectly matched layer, around the mesh.",
       "FEM is often used in the frequency domain for resonators, filters, and waveguide structures.",
+    ],
+    useCases: [
+      "Modeling a cavity filter or dielectric resonator with curved geometry and lossy materials.",
+      "Solving the fields inside a waveguide component that contains anisotropic materials.",
     ],
   },
   "47.3": {
@@ -8404,6 +11839,10 @@ const TOPIC_DETAILS = {
       "Courant limit (cubic cells, 3D): dt <= dx / (c x sqrt(3))",
     ],
     example: "With 1 mm cubic cells, dt <= 1e-3 / (3e8 x 1.732) = 1.92 ps.",
+    useCases: [
+      "Simulating a wideband antenna or a pulsed radar target on a time-domain grid.",
+      "Predicting the near-field distribution around a handset with a human head model for an exposure study.",
+    ],
   },
   "47.4": {
     summary: "The finite integration technique (FIT) applies the integral form of Maxwell's equations to a grid. It is similar to FDTD but uses integrals over grid cells, which handles complex geometry and material boundaries well.",
@@ -8411,6 +11850,10 @@ const TOPIC_DETAILS = {
       "The grid preserves the integral form of the field equations, which helps at material interfaces.",
       "It can be run in the time or frequency domain.",
       "Commercial tools such as CST Studio Suite are based on this method.",
+    ],
+    useCases: [
+      "Checking the coupling between two traces on a multilayer PCB with a grid-based EM tool.",
+      "Modeling a high-speed connector transition on a fine integral-form grid.",
     ],
   },
   "47.5": {
@@ -8420,6 +11863,10 @@ const TOPIC_DETAILS = {
       "The resulting matrices are dense, but fast multipole or other fast methods reduce the cost.",
       "BEM is poorly suited to strongly inhomogeneous volumes.",
     ],
+    useCases: [
+      "Modeling the radiation from a dielectric lens made of a few homogeneous regions.",
+      "Simulating scattering from a radome built from a few homogeneous layers.",
+    ],
   },
   "47.6": {
     summary: "Integral-equation solvers solve the EFIE, MFIE, or combined forms (CFIE) for surface currents. The method of moments is the most common numerical implementation.",
@@ -8427,6 +11874,10 @@ const TOPIC_DETAILS = {
       "The EFIE is used for conductors and open surfaces. The MFIE can fail at internal resonances of closed surfaces.",
       "The combined field integral equation (CFIE) combines the two to avoid the internal-resonance problem.",
       "Multilevel fast multipole methods (MLFMA) speed up the dense matrix products in large problems.",
+    ],
+    useCases: [
+      "Extracting surface currents on a printed antenna array in a planar EM solver.",
+      "Computing the radar cross section of a metal target with a combined-field integral equation solver.",
     ],
   },
   "47.7": {
@@ -8439,6 +11890,10 @@ const TOPIC_DETAILS = {
     formula: [
       "curl(curl(E)) = (omega / c)^2 x eps_r x E, for a source-free lossless region",
     ],
+    useCases: [
+      "Finding the resonant frequencies and Q of a cavity filter before tuning it.",
+      "Locating the modes of a dielectric resonator cavity to check for spurious resonances near the operating frequency.",
+    ],
   },
   "47.8": {
     summary: "Frequency-domain solvers solve Maxwell's equations at one frequency or at each point in a frequency sweep. They give S-parameters directly at each frequency.",
@@ -8446,6 +11901,10 @@ const TOPIC_DETAILS = {
       "They are well suited to narrowband and high-Q structures.",
       "A broad sweep needs a separate solve at each frequency, so run time grows with the number of frequency points.",
       "They give exact responses at the solved frequencies, with no FFT step.",
+    ],
+    useCases: [
+      "Producing S-parameters of a filter or coupler across a band in a single frequency sweep.",
+      "Simulating a narrowband matching network at the design frequency with a frequency-domain solver.",
     ],
   },
   "47.9": {
@@ -8456,6 +11915,10 @@ const TOPIC_DETAILS = {
       "The amplitude of a resonance decays with time constant Q / (pi f0).",
     ],
     example: "A resonance with Q = 1000 at 10 GHz has an amplitude time constant of 1000 / (pi x 10e9) = 31.8 ns.",
+    useCases: [
+      "Obtaining the broadband S-parameters of a UWB antenna from one pulse excitation.",
+      "Simulating the transient response of a component to a pulsed radar waveform.",
+    ],
   },
   "47.10": {
     summary: "Mesh generation divides the geometry into cells or elements for a numerical solver. Mesh size and quality control both accuracy and run time.",
@@ -8465,6 +11928,10 @@ const TOPIC_DETAILS = {
       "Skewed or high aspect-ratio cells reduce accuracy and can slow or destabilize the solver.",
     ],
     example: "At 10 GHz in a material with eps_r = 4, lambda0 = 30 mm and the material wavelength is 15 mm. At 10 cells per wavelength, the maximum cell size is 1.5 mm.",
+    useCases: [
+      "Setting mesh density around a narrow microstrip gap so that the coupling result converges.",
+      "Refining the mesh at a via transition where the fields change quickly.",
+    ],
   },
   "47.11": {
     summary: "Adaptive mesh refinement (AMR) refines the mesh only where an error estimate is large, then solves again. This gives accurate results without a uniformly fine mesh everywhere.",
@@ -8472,6 +11939,10 @@ const TOPIC_DETAILS = {
       "The solver computes an error indicator for each cell or element and refines the worst ones.",
       "The loop repeats until the change in the result is below a set tolerance.",
       "Refinement is useful near feeds, sharp edges, and corners, where fields change quickly.",
+    ],
+    useCases: [
+      "Refining the mesh only near a feed or slot in an antenna simulation to save run time.",
+      "Using error-driven refinement to confirm that the insertion loss of a filter has converged.",
     ],
   },
   "47.12": {
@@ -8481,6 +11952,10 @@ const TOPIC_DETAILS = {
       "The error grows with propagation distance, so long electrical paths need finer grids or higher-order schemes.",
       "Choosing a Courant number close to the stability limit can reduce some dispersion error in FDTD.",
     ],
+    useCases: [
+      "Checking that an FDTD model of a millimeter-wave radar sensor is fine enough that its phase error stays negligible.",
+      "Choosing the grid resolution needed to keep the phase of a long transmission line accurate.",
+    ],
   },
   "47.13": {
     summary: "A perfectly matched layer (PML) is an absorbing boundary that absorbs outgoing waves with very little reflection. It is used to truncate open problems in finite-element and FDTD solvers.",
@@ -8489,6 +11964,10 @@ const TOPIC_DETAILS = {
       "Unverified: typical PML thickness and target reflection level vary by solver. Check the solver guide for the recommended settings.",
       "The PML must be placed far enough from the radiator, and small reflections come from discretization and from grazing waves.",
     ],
+    useCases: [
+      "Truncating a free-space antenna simulation so that boundary reflections do not distort the far-field pattern.",
+      "Setting absorbing boundaries on a simulation of a base station antenna mounted on a tower.",
+    ],
   },
   "47.14": {
     summary: "Open-boundary modeling simulates radiation into unbounded space without enclosing the domain in metal walls. It uses an absorbing boundary, an integral-equation method, or a near-to-far transform.",
@@ -8496,6 +11975,10 @@ const TOPIC_DETAILS = {
       "Options include absorbing boundary conditions, PML, and exact integral-equation methods.",
       "The boundary must be far enough from the structure, and the result should be checked by enlarging the box.",
       "Far-field patterns are computed from the fields on a closed surface using a near-to-far transform.",
+    ],
+    useCases: [
+      "Simulating a handset antenna radiating into open space without metal enclosure walls.",
+      "Modeling a roof-mounted antenna radiating into the surrounding air.",
     ],
   },
   "47.15": {
@@ -8508,6 +11991,10 @@ const TOPIC_DETAILS = {
     formula: [
       "S11 = (Z_in - Z0) / (Z_in + Z0)",
     ],
+    useCases: [
+      "Defining the waveguide port that feeds a horn antenna so that the simulated reference matches the measurement setup.",
+      "Setting lumped ports on a microstrip line so that the simulated S11 uses the same reference plane as the VNA.",
+    ],
   },
   "47.16": {
     summary: "Multiphysics simulation couples electromagnetic solutions with other physics, such as heat flow, mechanical deformation, or fluid cooling. It is needed when these effects change the electromagnetic result.",
@@ -8515,6 +12002,10 @@ const TOPIC_DETAILS = {
       "EM losses heat the material, and temperature changes the permittivity and conductivity, which changes the EM response.",
       "Coupling can be one-way (the EM result feeds the other solver) or two-way (the solvers iterate until they agree).",
       "High-power amplifiers and waveguide filters are common cases where multiphysics analysis is needed.",
+    ],
+    useCases: [
+      "Checking whether the heat from a power amplifier shifts the resonance of a nearby filter.",
+      "Coupling EM losses to a mechanical model of a radar antenna exposed to wind load.",
     ],
   },
   "47.17": {
@@ -8528,6 +12019,10 @@ const TOPIC_DETAILS = {
       "Temperature rise: delta_T = P_dissipated x R_th",
     ],
     example: "A device dissipating 2 W with R_th = 15 K/W has delta_T = 2 x 15 = 30 K above ambient.",
+    useCases: [
+      "Predicting the junction temperature of a GaN PA module from its EM-derived losses.",
+      "Checking that the hot spot in a power combiner substrate stays within its operating limit.",
+    ],
   },
   "47.18": {
     summary: "EM-circuit co-simulation combines an EM-solved network, usually given as S-parameters, with a circuit simulator. The circuit simulator handles the nonlinear and bias parts.",
@@ -8535,6 +12030,10 @@ const TOPIC_DETAILS = {
       "The EM block is exported as S-parameters, for example in a Touchstone file, and placed in the circuit schematic.",
       "The EM model is linear, so nonlinear devices and bias networks must be modeled in the circuit simulator.",
       "The port reference impedances and frequency range of the EM data must match the circuit setup.",
+    ],
+    useCases: [
+      "Inserting a full-wave model of a PCB transition into a circuit schematic for harmonic balance of a PA.",
+      "Simulating a filter's full-wave response inside a system schematic that also contains the LNA.",
     ],
   },
   "47.19": {
@@ -8544,6 +12043,10 @@ const TOPIC_DETAILS = {
       "The reduced model must be checked against the full model across the whole band and parameter range.",
       "Reduced models are useful for parameter sweeps, optimization, and time-domain circuit simulation.",
     ],
+    useCases: [
+      "Building a compact model of a large antenna array for fast pattern sweeps during design.",
+      "Reducing an EM model of a filter so that a tuning optimization runs in minutes instead of days.",
+    ],
   },
   "47.20": {
     summary: "High-performance computational EM uses parallel hardware and fast algorithms to solve large EM problems. The main approaches are parallel computing, GPUs, domain decomposition, and fast multipole methods.",
@@ -8551,6 +12054,10 @@ const TOPIC_DETAILS = {
       "Domain decomposition splits the geometry across processors, so each processor handles a part of the problem.",
       "Memory is often the limit for large problems, so iterative or out-of-core solvers are used.",
       "Multilevel fast multipole methods reduce the cost of dense integral-equation products to roughly N log N, instead of N squared.",
+    ],
+    useCases: [
+      "Running a full-wave model of a large radar or satellite array on a computing cluster.",
+      "Solving an electrically large platform problem, such as an aircraft-mounted antenna, with a parallel solver.",
     ],
   },
   "48.1": {
@@ -8562,6 +12069,10 @@ const TOPIC_DETAILS = {
     ],
     formula: [
       "S_ij = b_i / a_j, with all other ports terminated in Z0",
+    ],
+    useCases: [
+      "Establishing the measurement uncertainty of S21 results for a qualification test of a filter.",
+      "Defining the measurement procedure that a test lab follows for a cellular front end.",
     ],
   },
   "48.2": {
@@ -8575,6 +12086,10 @@ const TOPIC_DETAILS = {
       "Measured reflection: Gamma_m = e00 + (e01 x e10 x Gamma_a) / (1 - e11 x Gamma_a)",
       "Gamma_a = actual reflection, e00 = directivity, e11 = source match",
     ],
+    useCases: [
+      "Applying the error model after a SOLT calibration so that a VNA reading of a filter's return loss is accurate.",
+      "Correcting directivity and source match errors before measuring the gain of a low-reflection amplifier.",
+    ],
   },
   "48.3": {
     summary: "Calibration standards are reference devices with known impedance or S-parameters, used to determine the VNA error terms. Common standards are open, short, load, and thru.",
@@ -8584,6 +12099,10 @@ const TOPIC_DETAILS = {
       "The match of the load standard sets the directivity of the calibration, so load quality matters.",
     ],
     example: "A 55 ohm load in a 50 ohm system has Gamma = (55 - 50) / (55 + 50) = 0.0476, or about -26.4 dB return loss.",
+    useCases: [
+      "Choosing open, short, load, and thru standards for a 50 ohm coaxial VNA calibration.",
+      "Selecting on-wafer calibration substrates whose pitch matches the probes used for an RFIC test.",
+    ],
   },
   "48.4": {
     summary: "Thru-Reflect-Line (TRL) calibration uses a zero-length thru, a reflect standard, and one or more transmission lines of known length. It defines the reference impedance by the line, so it works without a precise load standard.",
@@ -8592,6 +12111,10 @@ const TOPIC_DETAILS = {
       "Unverified: a commonly cited guideline is that the line phase should span about 20 to 160 degrees across the band. Check the VNA vendor's TRL application note before relying on this range.",
       "TRL is often used for on-wafer and fixture calibration, where precise standards are hard to build.",
     ],
+    useCases: [
+      "Calibrating a VNA on a microstrip test fixture where no coaxial standards fit.",
+      "Setting the reference plane on a PCB test board using thru, reflect, and line standards.",
+    ],
   },
   "48.5": {
     summary: "Multiline TRL uses several transmission lines of different lengths in one calibration. It extends the usable frequency range beyond what a single line allows.",
@@ -8599,6 +12122,10 @@ const TOPIC_DETAILS = {
       "Each line covers a different band, so the combined calibration is accurate over a wider range.",
       "The error terms are solved by least squares over all lines, which reduces the effect of measurement noise.",
       "Line lengths must be chosen so the bands overlap, and the lines must be low loss.",
+    ],
+    useCases: [
+      "Extending a TRL calibration across a wide band on a wafer probing setup.",
+      "Using a set of transmission lines of different lengths to cover the full band of a broadband fixture.",
     ],
   },
   "48.6": {
@@ -8612,6 +12139,10 @@ const TOPIC_DETAILS = {
       "U = k x u_c, with k = 2 for about 95 percent coverage",
     ],
     example: "A combined standard uncertainty of 0.02 dB gives an expanded uncertainty of 2 x 0.02 = 0.04 dB at about 95 percent coverage.",
+    useCases: [
+      "Reporting the uncertainty of a measured noise figure for a production acceptance limit.",
+      "Deciding whether a measured return loss is within a spec limit, given the calibration uncertainty.",
+    ],
   },
   "48.7": {
     summary: "Measurement traceability is an unbroken chain of calibrations from the measurement back to a national standard. Each link has a stated uncertainty and a calibration record.",
@@ -8620,6 +12151,10 @@ const TOPIC_DETAILS = {
       "Calibration certificates record the value, the uncertainty, and the date.",
       "Accredited testing and calibration labs often follow ISO/IEC 17025 for traceability.",
     ],
+    useCases: [
+      "Providing a calibration chain from a national lab to the VNA kit used in a factory test.",
+      "Keeping calibration records for an RF test station that must pass an ISO audit.",
+    ],
   },
   "48.8": {
     summary: "On-wafer RF probing measures devices on a wafer using RF probes, usually ground-signal-ground (GSG) probes. Calibration is done on the wafer with on-wafer standards.",
@@ -8627,6 +12162,10 @@ const TOPIC_DETAILS = {
       "Probe pitch must match the device pads. Common pitches include 100 micrometer and 150 micrometer.",
       "On-wafer calibrations such as LRM, LRRM, or SOLT use standards on a calibration substrate.",
       "Probe contact resistance and pad damage reduce repeatability, so probe maintenance matters.",
+    ],
+    useCases: [
+      "Measuring S-parameters of an RFIC transistor on a wafer before dicing.",
+      "Characterizing an on-wafer MMIC amplifier with GSG probes at a foundry test site.",
     ],
   },
   "48.9": {
@@ -8639,6 +12178,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Y_DUT = Y_measured - Y_pad (from the open-pad structure, in simplified form)",
     ],
+    useCases: [
+      "Removing the pad capacitance from a measured transistor on a wafer to get intrinsic device data.",
+      "Extracting device S-parameters after subtracting a probe-pad model from the raw measurement.",
+    ],
   },
   "48.10": {
     summary: "Fixture de-embedding removes the effects of the test fixture, such as adapters, board traces, and connectors, between the VNA and the DUT. It moves the measurement reference plane to the DUT.",
@@ -8650,6 +12193,10 @@ const TOPIC_DETAILS = {
     formula: [
       "T_DUT = inverse(T_left) x T_measured x inverse(T_right), using cascade transfer matrices",
     ],
+    useCases: [
+      "Removing the test board traces from a measured PA so that the result reflects only the chip.",
+      "Subtracting the connector and cable response in a module test to report device-level performance.",
+    ],
   },
   "48.11": {
     summary: "Nonlinear vector network analysis (NVNA) extends vector network measurements to large-signal conditions. It measures the amplitude and phase of the fundamental and harmonic components at each port.",
@@ -8658,6 +12205,10 @@ const TOPIC_DETAILS = {
       "NVNAs are used to characterize power amplifiers and to build nonlinear device models.",
       "Results include harmonic behavior that a linear VNA cannot show.",
     ],
+    useCases: [
+      "Measuring the harmonic phases of a PA at compression to check its nonlinear behavior.",
+      "Characterizing the large-signal reflection at an amplifier output before a predistortion design.",
+    ],
   },
   "48.12": {
     summary: "X-parameters are a behavioral nonlinear model extracted from large-signal measurements. They extend S-parameters to large signals and include harmonic and phase relationships.",
@@ -8665,6 +12216,10 @@ const TOPIC_DETAILS = {
       "They are measured with an NVNA over a range of drive levels and load conditions, then fitted into a model.",
       "The model is valid only within the measured range of drive, bias, and frequency.",
       "X-parameter models can predict harmonic behavior in circuit simulation without a full device model.",
+    ],
+    useCases: [
+      "Building a behavioral PA model from large-signal measurements for a system simulator.",
+      "Exporting a nonlinear amplifier model for a link simulation of a 5G transmitter.",
     ],
   },
   "48.13": {
@@ -8678,6 +12233,10 @@ const TOPIC_DETAILS = {
       "Load reflection: Gamma_L = (Z_L - Z0) / (Z_L + Z0)",
     ],
     example: "A tuner presenting a 25 ohm load to a 50 ohm system has Gamma_L = (25 - 50) / (25 + 50) = -1/3. The fraction of power reflected is |Gamma_L|^2 = 1/9, or 11.1 percent.",
+    useCases: [
+      "Finding the load impedance that gives maximum output power for a GaN power transistor.",
+      "Mapping PAE contours of a PA across load impedances before choosing an output match.",
+    ],
   },
   "48.14": {
     summary: "Noise parameter extraction finds the four noise parameters of a two-port: the minimum noise figure Fmin, the optimum source reflection coefficient Gamma_opt, and the noise resistance Rn. It uses noise-figure measurements at several source impedances.",
@@ -8689,6 +12248,10 @@ const TOPIC_DETAILS = {
     formula: [
       "F = Fmin + 4 Rn |Gamma_s - Gamma_opt|^2 / ((1 - |Gamma_s|^2) |1 + Gamma_opt|^2)",
     ],
+    useCases: [
+      "Extracting Fmin and the optimum source impedance of an LNA transistor for low-noise matching.",
+      "Fitting noise parameters from a tuner-based noise measurement to build a transistor noise model.",
+    ],
   },
   "48.15": {
     summary: "Phase-noise characterization measures the phase noise of an oscillator or synthesizer as L(f) versus offset. Measurement methods include a reference-based phase detector and cross-correlation.",
@@ -8697,6 +12260,10 @@ const TOPIC_DETAILS = {
       "The measurement floor must be well below the device noise at every offset of interest.",
       "Results are reported as L(f) in dBc/Hz with the integrated jitter over a stated band.",
     ],
+    useCases: [
+      "Measuring the phase noise of a local oscillator at several offset frequencies for a radar receiver.",
+      "Checking whether a synthesizer's phase noise meets the requirement of a digital modulation scheme.",
+    ],
   },
   "48.16": {
     summary: "Large-signal device characterization measures how a device behaves under strong RF drive. The key results are gain compression, AM-to-AM and AM-to-PM response, harmonic content, and efficiency.",
@@ -8704,6 +12271,10 @@ const TOPIC_DETAILS = {
       "The 1 dB compression point is the output power where the gain has dropped 1 dB below its small-signal value.",
       "Measurements are made at a stated bias, frequency, and drive. Results change with each of these.",
       "Pulsed measurements reduce self-heating during the test, so the data reflect the device rather than its temperature rise.",
+    ],
+    useCases: [
+      "Measuring gain compression and AM-to-PM of a power amplifier before a digital predistortion design.",
+      "Characterizing transmitter output power versus input drive to fill in a base station data sheet.",
     ],
   },
   "48.17": {
@@ -8717,6 +12288,10 @@ const TOPIC_DETAILS = {
       "Duty cycle D = pulse width x PRF",
     ],
     example: "A 10 microsecond pulse at a PRF of 1 kHz has D = 10e-6 x 1000 = 0.01, or 1 percent.",
+    useCases: [
+      "Testing a radar power amplifier with pulsed RF to avoid thermal drift during measurement.",
+      "Measuring a GaN transistor under pulsed bias to separate charge trapping from self-heating.",
+    ],
   },
   "48.18": {
     summary: "Time-domain waveform reconstruction rebuilds the voltage and current waveforms at a device port from measured harmonics and phases. It shows the actual shape of the signal, including clipping and distortion.",
@@ -8726,6 +12301,10 @@ const TOPIC_DETAILS = {
       "The measurement bandwidth must cover the highest harmonic of interest, and the sampling rate must exceed twice that frequency (the Nyquist limit).",
     ],
     example: "To reconstruct harmonics up to 10 GHz, the sampling rate must exceed 2 x 10 GSa/s, so at least 20 GSa/s.",
+    useCases: [
+      "Reconstructing the drain voltage and current waveforms of a PA to check its operating class.",
+      "Viewing the voltage and current overlap in a switched-mode PA to judge switching loss.",
+    ],
   },
   "48.19": {
     summary: "Measurement repeatability is how closely repeated measurements of the same item agree when the conditions and operator stay the same. It limits how small a change can be detected.",
@@ -8738,6 +12317,10 @@ const TOPIC_DETAILS = {
       "Sample standard deviation: s = sqrt( sum of (x_i - mean)^2 / (n - 1) )",
     ],
     example: "Three readings of -10.1, -10.2, and -10.0 dB have a mean of -10.1 dB and s = sqrt(0.02 / 2) = 0.1 dB.",
+    useCases: [
+      "Checking that two operators get the same insertion loss on a production filter test fixture.",
+      "Running a gauge repeatability study on an RF power meter before it is used on the production line.",
+    ],
   },
   "48.20": {
     summary: "Automated RF characterization runs test sequences by script. The script controls the instruments, collects the data, applies the calibration, and logs the results.",
@@ -8745,6 +12328,10 @@ const TOPIC_DETAILS = {
       "Instruments are controlled through standard interfaces such as VISA with SCPI commands.",
       "Automation reduces operator error and makes large data sets practical.",
       "Scripts should check calibration status, log the instrument settings with each result, and stop on instrument errors.",
+    ],
+    useCases: [
+      "Running a scripted sweep of a 5G module across temperature and band on a production test rack.",
+      "Collecting VNA and spectrum analyzer data for a full regression of an RFIC after a design change.",
     ],
   },
   "49.1": {
@@ -8758,6 +12345,10 @@ const TOPIC_DETAILS = {
       "F_total = F1 + (F2 - 1) / G1 + (F3 - 1) / (G1 x G2) + ...  (linear values, not dB)",
     ],
     example: "An LNA with F1 = 2 (3.0 dB) and G1 = 10 (10 dB) followed by a mixer with F2 = 10 (10 dB). F_total = 2 + (10 - 1) / 10 = 2.9, which is 10 log10(2.9) = 4.6 dB. The mixer adds little because the LNA gain divides its noise.",
+    useCases: [
+      "Allocating the gain and noise figure of each stage in a 5G receiver so that the chain meets its sensitivity target.",
+      "Setting power and gain targets for each block of a radio before circuit design starts.",
+    ],
   },
   "49.2": {
     summary: "Gain distribution places the total required gain across the stages so that noise, linearity, and stability are balanced.",
@@ -8770,6 +12361,10 @@ const TOPIC_DETAILS = {
       "Total gain (dB) = sum of the stage gains (dB)",
     ],
     example: "A 60 dB chain built as LNA 20 dB, IF amplifier 25 dB, and baseband amplifier 15 dB. The sum is 20 + 25 + 15 = 60 dB.",
+    useCases: [
+      "Deciding where to place gain in a receiver chain so that the mixer gets enough signal without compressing.",
+      "Moving gain between the LNA and the IF amplifier to balance linearity and noise.",
+    ],
   },
   "49.3": {
     summary: "Noise and linearity usually trade against each other. Low noise favors a noise-optimized match and bias current up to its noise optimum, and high linearity also favors more current and headroom, but low DC power favors less current.",
@@ -8783,6 +12378,10 @@ const TOPIC_DETAILS = {
       "IIP3 = OIP3 - Gain (dB)",
     ],
     example: "A 10 dB gain stage has a fundamental output of -20 dBm and a third-order product of -50 dBm. OIP3 = -20 + (-20 - (-50)) / 2 = -5 dBm, so IIP3 = -5 - 10 = -15 dBm.",
+    useCases: [
+      "Choosing the bias current of an LNA to balance its noise figure against its IIP3 in a receiver.",
+      "Deciding how much noise figure to trade away to pass a blocker test in a cellular front end.",
+    ],
   },
   "49.4": {
     summary: "Receiver sensitivity is the weakest input power that still gives the required output SNR. It depends on the noise floor of the receiver, its noise figure, its bandwidth, and the SNR the modulation needs.",
@@ -8795,6 +12394,10 @@ const TOPIC_DETAILS = {
       "Sensitivity (dBm) = -174 + 10 log10(B in Hz) + NF (dB) + SNRmin (dB)",
     ],
     example: "For B = 1 MHz, NF = 5 dB, and SNRmin = 10 dB: -174 + 60 + 5 + 10 = -99 dBm.",
+    useCases: [
+      "Improving the sensitivity of a Bluetooth receiver by lowering the noise figure of its front end.",
+      "Checking whether a GNSS receiver meets its weakest-signal requirement with the chosen LNA.",
+    ],
   },
   "49.5": {
     summary: "Blocking analysis checks whether strong out-of-band signals (blockers) compress the LNA or mixer and reduce the gain for the wanted signal.",
@@ -8807,6 +12410,10 @@ const TOPIC_DETAILS = {
       "Margin (dB) = P1dB_in (dBm) - blocker level (dBm)",
     ],
     example: "An LNA with input P1dB of -10 dBm and a blocker at -20 dBm has a margin of -10 - (-20) = 10 dB. The blocker is 10 dB below compression.",
+    useCases: [
+      "Checking that a strong adjacent cellular signal does not compress the LNA in a receiver.",
+      "Evaluating the blocking margin of a Wi-Fi receiver against a nearby transmitter.",
+    ],
   },
   "49.6": {
     summary: "Intermodulation budgeting allocates the third-order (and higher) intermodulation products so that they stay below the noise floor or the spec limit.",
@@ -8819,6 +12426,10 @@ const TOPIC_DETAILS = {
       "1 / IIP3_total = 1 / IIP3_1 + G1 / IIP3_2  (linear mW values)",
     ],
     example: "IIP3_1 = 1 mW (0 dBm), G1 = 10, and IIP3_2 = 10 mW (10 dBm). 1 / IIP3_total = 1 + 10 / 10 = 2, so IIP3_total = 0.5 mW, which is -3.0 dBm.",
+    useCases: [
+      "Allocating third-order intermodulation products in a multi-carrier base station so they stay below the limit.",
+      "Checking that two strong tones in a receiver do not create an IM3 product inside the wanted channel.",
+    ],
   },
   "49.7": {
     summary: "Spur planning chooses the LO, reference, and IF frequencies so that spurious tones from mixing, PLL reference leakage, and harmonics fall outside the band or below their limits.",
@@ -8831,6 +12442,10 @@ const TOPIC_DETAILS = {
       "Spur frequency = |m x f_LO - n x f_RF|, for integers m and n",
     ],
     example: "With f_LO = 1000 MHz and f_RF = 1950 MHz, the product 2 x f_LO - f_RF = 2000 - 1950 = 50 MHz. This second-harmonic LO spur lands at 50 MHz.",
+    useCases: [
+      "Choosing the LO and reference frequencies of a synthesizer so that spurs fall outside the receive band.",
+      "Predicting which reference harmonic leaks into the IF band of a direct-conversion receiver.",
+    ],
   },
   "49.8": {
     summary: "Frequency planning selects the LO and IF frequencies so that the image response, harmonics, and spurs avoid the wanted channels or can be filtered.",
@@ -8844,6 +12459,10 @@ const TOPIC_DETAILS = {
       "Image frequency = f_RF - 2 x f_IF",
     ],
     example: "For f_RF = 2400 MHz and f_IF = 200 MHz, f_LO = 2200 MHz and the image is at 2400 - 400 = 2000 MHz.",
+    useCases: [
+      "Selecting the IF for a superheterodyne radio so that the image falls outside the band.",
+      "Checking the harmonic and image products for a candidate LO frequency in a handset receiver.",
+    ],
   },
   "49.9": {
     summary: "ADC dynamic range is the span between the largest signal the converter can digitize and its noise and spur floor. It is usually reported as SNR, SINAD, or SFDR.",
@@ -8857,6 +12476,10 @@ const TOPIC_DETAILS = {
       "ENOB = (SINAD - 1.76) / 6.02",
     ],
     example: "An ideal 12-bit ADC has SNR = 6.02 x 12 + 1.76 = 74.0 dB. If the measured SINAD is 68 dB, ENOB = (68 - 1.76) / 6.02 = 11.0 bits.",
+    useCases: [
+      "Choosing an ADC for an IF-sampling receiver so that its dynamic range covers the largest blocker.",
+      "Checking that the converter spur floor does not limit the SNR of a wideband receiver.",
+    ],
   },
   "49.10": {
     summary: "DAC dynamic range is the ratio between the full-scale output and the smallest distinguishable level. Quantization, spurs, and noise limit it.",
@@ -8869,6 +12492,10 @@ const TOPIC_DETAILS = {
       "Ideal dynamic range (dB) = 6.02 x N + 1.76",
     ],
     example: "An ideal 14-bit DAC has a dynamic range of 6.02 x 14 + 1.76 = 86.0 dB.",
+    useCases: [
+      "Checking the spur floor of a transmit DAC when planning an RF DAC-based transmitter.",
+      "Selecting a DAC resolution for a transmitter that must meet an adjacent channel leakage spec.",
+    ],
   },
   "49.11": {
     summary: "Clock jitter is timing noise on sampling or LO clocks. It limits the SNR of a sampled signal, and the limit gets worse as the input frequency rises.",
@@ -8881,6 +12508,10 @@ const TOPIC_DETAILS = {
       "SNR_jitter (dB) = -20 x log10(2 x pi x f_in x t_jitter_rms)",
     ],
     example: "For f_in = 1 GHz and t_jitter_rms = 100 fs: 2 x pi x 1e9 x 100e-15 = 6.28e-4, so SNR_jitter = -20 x log10(6.28e-4) = 64 dB.",
+    useCases: [
+      "Setting a maximum clock jitter for an ADC that samples a high-frequency IF signal.",
+      "Choosing a low-jitter reference oscillator for the data converters in a radar receiver.",
+    ],
   },
   "49.12": {
     summary: "RF/baseband co-design sets the RF and baseband specifications together, so that the analog front end, converters, and digital filters share the work and meet one system target.",
@@ -8888,6 +12519,10 @@ const TOPIC_DETAILS = {
       "Decide how much selectivity comes from RF or IF filters and how much from digital filters.",
       "The converter sampling rate and bandwidth limit the choice of IF.",
       "Shared specifications include I/Q imbalance, DC offset, and gain step size, because the RF and baseband blocks both affect them.",
+    ],
+    useCases: [
+      "Deciding the ADC resolution and filter order together with the LNA noise figure for a receiver.",
+      "Assigning the image rejection split between analog filters and digital filters in a radio design.",
     ],
   },
   "49.13": {
@@ -8897,6 +12532,10 @@ const TOPIC_DETAILS = {
       "Common targets are I/Q gain and phase mismatch, DC offset, LO leakage, and gain step accuracy.",
       "Calibration needs a known reference, such as an internal test tone or a loopback path.",
     ],
+    useCases: [
+      "Correcting the I/Q gain and phase errors of a mixer after each power-up in a Wi-Fi radio.",
+      "Trimming the gain of a transmitter across temperature in a production test flow.",
+    ],
   },
   "49.14": {
     summary: "Digital impairment compensation uses DSP to remove errors that the analog hardware adds, such as I/Q imbalance, DC offset, and nonlinearity.",
@@ -8905,6 +12544,10 @@ const TOPIC_DETAILS = {
       "DC offset is removed by a high-pass filter or by subtracting a measured average.",
       "Digital predistortion pre-distorts the transmit signal to cancel power amplifier nonlinearity.",
     ],
+    useCases: [
+      "Removing DC offset and I/Q imbalance in a direct-conversion receiver with DSP.",
+      "Compensating the nonlinearity of a PA with digital predistortion in a base station.",
+    ],
   },
   "49.15": {
     summary: "System simulation models the whole transceiver, including RF, mixed-signal, and digital blocks, so that performance can be checked before hardware is built.",
@@ -8912,6 +12555,10 @@ const TOPIC_DETAILS = {
       "Behavioral models (for example polynomial or table-based nonlinear models) run much faster than transistor-level simulation.",
       "Mixed-level flows connect a transistor-level block to a behavioral model for the rest of the chain.",
       "Simulation results are only as good as the model inputs, so they must be checked against measured data.",
+    ],
+    useCases: [
+      "Simulating a full transceiver with behavioral blocks to check the bit error rate before silicon is available.",
+      "Running a link-level model that includes the RF front end and baseband filtering.",
     ],
   },
   "49.16": {
@@ -8925,6 +12572,10 @@ const TOPIC_DETAILS = {
       "Yield = passing units / total units",
     ],
     example: "If 9,700 of 10,000 Monte Carlo runs meet the spec, the predicted yield is 9,700 / 10,000 = 97%.",
+    useCases: [
+      "Predicting the yield of a receiver's gain across process and temperature corners.",
+      "Estimating how often a radio meets its sensitivity spec under device mismatch.",
+    ],
   },
   "49.17": {
     summary: "RF power optimization sets transmit power, bias, and amplifier operating point so that the link meets its output power and emission limits with the least DC power.",
@@ -8937,6 +12588,10 @@ const TOPIC_DETAILS = {
       "PAE = (Pout - Pin) / Pdc",
     ],
     example: "Pout = 1 W, Pin = 0.1 W, and Pdc = 4 W give PAE = (1 - 0.1) / 4 = 22.5%.",
+    useCases: [
+      "Setting the transmit power of a Wi-Fi radio to meet both the link budget and the emission mask.",
+      "Choosing the PA operating point for a cellular handset that must meet a battery current budget.",
+    ],
   },
   "49.18": {
     summary: "Thermal constraints limit power density and junction temperature so that devices stay within their rated operating range.",
@@ -8949,6 +12604,10 @@ const TOPIC_DETAILS = {
       "Tj = Tamb + Pdiss x theta_JA",
     ],
     example: "Tamb = 85 C, Pdiss = 2 W, and theta_JA = 40 C/W give Tj = 85 + 2 x 40 = 165 C. Compare this with the rated maximum junction temperature of the part.",
+    useCases: [
+      "Limiting the output power of a compact PA module to keep its junction below the rated temperature.",
+      "Checking whether a sealed radio enclosure can dissipate the heat from its PA.",
+    ],
   },
   "49.19": {
     summary: "Reliability constraints set limits on voltage, current density, temperature, and stress so that the design reaches its required lifetime.",
@@ -8956,6 +12615,10 @@ const TOPIC_DETAILS = {
       "Derating keeps each part below its rated stress.",
       "Failure rate rises with temperature and stress, so thermal design and reliability design are linked.",
       "The lifetime target comes from the product requirement, for example a fixed number of years of field operation.",
+    ],
+    useCases: [
+      "Limiting the bias voltage of a GaN PA so that it reaches its required field life.",
+      "Setting the maximum current density in a power combiner trace for a long-term base station deployment.",
     ],
   },
   "49.20": {
@@ -8965,6 +12628,10 @@ const TOPIC_DETAILS = {
       "The remaining designs form a Pareto front: improving one goal makes another goal worse.",
       "Weighted-sum and constraint-based methods are two common ways to choose a point on the front.",
     ],
+    useCases: [
+      "Choosing among candidate designs for a low-power IoT receiver that trade noise, power, and cost.",
+      "Ranking LNA candidates that trade gain, noise figure, and current draw.",
+    ],
   },
   "50.1": {
     summary: "Semiconductor aging is the slow change in device parameters, such as threshold voltage, gain, and leakage, that happens during operation because of physical degradation mechanisms.",
@@ -8972,6 +12639,10 @@ const TOPIC_DETAILS = {
       "Aging shifts the bias point and gain, which lowers output power and efficiency over time.",
       "The main mechanisms are hot-carrier degradation, bias temperature instability, electromigration, and dielectric breakdown.",
       "Temperature, voltage, and current density all accelerate aging.",
+    ],
+    useCases: [
+      "Estimating how much the gain of a base station PA drops over years of operation.",
+      "Adding aging margin to an LNA bias point for a device that must run for its full field life.",
     ],
   },
   "50.2": {
@@ -8981,6 +12652,10 @@ const TOPIC_DETAILS = {
       "In RF power amplifiers, the damage depends on the drain bias and the RF voltage swing.",
       "Degradation grows with the time the device spends in high-field conditions.",
     ],
+    useCases: [
+      "Checking the drain bias of a CMOS PA to limit hot-carrier damage to the transistor.",
+      "Choosing a supply voltage for an RF CMOS transmitter that limits hot-carrier aging.",
+    ],
   },
   "50.3": {
     summary: "Bias temperature instability (BTI) is a shift in threshold voltage caused by charge trapping at the gate oxide interface under gate bias, mostly at elevated temperature.",
@@ -8988,6 +12663,10 @@ const TOPIC_DETAILS = {
       "NBTI affects PMOS devices and PBTI affects NMOS devices.",
       "Part of the shift recovers when the bias is removed, so measured shifts depend on the stress and recovery timing.",
       "BTI matters most for DC-biased transistors, such as bias-stage and active-load devices.",
+    ],
+    useCases: [
+      "Planning for a threshold voltage shift in an RF CMOS switch held at a fixed gate bias.",
+      "Evaluating whether a bias-stressed mixer transistor will drift out of its operating region.",
     ],
   },
   "50.4": {
@@ -9002,6 +12681,10 @@ const TOPIC_DETAILS = {
       "J = current density, n = current exponent (often about 2), Ea = activation energy (eV), k = 8.617e-5 eV/K, T = temperature (K)",
     ],
     example: "Doubling J with n = 2 reduces MTTF by a factor of 2^2 = 4, if the temperature is unchanged.",
+    useCases: [
+      "Sizing the metal traces that carry PA output current so that current density stays within its limit.",
+      "Checking the current density in the bond pads of a high-power RF module.",
+    ],
   },
   "50.5": {
     summary: "Dielectric breakdown is the failure of an insulating layer, such as a gate oxide, MIM capacitor, or passivation, under a sustained electric field.",
@@ -9009,6 +12692,10 @@ const TOPIC_DETAILS = {
       "Time-dependent dielectric breakdown (TDDB) grows with electric field and temperature.",
       "Thin oxides in advanced CMOS are the most sensitive.",
       "RF capacitors and bias networks must be checked against the peak RF voltage swing, not only the DC rating.",
+    ],
+    useCases: [
+      "Checking the voltage across a MIM capacitor in a matching network for a high-power PA.",
+      "Verifying the gate oxide voltage margin of a CMOS RF switch under large signal swings.",
     ],
   },
   "50.6": {
@@ -9021,6 +12708,10 @@ const TOPIC_DETAILS = {
     formula: [
       "Cycles to failure is proportional to (delta T)^(-n), where n is an empirical material constant",
     ],
+    useCases: [
+      "Qualifying a solder joint on a radar module that sees repeated temperature swings.",
+      "Choosing an underfill or die attach for an RF module used outdoors.",
+    ],
   },
   "50.7": {
     summary: "RF power cycling is repeated switching between on and off RF drive, which heats and cools the transistor and causes fatigue in die attach and bond wires.",
@@ -9028,6 +12719,10 @@ const TOPIC_DETAILS = {
       "Burst or pulsed traffic creates a cycling profile in the field.",
       "The junction temperature swing matters more than the average temperature for this failure mode.",
       "Tests should use a cycling profile that matches the expected field use.",
+    ],
+    useCases: [
+      "Testing a PA module with repeated on and off RF bursts to find fatigue in its die attach.",
+      "Checking that a TDD radio's transistor survives the repeated heating of each transmit burst.",
     ],
   },
   "50.8": {
@@ -9037,6 +12732,10 @@ const TOPIC_DETAILS = {
       "It can also crack the die or delaminate interfaces.",
       "Underfill, die-attach choice, and substrate material are the main controls.",
     ],
+    useCases: [
+      "Checking a PA package for cracks caused by mismatched thermal expansion in its molding compound.",
+      "Selecting a die attach material that limits stress on an RF chip in a plastic package.",
+    ],
   },
   "50.9": {
     summary: "Moisture absorbed by plastic packages can cause corrosion, delamination, and cracking during reflow soldering.",
@@ -9044,6 +12743,10 @@ const TOPIC_DETAILS = {
       "The moisture sensitivity level (MSL) from J-STD-020 classifies how long a part can stay exposed to factory air before reflow.",
       "Baking removes absorbed moisture before reflow.",
       "Moisture can also change the dielectric loss of organic substrates, which affects RF performance.",
+    ],
+    useCases: [
+      "Baking plastic RF modules before reflow to avoid cracking from absorbed moisture.",
+      "Choosing a moisture sensitivity level for an RF module shipped to an assembly plant.",
     ],
   },
   "50.10": {
@@ -9053,6 +12756,10 @@ const TOPIC_DETAILS = {
       "The breakdown voltage and the safe operating area (SOA) set the maximum output power.",
       "Isolators, protection circuits, and power limiting reduce the risk.",
     ],
+    useCases: [
+      "Checking the output voltage of an RF PA under a mismatched load to confirm that it does not break down.",
+      "Designing a VSWR protection circuit for a high-power transmitter output.",
+    ],
   },
   "50.11": {
     summary: "ESD robustness is the ability of a device to survive electrostatic discharge events without damage. It is tested with standard models such as the human body model (HBM) and the charged device model (CDM).",
@@ -9061,6 +12768,10 @@ const TOPIC_DETAILS = {
       "RF pins are sensitive because ESD protection adds capacitance that loads the signal path.",
       "ESD protection must be designed together with the RF matching network.",
     ],
+    useCases: [
+      "Adding ESD protection to an antenna port that connects to an external cable.",
+      "Selecting a clamp for an LNA input that must survive human body model events.",
+    ],
   },
   "50.12": {
     summary: "Latch-up is a low-impedance path between supply and ground in CMOS circuits. It is triggered when a parasitic thyristor turns on, usually from an overvoltage or injected current.",
@@ -9068,6 +12779,10 @@ const TOPIC_DETAILS = {
       "High-power RF pins can inject enough current to trigger latch-up.",
       "Guard rings and well contacts reduce the risk.",
       "A device in latch-up needs its supply removed to recover, so the risk must be designed out.",
+    ],
+    useCases: [
+      "Placing guard rings around an RF CMOS transmitter to prevent latch-up from supply transients.",
+      "Reviewing the pin layout of a mixed-signal RFIC for latch-up paths from the PA supply.",
     ],
   },
   "50.13": {
@@ -9078,6 +12793,10 @@ const TOPIC_DETAILS = {
       "Derating costs size and cost, so it is applied to the stresses that drive failure.",
     ],
     example: "At 80% derating, a 50 V capacitor is limited to 0.8 x 50 = 40 V in service.",
+    useCases: [
+      "Choosing a capacitor voltage rating with margin above the RF voltage on a high-power matching network.",
+      "Selecting a resistor power rating for a termination in a high-power test setup.",
+    ],
   },
   "50.14": {
     summary: "Acceleration models relate high-stress test conditions to failure time at normal use conditions, so that short tests can predict field life.",
@@ -9091,6 +12810,10 @@ const TOPIC_DETAILS = {
       "k = 8.617e-5 eV/K, T in kelvin",
     ],
     example: "Ea = 0.7 eV, T_use = 328 K (55 C), T_stress = 398 K (125 C). Ea / k = 8123, and 1/328 - 1/398 = 0.0005362. AF = exp(8123 x 0.0005362) = exp(4.356), which is about 78.",
+    useCases: [
+      "Predicting the field life of a GaN PA from a high-temperature test at an elevated junction temperature.",
+      "Planning a short accelerated test that predicts the field life of a base station amplifier.",
+    ],
   },
   "50.15": {
     summary: "Failure analysis finds the physical cause of a failed part using electrical tests, imaging, and materials analysis.",
@@ -9098,6 +12821,10 @@ const TOPIC_DETAILS = {
       "Start with non-destructive checks: electrical curve tracing, X-ray, and acoustic microscopy.",
       "Then open the package and use SEM or FIB cross-sections to confirm the mechanism.",
       "The root cause must be traced back to design, process, or use conditions, so that the same failure does not return.",
+    ],
+    useCases: [
+      "Finding the cause of a failed PA module returned from a field site using cross-sections and electrical tests.",
+      "Investigating a cracked bond wire found during a reliability test of an LNA package.",
     ],
   },
   "50.16": {
@@ -9111,6 +12838,10 @@ const TOPIC_DETAILS = {
       "Margin (dB) = predicted worst-case value - spec limit (for a minimum spec)",
     ],
     example: "A minimum output power spec of 27 dBm and a predicted worst case of 28.2 dBm give a margin of 28.2 - 27 = 1.2 dB.",
+    useCases: [
+      "Setting a margin between the peak operating temperature of a PA and its rated limit.",
+      "Leaving headroom on the voltage rating of a PA for the worst-case VSWR.",
+    ],
   },
   "50.17": {
     summary: "Lifetime estimation predicts the time to failure from accelerated test data and an acceleration model.",
@@ -9120,6 +12851,10 @@ const TOPIC_DETAILS = {
       "Report confidence bounds with the estimate, not only the median.",
     ],
     example: "A 1000 hour test at a stress with AF = 78 equals 1000 x 78 = 78,000 hours at use conditions, or about 8.9 years (78,000 / 8,760).",
+    useCases: [
+      "Estimating the time to failure of a GaN transistor from accelerated test data.",
+      "Predicting the lifetime of a radar transmitter module against a contract life target.",
+    ],
   },
   "50.18": {
     summary: "Statistical reliability describes failure across a population using distributions such as the Weibull distribution, along with failure rate, MTBF, and confidence intervals.",
@@ -9133,6 +12868,10 @@ const TOPIC_DETAILS = {
       "MTBF = 1 / lambda (constant failure rate)",
     ],
     example: "A failure rate of lambda = 1e-6 per hour gives MTBF = 1 / 1e-6 = 1,000,000 hours.",
+    useCases: [
+      "Fitting a Weibull distribution to failure data to predict the fraction of a fleet of radios that fail in service.",
+      "Computing the failure rate of an RF module population from test results.",
+    ],
   },
   "50.19": {
     summary: "Reliability verification confirms that a design meets its life target through qualification tests such as high-temperature operating life (HTOL), temperature cycling, and humidity testing.",
@@ -9141,6 +12880,10 @@ const TOPIC_DETAILS = {
       "Temperature cycling and humidity tests cover packaging and moisture failure modes.",
       "The test plan follows the applicable JEDEC or customer qualification standard.",
     ],
+    useCases: [
+      "Running a high-temperature operating life test on a new PA before it goes into production.",
+      "Qualifying an RF connector or module against the customer's reliability specification.",
+    ],
   },
   "50.20": {
     summary: "Field failure diagnostics traces failures returned from customers to a root cause using usage data, returned units, and test results.",
@@ -9148,6 +12891,10 @@ const TOPIC_DETAILS = {
       "Compare failed units with good units from the same lot.",
       "Record operating history, such as temperature, power level, and duty cycle.",
       "Feed the root cause back into the design, process, and test plan.",
+    ],
+    useCases: [
+      "Tracing returned base station amplifiers to a root cause using serial numbers and usage logs.",
+      "Determining whether a high return rate for a radio module comes from the design or from handling.",
     ],
   },
   "51.1": {
